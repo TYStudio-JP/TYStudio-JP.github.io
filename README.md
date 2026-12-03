@@ -18,6 +18,9 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 - `index.html` 日本語の入口ページ
 - `en/index.html` 英語の入口ページ
 - `404.html` 見つからないページ（入口へ戻るリンク）
+- `robots.txt` `sitemap.xml` 検索エンジンへの案内（`sitemap.xml` には各製品の紹介ページも載せています）
+- `llms.txt` AI 検索向けの要約（製品・価格の幅・条件・リンク）
+- `google*.html` Google Search Console でサイトの持ち主を確かめるためのファイル（消すと確認が外れます）
 - `img/` ページで使う画像。製品の画面写真は各紹介ページ（FoliTY は FoliTY の紹介ページ）のものを切り抜き・縮小して使っています
   - `hero-calendar.webp` `hero-calendar-m.webp` `hero-kessai.webp` `hero-mail.webp` ページ上部に重ねて見せる画面写真（`-m` はスマホ用の切り抜き）
   - `calendar-free.webp` `calendar-pro.webp` 営業日カレンダーの無料版と Pro の表示
@@ -27,7 +30,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
   - `icon-*.png` 製品のアイコン、`tystudio-mark.png` TYStudio のマーク、`og.png` SNS で共有したときの画像
 - `.nojekyll` GitHub Pages で Jekyll を使わないための空のファイル
 
-静的な HTML と CSS だけで、外部のフォント・スクリプト・解析は読み込みません。
+静的な HTML と CSS だけで、外部のフォント・スクリプト・解析は読み込みません。JavaScript は使っていません。`<head>` にある `application/ld+json` は、検索エンジンに製品とよくある質問を伝えるためのデータ（構造化データ）で、動くスクリプトではありません。
 
 画面写真のお店・サイト・送信元・データはすべて架空のものです。
 
