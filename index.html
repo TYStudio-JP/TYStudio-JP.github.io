@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYStudio｜お店と会社のサイトのための WordPress プラグイン</title>
+<meta name="description" content="TYStudio の製品一覧。営業日カレンダー（定休日と祝日のカレンダー）、営業メールガード（Contact Form 7 の営業メール振り分け）、Kessai Guard（WooCommerce のカードテスト攻撃対策）、FoliTY（Publisher のファイルを開く無料の Windows アプリ）。どのプラグインも無料版を WordPress.org で配布しています。">
+<link rel="canonical" href="https://tystudio-jp.github.io/">
+<link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/">
+<link rel="alternate" hreflang="en" href="https://tystudio-jp.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://tystudio-jp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="TYStudio">
+<meta property="og:title" content="TYStudio｜お店と会社のサイトのための WordPress プラグイン">
+<meta property="og:description" content="営業日カレンダー・営業メールガード・Kessai Guard・FoliTY。無料版は WordPress.org で配布しています。">
+<meta property="og:image" content="https://tystudio-jp.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TYStudio のロゴ">
+<meta property="og:url" content="https://tystudio-jp.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/tystudio-mark.png" type="image/png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#1b3a5c; --accent-ink:#ffffff; --accent-soft:#eaf0f6;
+	--warm:#fff4e5; --link:#1a56db;
+	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-folity:#091020;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.01em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px}
+nav.top-nav{display:flex;gap:16px;font-size:14px}
+nav.top-nav a{color:var(--ink);text-decoration:none}
+nav.top-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav.top-nav .wide{display:none}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 18px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.2)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:14px;color:var(--sub)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(23px,5.6vw,34px);line-height:1.5;margin:0 0 18px;letter-spacing:.02em}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.5;margin:0 0 18px}
+h3{font-size:19px;line-height:1.5;margin:0 0 10px}
+h1,h2,h3{word-break:auto-phrase}
+p{margin:0 0 16px}
+.hero{padding:44px 0 48px}
+.hero .lead{font-size:18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.picker{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.picker{grid-template-columns:1fr 1fr}}
+.picker a{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.picker a:hover{border-color:var(--c)}
+.jump{margin:20px 0 0;font-size:15px;line-height:2}
+.jump a{white-space:nowrap}
+.picker img{width:44px;height:44px;flex:none;border-radius:8px}
+.picker .ph{width:44px;height:44px;flex:none;border-radius:8px;background:var(--c-folity);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.picker b{display:block;font-size:17px}
+.picker span{display:block;font-size:15px;color:var(--sub);line-height:1.6}
+.product{border-top:6px solid var(--c)}
+.p-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.p-head img,.p-head .ph{width:56px;height:56px;flex:none;border-radius:10px}
+.p-head .ph{background:var(--c-folity);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.p-head h2{margin:0}
+.p-head h2 small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.p-kind{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:1px 10px;margin:0 0 4px}
+.who{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:16px}
+section.soft .who{background:#fff}
+.p-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:8px}
+@media(min-width:880px){.p-grid{grid-template-columns:6fr 5fr;gap:36px}}
+.p-grid ul,.fp ul{margin:0 0 12px;padding-left:1.2em}
+.p-grid li,.fp li{margin-bottom:6px}
+figure{margin:0}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.pair{grid-template-columns:1fr 1fr;gap:10px}}
+.p-grid > *,.pair > *,.fp > *,.trust > *{min-width:0}
+.pair .tag{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.fp{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 0}
+@media(min-width:760px){.fp{grid-template-columns:1fr 1fr}}
+.fp > div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16px}
+.fp h3{font-size:17px;margin-bottom:8px}
+.honest{background:#fff;border:1px solid var(--line);border-left:6px solid #f08a24;border-radius:10px;padding:14px 18px;font-size:16px;margin:4px 0 16px}
+.honest p:last-child{margin-bottom:0}
+.buy{margin-top:20px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+table.price{font-size:16px;max-width:560px}
+table.price td,table.price thead th{text-align:center}
+table.price td span{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:420px){table.price{font-size:15px}table.price th,table.price td{padding:6px 4px}table.price td span{font-size:12px}}
+.buy ul{margin:12px 0 0;padding-left:1.2em;font-size:15px;color:var(--sub)}
+.buy li{margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px}
+@media(max-width:520px){.cta-row .btn{flex:1 1 100%}}
+.need{font-size:15px;color:var(--sub);margin-top:8px}
+.trust{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.trust{grid-template-columns:1fr 1fr}}
+.trust .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:16px}
+.trust .card h3{font-size:18px}
+.trust .card p:last-child{margin-bottom:0}
+.check{font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.check a{overflow-wrap:anywhere}
+.datatable{font-size:15px}
+.datatable th[scope=row]{white-space:nowrap;background:var(--soft)}
+@media(max-width:600px){
+	.datatable thead{display:none}
+	.datatable,.datatable tbody,.datatable tr,.datatable th,.datatable td{display:block;width:100%}
+	.datatable tr{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+	.datatable th,.datatable td{border:0;border-top:1px solid var(--line)}
+	.datatable th[scope=row]{border-top:0}
+	.datatable td::before{content:attr(data-h);display:block;font-weight:700;font-size:13px;color:var(--sub)}
+}
+.who-made{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.who-made ul{margin:0;padding-left:1.2em}
+.who-made li{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:12px 0 0}
+details ul{margin:12px 0 0;padding-left:1.2em}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img width="128" height="128" src="img/tystudio-mark.png" alt="">TYStudio</a>
+		<nav class="top-nav" aria-label="ページ内の案内">
+			<a class="wide" href="#products">製品</a>
+			<a class="wide" href="#trust">安心して使っていただくために</a>
+			<a class="wide" href="#faq">よくある質問</a>
+			<a href="en/" hreflang="en" lang="en">English</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap">
+		<span class="kicker">WordPress プラグインと Windows アプリ</span>
+		<h1>休みの日の案内、営業メール、カード番号の不正な試し打ち。<br>お店と会社のサイトの困りごとに効く WordPress プラグインを作っています。</h1>
+		<p class="lead">TYStudio は、日本のお店や会社の WordPress サイト向けにプラグインを作っています。どのプラグインも、無料版を WordPress.org の公式ディレクトリで配布していて、無料版だけでも使えます。機能を足したい方には有料の Pro があり、14日間無料で試せます。お試しにカードの登録は要りません。</p>
+		<p>Microsoft Publisher のファイルを開く、無料の Windows アプリ「FoliTY」もあります。</p>
+
+		<ul class="picker" id="products">
+			<li><a href="#calendar" style="--c:var(--c-cal)"><img width="128" height="128" src="img/icon-calendar.png" alt=""><span><b>営業日カレンダー</b>定休日や祝日、臨時休業をサイトでお客様に伝えたい</span></a></li>
+			<li><a href="#guard" style="--c:var(--c-guard)"><img width="128" height="128" src="img/icon-guard.png" alt=""><span><b>営業メールガード</b>お問い合わせフォームに届く営業メールに、本物の問い合わせが埋もれる</span></a></li>
+			<li><a href="#kessai" style="--c:var(--c-kessai)"><img width="128" height="128" src="img/icon-kessai.png" alt=""><span><b>Kessai Guard</b>WooCommerce のお店で、盗まれたカード番号を試す攻撃を止めたい</span></a></li>
+			<li><a href="#folity" style="--c:var(--c-folity)"><span class="ph" aria-hidden="true">.pub</span><span><b>FoliTY</b>Publisher で作ったチラシや会報を、Publisher なしで開きたい</span></a></li>
+		</ul>
+		<p class="jump">入れる前に確かめたい方へ：<a href="#trust">安心して使っていただくために</a>　<a href="#who">誰が作っているのか</a>　<a href="#faq">よくある質問</a></p>
+	</div>
+</section>
+
+<!-- ===== 営業日カレンダー ===== -->
+<section class="product" id="calendar" style="--c:var(--c-cal)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="img/icon-calendar.png" alt="">
+			<div>
+				<p class="p-kind">WordPress プラグイン・無料版あり</p>
+				<h2>営業日カレンダー<small>Eigyo Calendar</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>こんな方に：</strong>定休日・祝日・臨時休業を、サイトでお客様に正しく伝えたいお店や事務所。毎年、祝日を入れ直すのが面倒な方。</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>入れると、こうなります</h3>
+				<ul>
+					<li>定休日を「毎週日曜」「第2・第4水曜」「最終金曜」のように一度決めれば、カレンダーは毎月それに沿って表示されます。</li>
+					<li>祝日・振替休日・国民の休日は、プラグインが祝日法の決まりから計算します（2000〜2099年）。毎年、祝日を入れ直す必要はありません。</li>
+					<li>サイトに「本日は休業日です。次の営業日は…」と出ます。キャッシュされた古いページでも、カレンダーのスクリプトが動けば、見ている人の時計に合わせて「今日」が直ります。</li>
+					<li>臨時休業は、設定画面のカレンダーで日付をクリックして決められます。</li>
+				</ul>
+				<p class="note">祝日の計算は、内閣府が公表している祝日の一覧（2000〜2027年）と照らし合わせてあります。</p>
+			</div>
+			<figure>
+				<div class="pair">
+					<div><span class="tag tag-free">無料版</span><div class="shot"><img width="900" height="667" src="img/calendar-free.webp" alt="無料版のカレンダー。日曜・祝日の休業日が表示されている" loading="lazy"></div></div>
+					<div><span class="tag tag-pro">Pro</span><div class="shot"><img width="900" height="667" src="img/calendar-pro.webp" alt="Pro のカレンダー。木曜と土曜に「午前」の印、12月30日と31日が年末年始の休業" loading="lazy"></div></div>
+				</div>
+				<figcaption class="cap">同じ架空の整骨院のカレンダー。Pro では「午前のみ」の日や年末年始の休業も入ります。</figcaption>
+			</figure>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">無料版</span> でできること</h3>
+				<ul>
+					<li>定休日（曜日ごと・第◯◯曜）</li>
+					<li>日本の祝日の自動計算</li>
+					<li>臨時休業日・臨時営業日（日付のクリックでも入力）</li>
+					<li>「本日は営業日です」などの今日の営業状況</li>
+					<li>前の月・次の月のボタン（前後24か月まで）</li>
+					<li>カレンダーの色を設定画面で選ぶ（見本つき）</li>
+					<li>ブロック・ショートコード・ウィジェットで、好きな場所に置く</li>
+					<li>XO Event Calendar・Biz Calendar から休業日を取り込む（ワンクリックで元に戻せます）</li>
+				</ul>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> で増えること</h3>
+				<ul>
+					<li>「午前のみ」「予約のみ」「短縮営業」などを、色と印でカレンダーに出す</li>
+					<li>休業が近づくと、全ページの一番上に休業の期間と営業を再開する日を出す</li>
+					<li>年末年始・お盆などを期間で登録し、毎年くり返す</li>
+					<li>店舗・部門ごとに別のカレンダー（最大20個）</li>
+					<li>営業時間の表と「ただいま営業中です」の表示</li>
+					<li>Google 向けの営業時間データ（検索結果に出すかどうかは Google が決めます）</li>
+					<li>Instagram・LINE・店頭用の営業日のお知らせ画像、A4 1枚の年間カレンダー（営業日数つき）</li>
+					<li>Contact Form 7 の予約フォームで、休業日を選べなくする</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro の価格</h3>
+			<table class="price">
+				<thead><tr><th scope="col">お支払い</th><th>1サイト</th><th>5サイト</th><th>無制限</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">年額</th><td>$29<span>約4,400円</span></td><td>$59<span>約8,900円</span></td><td>$99<span>約14,900円</span></td></tr>
+					<tr><th scope="row">買い切り</th><td>$59<span>約8,900円</span></td><td>$119<span>約17,900円</span></td><td>$199<span>約29,900円</span></td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>14日間無料で試せます。カードの登録は要りません。購入しなければ Pro の機能は止まり、無料版の表示に戻ります。入れた設定は消えません。</li>
+				<li>Pro は無料版に足して使う追加プラグインです。円は1ドル＝150円で計算した目安です。</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://ja.wordpress.org/plugins/eigyo-calendar/">無料版を入れる（WordPress.org）</a>
+			<a class="btn btn-sub" href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">入れずに試す（ライブプレビュー）</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-calendar/">Pro の紹介ページ</a>
+		</div>
+		<p class="need">必要なもの：WordPress 6.6 以降、PHP 7.4 以降。予約フォームの機能には Contact Form 7（無料）も必要です。</p>
+	</div>
+</section>
+
+<!-- ===== 営業メールガード ===== -->
+<section class="product soft" id="guard" style="--c:var(--c-guard)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="img/icon-guard.png" alt="">
+			<div>
+				<p class="p-kind">WordPress プラグイン・無料版あり</p>
+				<h2>営業メールガード<small>TYStudio Eigyo Guard（Contact Form 7 用）</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>こんな方に：</strong>Contact Form 7 のお問い合わせフォームに「フォームより失礼いたします」で始まる売り込みが毎日のように届き、お客様からの問い合わせを見落としそうになる方。</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>入れると、こうなります</h3>
+				<ul>
+					<li>営業メールと判定した送信は、件名の先頭に「【営業の可能性】」が付いて届きます。メールソフトで件名を条件に振り分ければ、受信箱にはお客様からの問い合わせが残ります。営業メールだけを別のアドレスに届けることもできます。</li>
+					<li>メールは消しません。本物の問い合わせに印が付いても、メールは届きます。メールの末尾のリンクを押せば、その送信元には次から印を付けません。</li>
+					<li>判定はお使いのサイトの中だけで行います。文面を外部に送らず、件数やフォームの数の上限もありません。</li>
+					<li>営業の送信や、名前・件名にリンクがある送信などには、フォームの自動返信を送りません。他人のアドレスを入れて自動返信を悪用する手口への対策です。</li>
+				</ul>
+			</div>
+			<figure>
+				<div class="shot"><img width="960" height="786" src="img/guard-mail.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に判定の理由と、送信元を覚えさせる2つのリンク" loading="lazy"></div>
+				<figcaption class="cap">印が付いて届いたメール（見本・架空の送信元です）</figcaption>
+			</figure>
+		</div>
+
+		<div class="honest">
+			<p><strong>どのくらい見分けられるか。</strong>2026年11月に、判定がそれまで見ていない実際の文面で試した結果（厳しさは「標準」）：全文がそろった営業メールは18通中17通、短い営業文は28通中24通を営業と判定しました。本物の問い合わせ43通のうち2通を、誤って営業と判定しました。この試験に使った文面は、その後、判定が学ぶ例に加えています。</p>
+			<p>すべての営業メールを見分けることはできません。だから何も削除せず、判定の理由を見せ、間違いをワンクリックで覚えさせる作りにしています。</p>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">無料版</span> でできること</h3>
+				<ul>
+					<li>3段階の厳しさ（ゆるめ・標準・きびしめ）で営業メールを判定</li>
+					<li>件名の印、営業メールだけ別のアドレスへ、メールソフト用の「X-Eigyo-Guard」ヘッダー</li>
+					<li>判定の理由と、ワンクリックで覚えさせるリンク</li>
+					<li>「常に営業として扱う」「判定しない」送信元と言葉の登録</li>
+					<li>自動送信ツールを見分ける、人には見えない入力欄</li>
+					<li>フォームに出す「営業お断り」の文</li>
+					<li>自動返信の悪用対策と、送信回数の制限</li>
+					<li>今月の数と直近の判定が見える「状況」、届いた文面を貼って確かめる「文面を試す」</li>
+					<li>最初から日本語の画面（日本語訳を同梱）</li>
+				</ul>
+				<p class="note">機能の制限も件数の上限もありません。</p>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> で増えること</h3>
+				<ul>
+					<li>営業メールを受信箱に入れず、サイトの中の「保留箱」で預かる</li>
+					<li>保留箱で読む・削除する・印を外してふつうの問い合わせとして届け直す</li>
+					<li>預かったメールの一覧を、毎日か週1回メールでお知らせ</li>
+					<li>検索・絞り込みと、まとめての操作</li>
+					<li>フォームごとに「預からない」を選ぶ</li>
+					<li>決めた日数（初期設定は30日）で自動削除</li>
+					<li>設定を書き出して、ほかのサイトに取り込む</li>
+				</ul>
+				<p class="note">添付ファイルのあるメールは預からず、印を付けて届けます。Pro を「プラグイン → 削除」で削除すると、保留箱のメールも消えます（停止では何も消えません）。</p>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro の価格</h3>
+			<table class="price">
+				<thead><tr><th scope="col">お支払い</th><th>1サイト</th><th>5サイト</th><th>無制限</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">年額</th><td>$19<span>約2,900円</span></td><td>$39<span>約5,900円</span></td><td>$79<span>約11,900円</span></td></tr>
+					<tr><th scope="row">買い切り</th><td>$39<span>約5,900円</span></td><td>$79<span>約11,900円</span></td><td>$159<span>約23,900円</span></td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>14日間無料で試せます。カードの登録は要りません。お試しが終わっても料金はかからず、解約の手続きも要りません。預かっているメールは残り、新しい営業メールは無料版と同じく印を付けて届きます。</li>
+				<li>Pro は無料版に足して使う追加プラグインです。円は1ドル＝150円で計算した目安です。</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる（WordPress.org）</a>
+			<a class="btn btn-sub" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">入れずに試す（ライブプレビュー）</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-guard/">紹介ページ</a>
+		</div>
+		<p class="need">必要なもの：Contact Form 7、WordPress 6.8 以降、PHP 7.4 以降。ほかのフォームプラグインには、いまは対応していません。WordPress.org の説明が英語で出ることがありますが、プラグインの画面は最初から日本語です。</p>
+	</div>
+</section>
+
+<!-- ===== Kessai Guard ===== -->
+<section class="product" id="kessai" style="--c:var(--c-kessai)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="img/icon-kessai.png" alt="">
+			<div>
+				<p class="p-kind">WordPress プラグイン・無料版あり</p>
+				<h2>Kessai Guard<small>決済ガード（WooCommerce 用）</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>こんな方に：</strong>WooCommerce でカード決済を受けているお店。盗まれたカード番号をボットが何百回も試す「カードテスト攻撃（クレジットマスター攻撃）」で、決済の手数料や失敗した注文の山、決済の停止が心配な方。2025年4月からカードを扱うネットショップに求められている「クレジットマスター攻撃への対策」を、まだ入れていない方。</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>入れると、こうなります</h3>
+				<ul>
+					<li>攻撃のリクエストを、WooCommerce が注文を作る前、決済会社にカードの照会が行く前に止めます。</li>
+					<li>ふだんのお客様には CAPTCHA（画像や文字を選ばせる確認）を見せません。本物のブラウザは裏で小さな計算をして通行証を受け取り、購入手続きに直接送りつけるスクリプトとは区別されます。</li>
+					<li>IP アドレスを毎回変える攻撃は、お店全体の決済の失敗の急増でとらえ、「攻撃モード」が自動で始まります。始まったときと収まったときにメールが届きます。</li>
+					<li>止めた理由は「同じ IP アドレスから10分間に5回の決済の試行（上限5回）」のように文章で残ります。</li>
+					<li>郵便番号の打ち間違いは数えません。誤って止められたお客様には、短い確認で再挑戦の道を残します。プラグイン自体にエラーが起きたときは、注文を通します。</li>
+				</ul>
+				<p class="note">3D セキュアや決済会社の不正対策の代わりではありません。両方を使ってください。</p>
+			</div>
+			<figure>
+				<div class="shot"><img width="960" height="862" src="img/kessai-log.webp" alt="Kessai Guard の活動ログ。日時・イベント・理由・場所・IP アドレスが並び、ブロックした理由が文章で残っている" loading="lazy"></div>
+				<figcaption class="cap">無料版の活動ログ（見本の架空のお店）</figcaption>
+			</figure>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">無料版</span> でできること</h3>
+				<ul>
+					<li>決済の試行と失敗の回数制限（IP アドレス・顧客アカウント・メールアドレス・ブラウザごと）</li>
+					<li>CAPTCHA なしのブラウザチェック</li>
+					<li>攻撃モード（自動で3段階、緊急解除つき）</li>
+					<li>断られた決済の理由（残高不足など）を出さず、同じ文言で表示する設定</li>
+					<li>ログイン・会員登録の回数制限、クーポンの総当たりとカートの買い占め対策</li>
+					<li>すべての注文に0〜100のリスクスコアと理由（局留め・営業所止めなど日本の住所に対応）</li>
+					<li>クレジットカード・セキュリティガイドライン（6.1版）の対応チェック。決済代行会社に出す「セキュリティ・チェックリスト」の⑤（クレジットマスター攻撃への対策）に、無料版で対応できます。印刷・PDF 保存もできます（適合の証明ではありません）</li>
+					<li>止めずに記録だけする「様子見モード」</li>
+				</ul>
+				<p class="note">無料版は、リスクスコアを理由に注文を止めたり保留したりしません。</p>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> で増えること</h3>
+				<ul>
+					<li>点数の高い注文を発送前に保留し、一覧で「問題なし」「不正」を決める（返金やキャンセルは自動ではしません）</li>
+					<li>決済前の追加確認、メールでの6桁コード、注文のお断り</li>
+					<li>お店だけのルールと、本番の前に試す「試験運用」、1人あたりの購入数の制限</li>
+					<li>WooPayments・WooCommerce Stripe Gateway の判定と 3D セキュアの結果を点数に入れる</li>
+					<li>チャージバック（支払いの異議申し立て）に答えるための証拠レポートと、チャージバック率の早めのお知らせ</li>
+					<li>お客様アカウントの2段階認証とログイン確認コード</li>
+					<li>LINE・Slack・Chatwork などへの通知、月次レポート</li>
+					<li>サイトの守り：スタッフ用の秘密のログインアドレス、毎週のサイト検査、決済画面の改ざん検知、カード会社への申告書の回答案</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro の価格</h3>
+			<table class="price">
+				<thead><tr><th scope="col">お支払い</th><th>1サイト</th><th>5サイト</th><th>無制限</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">年額</th><td>$39<span>約5,900円</span></td><td>$79<span>約11,900円</span></td><td>$149<span>約22,400円</span></td></tr>
+					<tr><th scope="row">買い切り</th><td>$79<span>約11,900円</span></td><td>$159<span>約23,900円</span></td><td>$299<span>約44,900円</span></td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>14日間無料で試せます。カードの登録は要りません。購入しなければ Pro だけの機能が止まり、無料版と同じ守りに戻ります。入れた設定は消えません。</li>
+				<li>Pro は無料版の機能をすべて含む別のプラグインです。有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。円は1ドル＝150円で計算した目安です。</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/">無料版を入れる（WordPress.org）</a>
+			<a class="btn btn-sub" href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/?preview=1">入れずに試す（ライブプレビュー）</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/kessai-guard/">紹介ページ</a>
+		</div>
+		<p class="need">必要なもの：WooCommerce、WordPress 6.5 以降、PHP 7.4 以降。マルチサイトでも使えます。</p>
+	</div>
+</section>
+
+<!-- ===== FoliTY ===== -->
+<section class="product soft" id="folity" style="--c:var(--c-folity)">
+	<div class="wrap">
+		<div class="p-head">
+			<span class="ph" aria-hidden="true">.pub</span>
+			<div>
+				<p class="p-kind">Windows アプリ・すべて無料</p>
+				<h2>FoliTY<small>Publisher のファイルを、Publisher なしで開く</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>こんな方に：</strong>Microsoft Publisher で作ったチラシや会報（.pub ファイル）が手元にあり、Publisher がなくても開いたり、PDF にしたりしたい方。</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>入れると、こうなります</h3>
+				<ul>
+					<li>Microsoft Publisher のサポートは2026年10月に終わりました。FoliTY は、.pub ファイルを Publisher も Microsoft 365 も使わずに開きます。</li>
+					<li>表示・文字の修正・印刷のほか、PDF・Word・PowerPoint に保存できます。1ファイルでもフォルダごとでも変換でき、Publisher と見た目が変わるかもしれないところは報告に出ます。</li>
+					<li>パソコンの中だけで動き、ファイルをどこにもアップロードしません。アカウントは要らず、インターネットにつながっていなくても動きます。</li>
+				</ul>
+			</div>
+			<div>
+				<h3>料金と対応</h3>
+				<ul>
+					<li>家庭でも学校でも仕事でも、すべての機能が無料です。お試し期間も登録もありません。</li>
+					<li>Windows 10・11（64ビット）。管理者の権限は要りません。</li>
+					<li>Publisher 97〜2010 で保存したファイルは、試験で開けることを確かめています。2013 以降のファイルはまだ試せていません。</li>
+				</ul>
+			</div>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://github.com/TYStudio-JP/FoliTY/releases/latest">Windows 版をダウンロード（GitHub）</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/FoliTY/ja/">紹介ページ</a>
+			<a class="btn btn-sub" href="https://github.com/TYStudio-JP/FoliTY">ソースコード</a>
+		</div>
+		<p class="need">ダウンロードのページでは「FoliTY-Setup-（版の番号）.exe」を選びます。同じページの SHA256SUMS.txt は、ファイルが書き換えられていないかを照合するための値です。FoliTY は Microsoft とは関係のない、独立したプログラムです。</p>
+	</div>
+</section>
+
+<!-- ===== 安心して使っていただくために ===== -->
+<section id="trust">
+	<div class="wrap">
+		<h2>安心して使っていただくために</h2>
+		<p>知らない作り手のプラグインを入れる前に、確かめたくなることへの答えです。確かめられる場所があるものには、リンクを付けています。</p>
+
+		<div class="trust">
+			<div class="card">
+				<h3>無料版は WordPress.org の公式ディレクトリで配布しています</h3>
+				<p>WordPress.org に出すプラグインは、掲載の前に担当のチームが手作業で、よくある誤りがないか、ガイドラインに沿っているかを確認します。安全を保証する仕組みではありません。管理画面の「プラグイン → プラグインを追加」で名前を検索しても見つかります。</p>
+				<p class="check">確かめる：<a href="https://wordpress.org/plugins/developers/add/">WordPress.org のプラグイン登録の説明（英語）</a>／<a href="https://profiles.wordpress.org/tystudiojp/">TYStudio のプロフィール（tystudiojp）</a></p>
+			</div>
+
+			<div class="card">
+				<h3>入れる前に、画面を試せます</h3>
+				<p>3つのプラグインとも、WordPress.org のページに「ライブプレビュー」のボタンがあります。ご自分のサイトに入れずに、ブラウザで管理画面を試せます。</p>
+				<p class="check">試す：<a href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">営業日カレンダー</a>／<a href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">営業メールガード</a>／<a href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Kessai Guard</a></p>
+			</div>
+
+			<div class="card">
+				<h3>お試しにカードは要りません</h3>
+				<p>Pro は14日間、メールアドレスと名前だけで試せます。カードを登録しないので、お試しが終わっても料金はかからず、解約の手続きもありません。</p>
+				<p class="check">確かめる：各紹介ページの「お試し」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#trial">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#trial">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#trial">Kessai Guard</a>）</p>
+			</div>
+
+			<div class="card">
+				<h3>購入から14日以内なら、全額返金します</h3>
+				<p>理由は問いません。購入のときに届いたメールに「返金希望」と返信してください。お支払いに使った方法で返金されます。お支払いはドル建てのため、円で戻る額は、為替によって請求のときと変わることがあります。</p>
+				<p class="check">確かめる：各紹介ページの「価格」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#price">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#price">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#price">Kessai Guard</a>）</p>
+			</div>
+
+			<div class="card">
+				<h3>お支払いの販売元は Freemius です</h3>
+				<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。購入画面は Freemius のもので、英語です（入れる欄は各紹介ページで日本語で説明しています）。お支払いは、JCB を含む主なクレジットカード・デビットカードか PayPal です。銀行振込とコンビニ払いには対応していません。ドル建てのため、カード会社によっては海外事務手数料がかかることがあります。領収書は英語の PDF がメールで届きます。</p>
+				<p class="check">確かめる：<a href="https://freemius.com/terms/">Freemius の利用規約</a>／<a href="https://freemius.com/privacy/">プライバシーポリシー</a>（どちらも英語）</p>
+			</div>
+
+			<div class="card">
+				<h3>年額を更新しなくても、Pro は止まりません</h3>
+				<p>年額を更新しなかったときも、Pro の機能はそのまま使い続けられます。止まるのは、新しい版の受け取りとサポートだけです。買い切りは、追加の支払いなしで新しい版も受け取れます。</p>
+				<p>年額は毎年自動で更新されます。止めたいときは、Freemius のお客様向けページ（<a href="https://customers.freemius.com/">customers.freemius.com</a>、画面は英語）に購入時のメールアドレスでログインして、自動更新を止めてください。いつでも止められます。更新日のおよそ1か月前には、お知らせのメールも届きます。</p>
+			</div>
+
+			<div class="card">
+				<h3>消すもの・止めるものを、はっきり書いています</h3>
+				<p>営業メールガードの無料版は、営業と判定したメールも削除せずに届けます。Pro の保留箱で預かったメールは、決めた日数（初期設定は30日）で自動で削除され、Pro を削除したときも消えます。</p>
+				<p>Kessai Guard は、攻撃とみなした決済の試行を止めるプラグインです。無料版は、リスクスコアを理由に注文を止めたり保留したりせず、プラグイン自体にエラーが起きたときは注文を通します。Pro で注文を保留しても、返金やキャンセルを自動ですることはありません。</p>
+				<p class="check">確かめる：<a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">営業メールガードの説明</a>／<a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard の説明</a>（WordPress.org、英語）</p>
+			</div>
+
+			<div class="card">
+				<h3>無料版の変更の記録を公開しています</h3>
+				<p>無料版の各版で何が変わったかは、WordPress.org の各ページの「開発」タブの変更履歴に書いています。無料版のコードそのものも、WordPress.org の公開の置き場でどなたでも見られます。</p>
+				<p class="check">変更履歴：<a href="https://ja.wordpress.org/plugins/eigyo-calendar/#developers">営業日カレンダー</a>／<a href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/#developers">営業メールガード</a>／<a href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/#developers">Kessai Guard</a><br>無料版のコード：<a href="https://plugins.svn.wordpress.org/eigyo-calendar/trunk/">営業日カレンダー</a>／<a href="https://plugins.svn.wordpress.org/tystudio-eigyo-guard/trunk/">営業メールガード</a>／<a href="https://plugins.svn.wordpress.org/tystudio-kessai-guard/trunk/">Kessai Guard</a></p>
+			</div>
+
+			<div class="card">
+				<h3>画面写真のお店は架空です</h3>
+				<p>このページと各紹介ページの画面写真は、見本のために作った架空のお店・サイトで撮ったものです。店名・送信元・メールアドレス・注文のデータは、すべて架空のものです。</p>
+			</div>
+		</div>
+
+		<h3 style="margin-top:36px">データはどこへ行くのか</h3>
+		<p>各プラグインの説明（WordPress.org）と紹介ページに書いていることを、まとめました。</p>
+		<table class="datatable">
+			<thead><tr><th>製品</th><th>無料版</th><th>Pro</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">営業日カレンダー</th><td data-h="無料版">外部のサービスに通信しません。祝日はプラグインの中で計算し、月送りなどはお使いのサイトから読み込みます。</td><td data-h="Pro">ライセンスの確認と更新のためにだけ、Freemius と通信します。お知らせ画像・年間カレンダー・PDF はブラウザの中で作り、どこにも送りません。</td></tr>
+				<tr><th scope="row">営業メールガード</th><td data-h="無料版">外部に通信しません。判定はサイトの中だけで行い、文面を外に送りません。判定の一覧に本文・件名・名前・メールアドレス全体・IP アドレスは残しません。</td><td data-h="Pro">預かったメールはサイトのデータベースに保存し、ほかのサービスには送りません。外部と通信するのは、ライセンスの確認と更新のための Freemius だけです。</td></tr>
+				<tr><th scope="row">Kessai Guard</th><td data-h="無料版">守りの判定に外部のサービスを使いません。データが外に出るのは、有効化のあとに Freemius への情報の共有（オプトイン）を選んだときと、任意の CAPTCHA をオンにしたときだけです。お客様や注文のデータを Freemius に送ることはありません。</td><td data-h="Pro">ライセンスの確認と更新のために、サイトの URL とバージョンを Freemius に送ります。サイト検査では、入っているプラグイン・テーマの名前とバージョンを脆弱性の公開データベース WPVulnerability に問い合わせ、WordPress.org から公式のチェックサムを取得します。通知は、ご自分で設定した先にだけ送ります。</td></tr>
+				<tr><th scope="row">FoliTY</th><td data-h="無料">パソコンの中だけで動き、ファイルをどこにもアップロードしません。問題の報告も、自動では送りません。</td><td data-h="Pro">（Pro はありません）</td></tr>
+			</tbody>
+		</table>
+
+		<h3 style="margin-top:36px">質問の出し先</h3>
+		<table class="datatable">
+			<thead><tr><th>製品</th><th>出し先</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">営業日カレンダー</th><td data-h="出し先"><a href="https://wordpress.org/support/plugin/eigyo-calendar/">WordPress.org のサポートフォーラム</a>。Pro（お試しを含む）をお使いの方は、設定画面の一番下にある問い合わせのリンクから（フォームは英語ですが、日本語で書けます）。</td></tr>
+				<tr><th scope="row">営業メールガード</th><td data-h="出し先"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfMJnFDLr8Vd-La6FaE15hJoSJ3kc9CMrV9UDR3-fDNLq-VRg/viewform">お問い合わせフォーム</a>（日本語。通常3営業日以内にメールで返信）。英語でよければ <a href="https://wordpress.org/support/plugin/tystudio-eigyo-guard/">WordPress.org のサポートフォーラム</a>。</td></tr>
+				<tr><th scope="row">Kessai Guard</th><td data-h="出し先"><a href="https://wordpress.org/support/plugin/tystudio-kessai-guard/">WordPress.org のサポートフォーラム</a>。購入前のご質問は<a href="https://docs.google.com/forms/d/e/1FAIpQLSeoTh2E6F-90EY7L_IXq_YaSnYkKIc6aOFOYyereqdNgl5Qhg/viewform">お問い合わせフォーム</a>（通常3営業日以内に返信）。</td></tr>
+				<tr><th scope="row">FoliTY</th><td data-h="出し先">アプリの「Report a problem…」で作った報告をメールで送るか、<a href="https://github.com/TYStudio-JP/FoliTY/issues">GitHub の issue</a>。</td></tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<!-- ===== 誰が作っているのか ===== -->
+<section class="soft" id="who">
+	<div class="wrap narrow">
+		<h2>誰が作っているのか</h2>
+		<div class="who-made">
+				<p>TYStudio は、プラグインとアプリを公開するときの制作名です。WordPress.org では2026年11月からプラグインを公開しています。制作者の氏名と所在地は公開していません。</p>
+				<p>公開を始めて間もないので、利用者のレビューはまだほとんどありません。名前を出していない作り手のものを入れるのは不安だと思います。そこで、お金を払う前にご自分で確かめられること、あとで困らないようにしていることを書きます。</p>
+				<ul>
+					<li><strong>お金のやりとりは Freemius が受け持ちます。</strong>Pro の販売と決済は、Freemius, Inc.（米国）が販売元として行います。購入から14日以内なら、理由を問わず全額返金します。</li>
+					<li><strong>払う前に、ご自分のサイトで試せます。</strong>無料版は期限なしで使えます。Pro は14日間、カードを登録せずに試せます。3つのプラグインとも、入れずに画面を試せるライブプレビューがあります。</li>
+					<li><strong>無料版の中身は公開されています。</strong>無料版は WordPress.org の TYStudio のアカウント（<a href="https://profiles.wordpress.org/tystudiojp/">tystudiojp</a>）から配布していて、コードと版ごとの変更の記録をどなたでも見られます。Pro のコードは公開していません。</li>
+					<li><strong>更新をやめても、手元のものは使えます。</strong>年額を更新しなかったときも、Pro の機能はそのまま使い続けられます。無料版は GPLv2 以降のライセンスで配布しています。</li>
+					<li><strong>質問には返事をします。</strong>営業メールガードと Kessai Guard のお問い合わせフォームには、通常3営業日以内に返信します。出し先は上の「質問の出し先」にまとめています。</li>
+					<li><strong>FoliTY のソースコードは公開しています。</strong>Word・PowerPoint への書き出しと一括変換を除いて、<a href="https://github.com/TYStudio-JP/FoliTY">GitHub</a> で読めます。</li>
+				</ul>
+			</div>
+	</div>
+</section>
+
+<!-- ===== よくある質問 ===== -->
+<section id="faq">
+	<div class="wrap narrow">
+		<h2>よくある質問</h2>
+		<details><summary>無料版だけでも使えますか？</summary><p>はい。3つのプラグインとも、無料版にお試し期間はなく、WordPress.org の説明に、無料版の機能はこれからも無料だと書いています。営業メールガードの無料版には、件数やフォームの数の上限もありません。</p></details>
+		<details><summary>Pro を入れると、無料版はどうなりますか？</summary><p>営業日カレンダーと営業メールガードの Pro は、無料版に足して使う追加プラグインです。無料版は有効のままにしておきます。</p><p>Kessai Guard の Pro は、無料版の機能をすべて含む別のプラグインです。Pro を有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。</p></details>
+		<details><summary>管理画面は日本語ですか？</summary><p>はい。営業メールガードは無料版にも日本語訳を同梱しています。営業日カレンダーと Kessai Guard の無料版の日本語は、WordPress の公式の翻訳として届きます（新しい版が出た直後は、一部が英語のまま残ることがあります）。各 Pro は日本語で表示されます。</p></details>
+		<details><summary>購入画面は日本語ですか？</summary><p>いいえ。販売元の Freemius の購入画面は英語です。各紹介ページの「購入画面の進み方」で、入れる欄を日本語で説明しています。</p></details>
+		<details><summary>いくつのサイトで使えますか？</summary><p>無料版は GPLv2 以降のライセンスで配布しているので、サイトの数に決まりはありません。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。</p></details>
+		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
+		<details><summary>Pro を買うか迷っています。</summary><p>まず無料版を入れて、足りないと感じたら Pro を14日間試してください。お試しにカードは要らず、終わっても料金はかかりません。購入したあとでも、14日以内なら理由を問わず全額返金します。</p></details>
+	</div>
+</section>
+
+</main>
+
+<footer class="bottom">
+	<div class="wrap">
+		<ul>
+			<li><a href="https://tystudio-jp.github.io/eigyo-calendar/">営業日カレンダー</a></li>
+			<li><a href="https://tystudio-jp.github.io/eigyo-guard/">営業メールガード</a></li>
+			<li><a href="https://tystudio-jp.github.io/kessai-guard/">Kessai Guard</a></li>
+			<li><a href="https://tystudio-jp.github.io/FoliTY/ja/">FoliTY</a></li>
+		</ul>
+		<ul>
+			<li><a href="https://profiles.wordpress.org/tystudiojp/">WordPress.org</a></li>
+			<li><a href="https://github.com/TYStudio-JP">GitHub</a></li>
+			<li><a href="https://x.com/TYStudioJP">X（@TYStudioJP）</a></li>
+			<li><a href="en/" hreflang="en" lang="en">English</a></li>
+		</ul>
+		<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のお店・サイト・送信元・データはすべて架空のものです。営業メールガードは Contact Form 7 の開発チームとは関係のない、独立したプラグインです。FoliTY は Microsoft とは関係のない、独立したプログラムです。</p>
+		<p>WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。</p>
+		<p>© 2026 TYStudio</p>
+	</div>
+</footer>
+
+</body>
+</html>

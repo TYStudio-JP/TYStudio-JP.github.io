@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYStudio | WordPress plugins for shops and small business websites</title>
+<meta name="description" content="Products by TYStudio: Eigyo Calendar (business days and Japanese holidays), Eigyo Guard (sorts sales pitches out of Contact Form 7), Kessai Guard (stops card testing on WooCommerce) and FoliTY (a free Windows app that opens Publisher files). Every plugin has a free edition on WordPress.org.">
+<link rel="canonical" href="https://tystudio-jp.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/">
+<link rel="alternate" hreflang="en" href="https://tystudio-jp.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://tystudio-jp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:site_name" content="TYStudio">
+<meta property="og:title" content="TYStudio | WordPress plugins for shops and small business websites">
+<meta property="og:description" content="Eigyo Calendar, Eigyo Guard, Kessai Guard and FoliTY. The free editions are on WordPress.org.">
+<meta property="og:image" content="https://tystudio-jp.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TYStudio logo">
+<meta property="og:url" content="https://tystudio-jp.github.io/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/tystudio-mark.png" type="image/png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#1b3a5c; --accent-ink:#ffffff; --accent-soft:#eaf0f6;
+	--warm:#fff4e5; --link:#1a56db;
+	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-folity:#091020;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.7}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px}
+nav.top-nav{display:flex;gap:16px;font-size:14px}
+nav.top-nav a{color:var(--ink);text-decoration:none}
+nav.top-nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav.top-nav .wide{display:none}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 18px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.2)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:14px;color:var(--sub)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(24px,5.6vw,36px);line-height:1.35;margin:0 0 18px}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.4;margin:0 0 18px}
+h3{font-size:19px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 16px}
+.hero{padding:44px 0 48px}
+.hero .lead{font-size:18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.picker{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.picker{grid-template-columns:1fr 1fr}}
+.picker a{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.picker a:hover{border-color:var(--c)}
+.jump{margin:20px 0 0;font-size:15px;line-height:2}
+.jump a{white-space:nowrap}
+.picker img{width:44px;height:44px;flex:none;border-radius:8px}
+.picker .ph{width:44px;height:44px;flex:none;border-radius:8px;background:var(--c-folity);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.picker b{display:block;font-size:17px}
+.picker span{display:block;font-size:15px;color:var(--sub);line-height:1.5}
+.product{border-top:6px solid var(--c)}
+.p-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.p-head img,.p-head .ph{width:56px;height:56px;flex:none;border-radius:10px}
+.p-head .ph{background:var(--c-folity);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.p-head h2{margin:0}
+.p-head h2 small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.p-kind{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:1px 10px;margin:0 0 4px}
+.who{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:16px}
+section.soft .who{background:#fff}
+.p-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:8px}
+@media(min-width:880px){.p-grid{grid-template-columns:6fr 5fr;gap:36px}}
+.p-grid ul,.fp ul{margin:0 0 12px;padding-left:1.2em}
+.p-grid li,.fp li{margin-bottom:6px}
+figure{margin:0}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.pair{grid-template-columns:1fr 1fr;gap:10px}}
+.p-grid > *,.pair > *,.fp > *,.trust > *{min-width:0}
+.pair .tag{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.fp{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 0}
+@media(min-width:760px){.fp{grid-template-columns:1fr 1fr}}
+.fp > div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16px}
+.fp h3{font-size:17px;margin-bottom:8px}
+.honest{background:#fff;border:1px solid var(--line);border-left:6px solid #f08a24;border-radius:10px;padding:14px 18px;font-size:16px;margin:4px 0 16px}
+.honest p:last-child{margin-bottom:0}
+.buy{margin-top:20px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+table.price{font-size:16px;max-width:560px}
+table.price td,table.price thead th{text-align:center}
+@media(max-width:420px){table.price{font-size:15px}table.price th,table.price td{padding:6px 4px}}
+.buy ul{margin:12px 0 0;padding-left:1.2em;font-size:15px;color:var(--sub)}
+.buy li{margin-bottom:4px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px}
+@media(max-width:520px){.cta-row .btn{flex:1 1 100%}}
+.need{font-size:15px;color:var(--sub);margin-top:8px}
+.trust{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.trust{grid-template-columns:1fr 1fr}}
+.trust .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:16px}
+.trust .card h3{font-size:18px}
+.trust .card p:last-child{margin-bottom:0}
+.check{font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.check a{overflow-wrap:anywhere}
+.datatable{font-size:15px}
+.datatable th[scope=row]{white-space:nowrap;background:var(--soft)}
+@media(max-width:600px){
+	.datatable thead{display:none}
+	.datatable,.datatable tbody,.datatable tr,.datatable th,.datatable td{display:block;width:100%}
+	.datatable tr{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+	.datatable th,.datatable td{border:0;border-top:1px solid var(--line)}
+	.datatable th[scope=row]{border-top:0}
+	.datatable td::before{content:attr(data-h);display:block;font-weight:700;font-size:13px;color:var(--sub)}
+}
+.who-made{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.who-made ul{margin:0;padding-left:1.2em}
+.who-made li{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:12px 0 0}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img width="128" height="128" src="../img/tystudio-mark.png" alt="">TYStudio</a>
+		<nav class="top-nav" aria-label="On this page">
+			<a class="wide" href="#products">Products</a>
+			<a class="wide" href="#trust">Before you install</a>
+			<a class="wide" href="#faq">FAQ</a>
+			<a href="../" hreflang="ja" lang="ja">日本語</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap">
+		<span class="kicker">WordPress plugins and a Windows app</span>
+		<h1>Closing days, sales pitches in your contact form, card testing at your checkout: plugins for the everyday problems of a business website.</h1>
+		<p class="lead">TYStudio makes WordPress plugins, mostly for shops and offices in Japan. Every plugin has a free edition on the official WordPress.org directory, and the free edition works on its own. A paid Pro edition adds more, and you can try it free for 14 days without a card.</p>
+		<p>There is also FoliTY, a free Windows app that opens Microsoft Publisher files.</p>
+
+		<ul class="picker" id="products">
+			<li><a href="#calendar" style="--c:var(--c-cal)"><img width="128" height="128" src="../img/icon-calendar.png" alt=""><span><b>Eigyo Calendar</b>Show your business days, Japanese holidays and closures on your site</span></a></li>
+			<li><a href="#guard" style="--c:var(--c-guard)"><img width="128" height="128" src="../img/icon-guard.png" alt=""><span><b>Eigyo Guard</b>Real inquiries get buried under sales pitches sent through Contact Form 7</span></a></li>
+			<li><a href="#kessai" style="--c:var(--c-kessai)"><img width="128" height="128" src="../img/icon-kessai.png" alt=""><span><b>Kessai Guard</b>Stop bots testing stolen card numbers on your WooCommerce checkout</span></a></li>
+			<li><a href="#folity" style="--c:var(--c-folity)"><span class="ph" aria-hidden="true">.pub</span><span><b>FoliTY</b>Open your Publisher flyers and newsletters without Publisher</span></a></li>
+		</ul>
+		<p class="jump">Want to check first? <a href="#trust">Before you install</a>　<a href="#who">Who makes these</a>　<a href="#faq">FAQ</a></p>
+	</div>
+</section>
+
+<!-- ===== Eigyo Calendar ===== -->
+<section class="product" id="calendar" style="--c:var(--c-cal)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="../img/icon-calendar.png" alt="">
+			<div>
+				<p class="p-kind">WordPress plugin · free edition</p>
+				<h2>Eigyo Calendar<small>営業日カレンダー, a business day calendar</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>For:</strong> shops and offices in Japan that want their website to show when they are open, and are tired of typing in the national holidays every year. "Eigyo" means "open for business".</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>What changes on your site</h3>
+				<ul>
+					<li>Set your closing days once ("every Sunday", "2nd and 4th Wednesday", "last Friday") and the monthly calendar follows them.</li>
+					<li>Japanese national holidays, substitute holidays and citizens' holidays are calculated in the plugin from the holiday law (2000–2099). There is no holiday list to update.</li>
+					<li>Your site says "Open today" or "Closed today, our next business day is …". On cached pages, once the calendar's script runs, "today" follows the visitor's clock in your site's time zone.</li>
+					<li>Add a one-off closure by clicking the date on a calendar in the settings.</li>
+				</ul>
+				<p class="note">The holiday calculation was checked against the Cabinet Office's published holiday list for 2000–2027.</p>
+			</div>
+			<figure>
+				<div class="pair">
+					<div><span class="tag tag-free">Free</span><div class="shot"><img width="900" height="667" src="../img/calendar-free.webp" alt="Free calendar showing Sundays and holidays as closed days" loading="lazy"></div></div>
+					<div><span class="tag tag-pro">Pro</span><div class="shot"><img width="900" height="667" src="../img/calendar-pro.webp" alt="Pro calendar with a morning-only mark on Thursdays and Saturdays and the year-end closure on December 30 and 31" loading="lazy"></div></div>
+				</div>
+				<figcaption class="cap">The same fictional clinic. Pro adds morning-only days and the year-end closure.</figcaption>
+			</figure>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">Free</span> edition</h3>
+				<ul>
+					<li>Closing days by weekday or by week of the month</li>
+					<li>Japanese national holidays, calculated automatically</li>
+					<li>Special closing days and special business days, typed or clicked</li>
+					<li>"Today's status" text</li>
+					<li>Previous and next month buttons (up to 24 months ahead and back)</li>
+					<li>Calendar colors chosen on the settings screen, with a preview</li>
+					<li>Block, shortcode or classic widget</li>
+					<li>Import closing days from XO Event Calendar or Biz Calendar, with one-click undo</li>
+				</ul>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> adds</h3>
+				<ul>
+					<li>Business day types such as "Morning only" or "By appointment", with their own color and mark</li>
+					<li>A closure notice bar at the top of every page, with the day you reopen</li>
+					<li>Long breaks entered as a period and repeated every year</li>
+					<li>Separate calendars for branches or departments (up to 20)</li>
+					<li>Business hours and an "Open now" line</li>
+					<li>Opening hours data for Google (whether Google shows it is up to Google)</li>
+					<li>Images of the month's business days for Instagram, LINE or the shop door, and a one-page A4 yearly calendar with the number of business days</li>
+					<li>A date field for Contact Form 7 where closed days cannot be picked</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro pricing</h3>
+			<table class="price">
+				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Yearly</th><td>$29</td><td>$59</td><td>$99</td></tr>
+					<tr><th scope="row">Lifetime</th><td>$59</td><td>$119</td><td>$199</td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>Free 14-day trial, no card needed. If you do not buy, the Pro features stop and the calendar goes back to the free edition. Your settings are kept.</li>
+				<li>Pro is an add-on: keep the free edition installed.</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://wordpress.org/plugins/eigyo-calendar/">Get the free edition (WordPress.org)</a>
+			<a class="btn btn-sub" href="https://wordpress.org/plugins/eigyo-calendar/?preview=1">Try it without installing (Live Preview)</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-calendar/">Pro page (in Japanese)</a>
+		</div>
+		<p class="need">Requires WordPress 6.6 or later and PHP 7.4 or later. The form features need Contact Form 7 (free).</p>
+	</div>
+</section>
+
+<!-- ===== Eigyo Guard ===== -->
+<section class="product soft" id="guard" style="--c:var(--c-guard)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="../img/icon-guard.png" alt="">
+			<div>
+				<p class="p-kind">WordPress plugin · free edition</p>
+				<h2>Eigyo Guard<small>営業メールガード, a sales message filter for Contact Form 7</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>For:</strong> Japanese business websites whose Contact Form 7 inbox fills up with sales pitches ("フォーム営業"), so that real inquiries are missed or answered late. It is not a general spam filter: it looks for the sales pitch only.</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>What changes in your inbox</h3>
+				<ul>
+					<li>A message judged as a sales pitch still arrives, with a mark at the start of the subject (【営業の可能性】, "possibly sales"). Filter on that mark in your mail program, or send such messages to another address, and your inbox keeps the real inquiries.</li>
+					<li>Nothing is deleted. If a real inquiry gets the mark, you still receive it, and one link at the end of the mail tells the plugin never to mark that sender again.</li>
+					<li>The check runs on your own site. The message is not sent to any outside service, and there is no limit on messages or forms.</li>
+					<li>Your auto-reply is not sent to sales messages, or when the name or subject contains a link. Some senders type someone else's address into your form so that your auto-reply carries their text to that person; this is the protection against it.</li>
+				</ul>
+			</div>
+			<figure>
+				<div class="shot"><img width="960" height="786" src="../img/guard-mail.webp" alt="A message that arrived with 【営業の可能性】 in the subject, with the reasons and two teach links at the end (in Japanese)" loading="lazy"></div>
+				<figcaption class="cap">A marked message (sample, fictional sender)</figcaption>
+			</figure>
+		</div>
+
+		<div class="honest">
+			<p><strong>How well it works.</strong> Tested in November 2026 on real messages the check had never seen (standard strictness): 17 of 18 full-text sales messages and 24 of 28 short ones were marked. 2 of 43 genuine inquiries were marked by mistake. The messages used in this test were later added to the examples the check learns from.</p>
+			<p>Not every sales message can be told apart. That is why nothing is deleted, the reasons are shown, and a correction takes one click.</p>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">Free</span> edition</h3>
+				<ul>
+					<li>Sales detection with three levels of strictness</li>
+					<li>Mark in the subject, optional separate address, and an "X-Eigyo-Guard" header for mail filters</li>
+					<li>The reasons, and one-click "teach" links</li>
+					<li>Lists of senders and words to always treat as sales, or never to check</li>
+					<li>A field people cannot see, to catch automatic sending tools</li>
+					<li>A "no sales" notice for your forms</li>
+					<li>Auto-reply protection and a limit on submissions per sender</li>
+					<li>Status tab with this month's numbers, and a "Try a message" tab</li>
+					<li>Japanese screens from the first day</li>
+				</ul>
+				<p class="note">No limits, nothing locked.</p>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> adds</h3>
+				<ul>
+					<li>A "hold box" on your site: sales messages are kept there instead of being mailed to you</li>
+					<li>Read, delete, or deliver any held message as a normal inquiry with one click</li>
+					<li>A daily or weekly summary mail of what was held</li>
+					<li>Search, filters and actions on many messages at once</li>
+					<li>Turn holding off for individual forms</li>
+					<li>Automatic removal after a number of days you set (30 by default)</li>
+					<li>Export and import of the settings</li>
+				</ul>
+				<p class="note">Messages with attachments are not held; they arrive with the mark. Deleting Pro from the Plugins screen also deletes the held messages (deactivating it deletes nothing).</p>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro pricing</h3>
+			<table class="price">
+				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Yearly</th><td>$19</td><td>$39</td><td>$79</td></tr>
+					<tr><th scope="row">Lifetime</th><td>$39</td><td>$79</td><td>$159</td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>Free 14-day trial, no card needed. When it ends nothing is charged and there is nothing to cancel. Held messages stay; new sales messages arrive with the mark, as in the free edition.</li>
+				<li>Pro is an add-on: keep the free edition and Contact Form 7 active.</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Get the free edition (WordPress.org)</a>
+			<a class="btn btn-sub" href="https://wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">Try it without installing (Live Preview)</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-guard/">Product page (in Japanese)</a>
+		</div>
+		<p class="need">Requires Contact Form 7, WordPress 6.8 or later and PHP 7.4 or later. Other form plugins are not supported yet.</p>
+	</div>
+</section>
+
+<!-- ===== Kessai Guard ===== -->
+<section class="product" id="kessai" style="--c:var(--c-kessai)">
+	<div class="wrap">
+		<div class="p-head">
+			<img width="128" height="128" src="../img/icon-kessai.png" alt="">
+			<div>
+				<p class="p-kind">WordPress plugin · free edition</p>
+				<h2>Kessai Guard<small>Card testing and fake order protection for WooCommerce</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>For:</strong> WooCommerce stores that take card payments. In a card testing attack, bots push hundreds of stolen card numbers through your checkout, and you are left with gateway fees, chargebacks, failed orders and, in the worst case, a suspended payment account. "Kessai" means payment in Japanese.</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>What changes at your checkout</h3>
+				<ul>
+					<li>Attack requests are stopped before WooCommerce creates an order and before your payment gateway is asked about the card.</li>
+					<li>No CAPTCHA for customers. Real browsers solve a small puzzle in the background and get a signed pass; scripts that post straight to the checkout have none.</li>
+					<li>Attacks that change their IP address with every request show up in store-wide numbers. When failed payments burst, attack mode switches on by itself, and you get an email when it starts and when it is over.</li>
+					<li>The log gives the reason in a sentence, such as "5 payment attempts from the same IP address within 10 minutes (limit 5)".</li>
+					<li>A mistyped postcode does not count as a payment attempt. A shopper stopped by mistake gets a short check to try again. If the plugin itself runs into an error, the order goes through.</li>
+				</ul>
+				<p class="note">It does not replace 3-D Secure or your gateway's fraud screening. Keep both on.</p>
+			</div>
+			<figure>
+				<div class="shot"><img width="960" height="862" src="../img/kessai-log.webp" alt="Kessai Guard activity log with date, event, reason, location and IP address for each blocked request (in Japanese)" loading="lazy"></div>
+				<figcaption class="cap">Activity log in the free edition (fictional store, Japanese screen)</figcaption>
+			</figure>
+		</div>
+
+		<div class="fp">
+			<div>
+				<h3><span class="tag tag-free">Free</span> edition</h3>
+				<ul>
+					<li>Limits on payment attempts and failed payments per IP address, customer account, email address and browser session</li>
+					<li>Browser check without a CAPTCHA</li>
+					<li>Attack mode with three defence levels and an emergency release</li>
+					<li>The same message for every declined payment, so card testers learn nothing (optional)</li>
+					<li>Login and registration limits; coupon guessing and cart flooding limits</li>
+					<li>A risk score from 0 to 100 for every order, with the reasons</li>
+					<li>A self-check for Japan's Credit Card Security Guidelines (version 6.1), printable (an aid, not a certificate). The free edition covers item 5, measures against card testing, of the security checklist that Japanese payment providers ask for</li>
+					<li>Monitor mode: log what would be blocked without blocking</li>
+				</ul>
+				<p class="note">The free edition never stops or holds an order because of its score.</p>
+			</div>
+			<div>
+				<h3><span class="tag tag-pro">Pro</span> adds</h3>
+				<ul>
+					<li>Hold risky paid orders before they ship, with a review list (nothing is refunded or cancelled automatically)</li>
+					<li>Extra verification, a six-digit email code, or refusing the order</li>
+					<li>Custom rules with a shadow mode to try them first, and purchase limits per customer</li>
+					<li>Risk data and the 3-D Secure result from WooPayments and the WooCommerce Stripe Gateway</li>
+					<li>Dispute evidence reports and an early warning on the dispute ratio</li>
+					<li>Two-step verification and login codes for customer accounts</li>
+					<li>Alerts to LINE, Slack, Chatwork and others; a monthly report</li>
+					<li>Site security: a secret login address for staff, a weekly site inspection, a watch over the code the checkout loads, and draft answers for the card companies' security checklist</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="buy">
+			<h3>Pro pricing</h3>
+			<table class="price">
+				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Yearly</th><td>$39</td><td>$79</td><td>$149</td></tr>
+					<tr><th scope="row">Lifetime</th><td>$79</td><td>$159</td><td>$299</td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li>Free 14-day trial, no card needed. If you do not buy, the Pro-only features stop and the free protection stays. Your settings are kept.</li>
+				<li>Pro is a separate plugin that contains the whole free edition. Activating it switches the free edition off and keeps its settings and log.</li>
+			</ul>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition (WordPress.org)</a>
+			<a class="btn btn-sub" href="https://wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Try it without installing (Live Preview)</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/kessai-guard/">Product page (in Japanese)</a>
+		</div>
+		<p class="need">Requires WooCommerce, WordPress 6.5 or later and PHP 7.4 or later. Works on multisite.</p>
+	</div>
+</section>
+
+<!-- ===== FoliTY ===== -->
+<section class="product soft" id="folity" style="--c:var(--c-folity)">
+	<div class="wrap">
+		<div class="p-head">
+			<span class="ph" aria-hidden="true">.pub</span>
+			<div>
+				<p class="p-kind">Windows app · free for everyone</p>
+				<h2>FoliTY<small>Open Publisher files without Publisher</small></h2>
+			</div>
+		</div>
+		<p class="who"><strong>For:</strong> anyone with flyers, newsletters or other .pub files made in Microsoft Publisher who needs to open, print or convert them without Publisher.</p>
+
+		<div class="p-grid">
+			<div>
+				<h3>What it does</h3>
+				<ul>
+					<li>Microsoft Publisher reached the end of support in October 2026. FoliTY opens .pub files without Publisher or Microsoft 365.</li>
+					<li>Read them, edit the text, print them, and save them as PDF, Word or PowerPoint, one file or a whole folder. A report lists anything that may look different from Publisher.</li>
+					<li>It works entirely on your computer. Nothing is uploaded, no account is needed, and it works offline.</li>
+				</ul>
+			</div>
+			<div>
+				<h3>Price and requirements</h3>
+				<ul>
+					<li>Every feature is free for everyone: at home, at school and at work. No trial, no sign-up.</li>
+					<li>Windows 10 and 11 (64-bit). No administrator rights needed.</li>
+					<li>Files saved by Publisher 97 to Publisher 2010 open in testing. Files from Publisher 2013 and later have not been tested yet.</li>
+				</ul>
+			</div>
+		</div>
+		<div class="cta-row">
+			<a class="btn btn-main" href="https://github.com/TYStudio-JP/FoliTY/releases/latest">Download for Windows (GitHub)</a>
+			<a class="btn btn-sub" href="https://tystudio-jp.github.io/FoliTY/">Website</a>
+			<a class="btn btn-sub" href="https://github.com/TYStudio-JP/FoliTY">Source code</a>
+		</div>
+		<p class="need">On the download page, choose "FoliTY-Setup-(version).exe". SHA256SUMS.txt on the same page lets you check that the file has not been altered. FoliTY is an independent program and is not affiliated with Microsoft.</p>
+	</div>
+</section>
+
+<!-- ===== Before you install ===== -->
+<section id="trust">
+	<div class="wrap">
+		<h2>Before you install</h2>
+		<p>Questions a careful site owner asks about a plugin from someone they do not know, with a link wherever there is a place to check the answer.</p>
+
+		<div class="trust">
+			<div class="card">
+				<h3>The free editions are on the official WordPress.org directory</h3>
+				<p>Plugins submitted to WordPress.org are reviewed by hand before they are listed, for common errors and for compliance with the directory's guidelines. That is not a guarantee of safety. You can also find them by name from the Plugins screen of your dashboard.</p>
+				<p class="check">Check: <a href="https://wordpress.org/plugins/developers/add/">How WordPress.org reviews new plugins</a> · <a href="https://profiles.wordpress.org/tystudiojp/">TYStudio's profile (tystudiojp)</a></p>
+			</div>
+
+			<div class="card">
+				<h3>You can try the screens first</h3>
+				<p>All three plugins have a "Live Preview" button on WordPress.org. It lets you try the admin screens in your browser without installing anything on your site.</p>
+				<p class="check">Try: <a href="https://wordpress.org/plugins/eigyo-calendar/?preview=1">Eigyo Calendar</a> · <a href="https://wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">Eigyo Guard</a> · <a href="https://wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Kessai Guard</a></p>
+			</div>
+
+			<div class="card">
+				<h3>No card for the trial</h3>
+				<p>Each Pro edition can be tried for 14 days with an email address and a name. No card is registered, so nothing is charged when the trial ends and there is nothing to cancel.</p>
+				<p class="check">Check: the trial section of each product page, <a href="https://tystudio-jp.github.io/eigyo-calendar/#trial">Eigyo Calendar</a> · <a href="https://tystudio-jp.github.io/eigyo-guard/#trial">Eigyo Guard</a> · <a href="https://tystudio-jp.github.io/kessai-guard/#trial">Kessai Guard</a> (in Japanese)</p>
+			</div>
+
+			<div class="card">
+				<h3>Full refund within 14 days</h3>
+				<p>Within 14 days of buying, you get your money back in full, whatever the reason. Reply to the email you received when you bought and ask for a refund; the money goes back to the payment method you used. Prices are charged in US dollars, so if your card is in another currency, the amount you get back can differ a little with the exchange rate.</p>
+				<p class="check">Check: the pricing section of each product page, <a href="https://tystudio-jp.github.io/eigyo-calendar/#price">Eigyo Calendar</a> · <a href="https://tystudio-jp.github.io/eigyo-guard/#price">Eigyo Guard</a> · <a href="https://tystudio-jp.github.io/kessai-guard/#price">Kessai Guard</a> (in Japanese)</p>
+			</div>
+
+			<div class="card">
+				<h3>Freemius is the seller</h3>
+				<p>Pro is sold through Freemius, Inc. (USA), which handles the sale and the payment as the seller. You pay in US dollars with a major credit or debit card (JCB included) or PayPal; bank transfer is not available. Your card company may add a foreign transaction fee. The receipt arrives as a PDF by email.</p>
+				<p class="check">Check: <a href="https://freemius.com/terms/">Freemius terms of service</a> · <a href="https://freemius.com/privacy/">Freemius privacy policy</a></p>
+			</div>
+
+			<div class="card">
+				<h3>Pro keeps working after a yearly licence ends</h3>
+				<p>If you do not renew a yearly licence, the Pro features keep working. Only new versions and support stop. A lifetime licence includes new versions at no extra cost.</p>
+				<p>Yearly licences renew automatically. To stop renewal, log in to the Freemius customer portal (<a href="https://customers.freemius.com/">customers.freemius.com</a>) with the email address you bought with and turn auto-renewal off. You can do this at any time, and a reminder email is sent about a month before the renewal date.</p>
+			</div>
+
+			<div class="card">
+				<h3>What gets deleted or stopped, stated plainly</h3>
+				<p>The free edition of Eigyo Guard delivers sales messages instead of deleting them. Messages held by Pro are deleted automatically after the number of days you set (30 by default), and are also deleted if you delete Pro.</p>
+				<p>Kessai Guard exists to stop payment attempts it considers an attack. The free edition never stops or holds an order because of its risk score, and lets the order through if the plugin itself runs into an error. When Pro holds an order, nothing is refunded or cancelled automatically.</p>
+				<p class="check">Check: <a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Eigyo Guard</a> · <a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard</a> on WordPress.org</p>
+			</div>
+
+			<div class="card">
+				<h3>Changes to the free editions are on record</h3>
+				<p>The changelog of each free edition is on its WordPress.org page, under Development. The code of each free edition is public in the WordPress.org repository.</p>
+				<p class="check">Changelog: <a href="https://wordpress.org/plugins/eigyo-calendar/#developers">Eigyo Calendar</a> · <a href="https://wordpress.org/plugins/tystudio-eigyo-guard/#developers">Eigyo Guard</a> · <a href="https://wordpress.org/plugins/tystudio-kessai-guard/#developers">Kessai Guard</a><br>Code of the free edition: <a href="https://plugins.svn.wordpress.org/eigyo-calendar/trunk/">Eigyo Calendar</a> · <a href="https://plugins.svn.wordpress.org/tystudio-eigyo-guard/trunk/">Eigyo Guard</a> · <a href="https://plugins.svn.wordpress.org/tystudio-kessai-guard/trunk/">Kessai Guard</a></p>
+			</div>
+
+			<div class="card">
+				<h3>The shops in the screenshots are fictional</h3>
+				<p>The screenshots on this page and the product pages were taken on sample sites made for the purpose. Shop names, senders, email addresses and order data are all fictional.</p>
+			</div>
+		</div>
+
+		<h3 style="margin-top:36px">Where your data goes</h3>
+		<p>A summary of what each plugin's WordPress.org description and product page say.</p>
+		<table class="datatable">
+			<thead><tr><th>Product</th><th>Free edition</th><th>Pro</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Eigyo Calendar</th><td data-h="Free edition">No outside service is contacted. Holidays are calculated in the plugin; other months are loaded from your own site.</td><td data-h="Pro">Talks to Freemius only to check the licence and deliver updates. Images, the yearly calendar and PDFs are made in your browser and sent nowhere.</td></tr>
+				<tr><th scope="row">Eigyo Guard</th><td data-h="Free edition">Makes no outside requests. Messages are checked on your site and not sent anywhere. The list of recent checks keeps no message, subject, name, full address or IP address.</td><td data-h="Pro">Held messages are stored in your site's database and not sent to any other service. The only outside contact is Freemius, for the licence and updates.</td></tr>
+				<tr><th scope="row">Kessai Guard</th><td data-h="Free edition">No outside service takes part in checking a request. Data leaves your site only if you opt in to Freemius after activation or switch on the optional CAPTCHA. No data about your shoppers or orders is ever sent to Freemius.</td><td data-h="Pro">Sends your site address and version to Freemius for the licence and updates. The site inspection sends the names and versions of your plugins and themes to WPVulnerability and downloads the official checksums from WordPress.org. Alerts go only where you set them up.</td></tr>
+				<tr><th scope="row">FoliTY</th><td data-h="Free">Works entirely on your computer. Nothing is uploaded, and problem reports are never sent automatically.</td><td data-h="Pro">(There is no Pro edition.)</td></tr>
+			</tbody>
+		</table>
+
+		<h3 style="margin-top:36px">Where to ask a question</h3>
+		<table class="datatable">
+			<thead><tr><th>Product</th><th>Where</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Eigyo Calendar</th><td data-h="Where">The <a href="https://wordpress.org/support/plugin/eigyo-calendar/">support forum on WordPress.org</a>. With Pro (including the trial), the contact link at the bottom of its settings screen.</td></tr>
+				<tr><th scope="row">Eigyo Guard</th><td data-h="Where">The <a href="https://wordpress.org/support/plugin/tystudio-eigyo-guard/">support forum on WordPress.org</a>. Questions in Japanese: the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfMJnFDLr8Vd-La6FaE15hJoSJ3kc9CMrV9UDR3-fDNLq-VRg/viewform">contact form</a> (usually answered by email within three business days).</td></tr>
+				<tr><th scope="row">Kessai Guard</th><td data-h="Where">The <a href="https://wordpress.org/support/plugin/tystudio-kessai-guard/">support forum on WordPress.org</a>. Questions before buying, in Japanese: the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeoTh2E6F-90EY7L_IXq_YaSnYkKIc6aOFOYyereqdNgl5Qhg/viewform">contact form</a> (usually answered within three business days).</td></tr>
+				<tr><th scope="row">FoliTY</th><td data-h="Where">"Report a problem…" in the app makes a report to email, or open a <a href="https://github.com/TYStudio-JP/FoliTY/issues">GitHub issue</a>.</td></tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<!-- ===== Who makes these ===== -->
+<section class="soft" id="who">
+	<div class="wrap narrow">
+		<h2>Who makes these</h2>
+		<div class="who-made">
+			<p>TYStudio is the name these plugins and apps are published under. It has published plugins on WordPress.org since November 2026. The maker's name and location are not published.</p>
+			<p>The plugins are new, so they have almost no user reviews yet, and installing something from a maker who gives no name takes some trust. Here is what you can check yourself before paying, and what keeps you covered afterwards.</p>
+			<ul>
+				<li><strong>Freemius handles the money.</strong> Pro is sold by Freemius, Inc. (USA), which handles the sale and the payment as the seller. Within 14 days of buying, you get a full refund, whatever the reason.</li>
+				<li><strong>You can try it on your own site before paying.</strong> The free editions have no time limit. Pro can be tried for 14 days without registering a card. All three plugins have a Live Preview that shows the screens without installing anything.</li>
+				<li><strong>The free editions are open to inspection.</strong> They are published from TYStudio's WordPress.org account, <a href="https://profiles.wordpress.org/tystudiojp/">tystudiojp</a>, where anyone can read the code and the changelog of every version. The code of the Pro editions is not public.</li>
+				<li><strong>What you have keeps working.</strong> If a yearly licence is not renewed, the Pro features keep working. The free editions are licensed under the GPLv2 or later.</li>
+				<li><strong>Questions get an answer.</strong> The Eigyo Guard and Kessai Guard contact forms (in Japanese) are usually answered within three business days. In English, use the WordPress.org support forums listed above.</li>
+				<li><strong>The source of FoliTY is public.</strong> Except Word and PowerPoint export and batch conversion, it is on <a href="https://github.com/TYStudio-JP/FoliTY">GitHub</a>.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+	<div class="wrap narrow">
+		<h2>FAQ</h2>
+		<details><summary>Can I use only the free editions?</summary><p>Yes. None of the free editions has a trial period, and each WordPress.org description says that the free features stay free. The free Eigyo Guard has no limit on messages or forms.</p></details>
+		<details><summary>What happens to the free edition when I add Pro?</summary><p>Eigyo Calendar Pro and Eigyo Guard Pro are add-ons: keep the free edition active.</p><p>Kessai Guard Pro is a separate plugin that contains the whole free edition. Activating Pro switches the free edition off, and its settings and log carry over.</p></details>
+		<details><summary>Are the plugins in English?</summary><p>The plugins have English screens and Japanese translations. Eigyo Calendar and Eigyo Guard are made for Japanese websites (Japanese holidays, Japanese sales messages). Kessai Guard works for any WooCommerce store; its guideline check is shown when the admin language is Japanese or the store is in Japan. The product pages with Pro details are in Japanese.</p></details>
+		<details><summary>How many sites can I use them on?</summary><p>The free editions are licensed under the GPLv2 or later, so there is no limit on sites. Pro comes with a licence for 1 site, 5 sites or unlimited sites.</p></details>
+		<details><summary>Do I get a receipt?</summary><p>Yes. A receipt (PDF) is emailed after purchase. The seller is Freemius.</p></details>
+	</div>
+</section>
+
+</main>
+
+<footer class="bottom">
+	<div class="wrap">
+		<ul>
+			<li><a href="https://wordpress.org/plugins/eigyo-calendar/">Eigyo Calendar</a></li>
+			<li><a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Eigyo Guard</a></li>
+			<li><a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard</a></li>
+			<li><a href="https://tystudio-jp.github.io/FoliTY/">FoliTY</a></li>
+		</ul>
+		<ul>
+			<li><a href="https://profiles.wordpress.org/tystudiojp/">WordPress.org</a></li>
+			<li><a href="https://github.com/TYStudio-JP">GitHub</a></li>
+			<li><a href="https://x.com/TYStudioJP">X (@TYStudioJP)</a></li>
+			<li><a href="../" hreflang="ja" lang="ja">日本語</a></li>
+		</ul>
+		<p>Pro editions are sold by Freemius, Inc. (USA), which handles the sale and the payment as the seller. All shops, sites, senders and data in the screenshots are fictional. Eigyo Guard is an independent plugin by TYStudio and is not made by the Contact Form 7 team. FoliTY is not affiliated with Microsoft.</p>
+		<p>WordPress is a trademark of the WordPress Foundation. WooCommerce is a trademark of Automattic. Microsoft and Microsoft Publisher are trademarks of the Microsoft group of companies.</p>
+		<p>© 2026 TYStudio</p>
+	</div>
+</footer>
+
+</body>
+</html>

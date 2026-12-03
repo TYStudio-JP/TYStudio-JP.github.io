@@ -1,0 +1,28 @@
+# tystudio-jp.github.io
+
+TYStudio's product list. Published at https://tystudio-jp.github.io/ (Japanese) and https://tystudio-jp.github.io/en/ (English).
+
+TYStudio の製品一覧のページです。日本語版は https://tystudio-jp.github.io/ 、英語版は https://tystudio-jp.github.io/en/ で公開しています。
+
+## 載せている製品
+
+| 製品 | 何をするものか | 無料版 | 紹介ページ |
+|---|---|---|---|
+| 営業日カレンダー（Eigyo Calendar） | 定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/eigyo-calendar/) | [eigyo-calendar](https://tystudio-jp.github.io/eigyo-calendar/) |
+| 営業メールガード（TYStudio Eigyo Guard） | Contact Form 7 に届く営業メールを見分けて振り分ける WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-eigyo-guard/) | [eigyo-guard](https://tystudio-jp.github.io/eigyo-guard/) |
+| Kessai Guard | WooCommerce のカードテスト攻撃を、注文と決済の照会の前に止める WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-kessai-guard/) | [kessai-guard](https://tystudio-jp.github.io/kessai-guard/) |
+| FoliTY | Microsoft Publisher の .pub ファイルを Publisher なしで開く Windows アプリ（すべて無料） | [ダウンロード](https://github.com/TYStudio-JP/FoliTY/releases/latest) | [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/) |
+
+## 中身
+
+- `index.html` 日本語の入口ページ
+- `en/index.html` 英語の入口ページ
+- `404.html` 見つからないページ（入口へ戻るリンク）
+- `img/` ページで使う画像。製品の画面写真は各紹介ページのものを縮小して使っています
+- `.nojekyll` GitHub Pages で Jekyll を使わないための空のファイル
+
+静的な HTML と CSS だけで、外部のフォント・スクリプト・解析は読み込みません。
+
+画面写真のお店・サイト・送信元・データはすべて架空のものです。
+
+WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。
