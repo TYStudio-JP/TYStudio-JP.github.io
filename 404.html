@@ -5,16 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ページが見つかりません｜TYStudio</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#071220">
 <link rel="icon" href="/img/tystudio-mark.png" type="image/png">
 <style>
-body{margin:0;background:#fff;color:#1d2327;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.8}
-.wrap{max-width:640px;margin:0 auto;padding:64px 20px}
-img{display:block;width:56px;height:56px;margin-bottom:20px}
-h1{font-size:24px;line-height:1.5;margin:0 0 12px}
-p{margin:0 0 16px}
-a{color:#1a56db}
-.btn{display:inline-block;background:#1b3a5c;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;margin:4px 8px 4px 0}
-.en{border-top:1px solid #dcdcde;margin-top:28px;padding-top:20px;color:#50575e;font-size:15px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#071220;color:#f3f5f8;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;position:relative;overflow-x:hidden}
+body::before{content:"";position:absolute;left:0;top:0;width:120px;height:184px;background:#ff7826;clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+body::after{content:"";position:absolute;right:0;bottom:0;width:140px;height:230px;background:#2f7bfe;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
+.wrap{position:relative;z-index:1;width:100%;max-width:680px;margin:auto;padding:96px 24px}
+img{display:block;width:56px;height:56px;margin-bottom:28px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.35;letter-spacing:.01em;margin:0 0 16px;font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance}
+p{margin:0 0 18px;color:#b4bfce}
+a{color:#fff;text-underline-offset:.2em;text-decoration-color:rgba(255,255,255,.45)}
+a:hover{text-decoration-color:#fff}
+a:focus-visible{outline:2px solid #ff7826;outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:#fff;color:#071220;font-weight:700;text-decoration:none;border-radius:999px;padding:0 26px;margin:8px 0 10px;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{transform:translateY(-1px)}
+.links a{padding:10px 0}
+.en{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:28px;font-size:15px;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(max-width:640px){
+	body::before{width:56px;height:88px}
+	body::after{width:72px;height:118px}
+	.wrap{padding:72px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -23,7 +38,7 @@ a{color:#1a56db}
 	<h1>ページが見つかりませんでした</h1>
 	<p>アドレスが変わったか、ページがなくなった可能性があります。製品の一覧から探してください。</p>
 	<p><a class="btn" href="/">TYStudio の製品一覧へ</a></p>
-	<p>各製品の紹介ページ：<a href="/eigyo-calendar/">営業日カレンダー</a>／<a href="/eigyo-guard/">営業メールガード</a>／<a href="/kessai-guard/">Kessai Guard</a>／<a href="/FoliTY/ja/">FoliTY</a></p>
+	<p class="links">各製品の紹介ページ：<a href="/eigyo-calendar/">営業日カレンダー</a>／<a href="/eigyo-guard/">営業メールガード</a>／<a href="/kessai-guard/">Kessai Guard</a>／<a href="/FoliTY/ja/">FoliTY</a></p>
 	<div class="en" lang="en">
 		<p>Page not found. The address may have changed.</p>
 		<p><a href="/en/">Go to the list of TYStudio products</a></p>

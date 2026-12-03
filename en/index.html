@@ -21,491 +21,960 @@
 <meta property="og:image:alt" content="TYStudio logo">
 <meta property="og:url" content="https://tystudio-jp.github.io/en/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071220">
 <link rel="icon" href="../img/tystudio-mark.png" type="image/png">
 <style>
 :root{
-	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
-	--accent:#1b3a5c; --accent-ink:#ffffff; --accent-soft:#eaf0f6;
-	--warm:#fff4e5; --link:#1a56db;
-	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-folity:#091020;
+	--midnight:#071220; --midnight-2:#0e1c30; --orange:#ff7826; --orange-ink:#b8480c; --blue:#2f7bfe; --link:#1f5fd6;
+	--ink:#0b1524; --sub:#4a5565; --line:#e4e7ec; --line-2:#d3d9e1; --soft:#f5f6f8; --bg:#fff;
+	--on-dark:#f3f5f8; --on-dark-sub:#b4bfce; --on-dark-line:rgba(255,255,255,.12);
+	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-folity:#1f2a3a;
+	--r-lg:20px; --r-md:14px; --r-sm:10px;
+	--sh-1:0 1px 2px rgba(7,18,32,.05),0 6px 20px -8px rgba(7,18,32,.10);
+	--sh-2:0 1px 3px rgba(7,18,32,.10),0 28px 56px -20px rgba(7,18,32,.30);
+	--ease:cubic-bezier(.2,.7,.2,1);
+	--head-h:64px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.7}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+body:lang(en){font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.7;letter-spacing:0}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--link)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.narrow{max-width:780px}
-header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
-.brand img{width:32px;height:32px}
-nav.top-nav{display:flex;gap:16px;font-size:14px}
-nav.top-nav a{color:var(--ink);text-decoration:none}
-nav.top-nav a:hover{text-decoration:underline}
-@media(max-width:640px){nav.top-nav .wide{display:none}}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 18px;line-height:1.4;text-align:center}
-.btn-main{background:var(--accent);color:var(--accent-ink)}
-.btn-main:hover{filter:brightness(1.2)}
-.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-.note{font-size:14px;color:var(--sub)}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-section.soft{background:var(--soft)}
-h1{font-size:clamp(24px,5.6vw,36px);line-height:1.35;margin:0 0 18px}
-h2{font-size:clamp(22px,3.4vw,28px);line-height:1.4;margin:0 0 18px}
-h3{font-size:19px;line-height:1.4;margin:0 0 10px}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.dark:focus-visible{outline-color:#8fb4ff}
 p{margin:0 0 16px}
-.hero{padding:44px 0 48px}
-.hero .lead{font-size:18px}
-.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
-.picker{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:760px){.picker{grid-template-columns:1fr 1fr}}
-.picker a{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
-.picker a:hover{border-color:var(--c)}
-.jump{margin:20px 0 0;font-size:15px;line-height:2}
-.jump a{white-space:nowrap}
-.picker img{width:44px;height:44px;flex:none;border-radius:8px}
-.picker .ph{width:44px;height:44px;flex:none;border-radius:8px;background:var(--c-folity);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-.picker b{display:block;font-size:17px}
-.picker span{display:block;font-size:15px;color:var(--sub);line-height:1.5}
-.product{border-top:6px solid var(--c)}
-.p-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.p-head img,.p-head .ph{width:56px;height:56px;flex:none;border-radius:10px}
-.p-head .ph{background:var(--c-folity);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-.p-head h2{margin:0}
-.p-head h2 small{display:block;font-size:15px;font-weight:400;color:var(--sub)}
-.p-kind{display:inline-block;font-size:13px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:1px 10px;margin:0 0 4px}
-.who{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:16px}
-section.soft .who{background:#fff}
-.p-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start;margin-top:8px}
-@media(min-width:880px){.p-grid{grid-template-columns:6fr 5fr;gap:36px}}
-.p-grid ul,.fp ul{margin:0 0 12px;padding-left:1.2em}
-.p-grid li,.fp li{margin-bottom:6px}
-figure{margin:0}
-.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.cap{font-size:14px;color:var(--sub);margin-top:8px}
-.pair{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:560px){.pair{grid-template-columns:1fr 1fr;gap:10px}}
-.p-grid > *,.pair > *,.fp > *,.trust > *{min-width:0}
-.pair .tag{margin-bottom:4px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:999px}
-.tag-free{background:#ececec;color:#3c434a}
-.tag-pro{background:var(--accent-soft);color:var(--accent)}
-.fp{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 0}
-@media(min-width:760px){.fp{grid-template-columns:1fr 1fr}}
-.fp > div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16px}
-.fp h3{font-size:17px;margin-bottom:8px}
-.honest{background:#fff;border:1px solid var(--line);border-left:6px solid #f08a24;border-radius:10px;padding:14px 18px;font-size:16px;margin:4px 0 16px}
+h1,h2,h3{font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance;color:inherit}
+h2{font-size:clamp(28px,3.1vw,40px);line-height:1.45;letter-spacing:.02em;margin:0 0 18px;font-weight:700}
+h3{font-size:19px;line-height:1.55;margin:0 0 10px;letter-spacing:.02em}
+:lang(en) h1,:lang(en) h2,:lang(en) h3{letter-spacing:-.01em}
+ul,ol{margin:0;padding:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.narrow{max-width:860px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{font-size:15px;color:var(--sub);line-height:1.75}
+@media(max-width:640px){.wrap{padding:0 20px}}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:50;background:var(--midnight);color:var(--on-dark);border-bottom:1px solid var(--on-dark-line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:var(--head-h)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.01em;min-height:44px}
+.brand img{width:34px;height:34px}
+nav.top-nav{margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.top-nav::-webkit-scrollbar{display:none}
+nav.top-nav ul{list-style:none;display:flex;gap:2px;white-space:nowrap;padding:4px 2px}
+nav.top-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--on-dark-sub);text-decoration:none;font-size:15px;font-feature-settings:"palt";transition:color .16s var(--ease),background-color .16s var(--ease)}
+nav.top-nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+header.top a.lang{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);transition:background-color .16s var(--ease)}
+header.top a.lang:hover{background:rgba(255,255,255,.08)}
+@media(max-width:760px){
+	header.top .wrap{gap:4px;padding-right:12px}
+	header.top a.lang{padding:0 12px;font-size:13px}
+	.brand{font-size:16px;gap:7px}
+	.brand img{width:28px;height:28px}
+	nav.top-nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+	nav.top-nav ul{padding:4px 28px 4px 10px}
+	nav.top-nav a{padding:0 12px;font-size:14px}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.4;text-align:center;text-decoration:none;letter-spacing:.02em;font-feature-settings:"palt";transition:transform .16s var(--ease),background-color .16s var(--ease),box-shadow .16s var(--ease),color .16s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--midnight)}
+.btn-light:hover{background:#eef2f7}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-main{background:var(--midnight);color:#fff}
+.btn-main:hover{background:#13243b}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn .arr{display:inline-block;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.btn .arr.down{transform:rotate(135deg);margin-top:-4px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:var(--on-dark);background:linear-gradient(var(--midnight),var(--midnight)) top/100% calc(100% - 270px) no-repeat,#fff;padding:88px 0 72px}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none}
+.hero::before{left:0;top:0;width:150px;height:230px;background:var(--orange);clip-path:polygon(0 0,100% 0,0 100%)}
+.hero::after{right:0;top:calc(100% - 270px - 300px);width:180px;height:300px;background:var(--blue);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-text{max-width:1000px;margin:0 auto;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--on-dark-sub);letter-spacing:.1em;margin:0 0 26px;font-feature-settings:"palt"}
+.kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--orange)}
+.hero h1{font-size:clamp(32px,4.3vw,56px);line-height:1.38;letter-spacing:.02em;margin:0 0 28px;font-weight:700}
+.hero h1 .h1-a,.hero h1 .h1-b{display:block}
+.hero h1 .h1-b{font-size:.5em;line-height:1.6;letter-spacing:.04em;margin-top:.7em;color:var(--on-dark-sub)}
+:lang(en) .hero h1{letter-spacing:-.02em;line-height:1.18}
+.hero .lead{font-size:18px;color:var(--on-dark-sub);max-width:33em;margin:0 auto 14px;text-wrap:balance}
+.hero .lead-s{font-size:15px;color:var(--on-dark-sub);margin:0 auto}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:36px 0 0}
+.stage-hero{position:relative;max-width:1080px;margin:64px auto 0;aspect-ratio:1080/560}
+.layer{position:absolute;margin:0;border-radius:12px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(7,18,32,.10),0 2px 6px rgba(7,18,32,.18),0 40px 80px -28px rgba(7,18,32,.55)}
+.layer-bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#f3f5f8;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:#3a4453;letter-spacing:.02em;font-feature-settings:"palt";white-space:nowrap;overflow:hidden}
+.layer-bar img{width:18px;height:18px;border-radius:5px}
+.layer-bar span{font-weight:400;color:var(--sub)}
+.layer-cal{left:0;top:0;width:58%;z-index:1}
+.layer-kessai{right:0;top:7%;width:41%;z-index:2}
+.layer-mail{right:7%;top:60%;width:44%;z-index:3}
+.layer-kessai > img{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.layer picture{display:block}
+@media(max-width:760px){
+	.hero{padding:64px 0 40px;background:linear-gradient(var(--midnight),var(--midnight)) top/100% calc(100% - 150px) no-repeat,#fff}
+	.hero::before{width:84px;height:130px}
+	.hero::after{display:none}
+	.hero .lead{font-size:17px}
+	.hero-cta .btn{flex:1 1 100%}
+	.stage-hero{aspect-ratio:auto;display:flex;flex-direction:column;margin-top:48px}
+	.layer{position:relative;inset:auto}
+	.layer-cal{width:94%}
+	.layer-kessai{width:78%;margin:-56px 0 0 auto}
+	.layer-mail{width:86%;margin:-24px 0 0 2%}
+	.layer-bar{height:28px;font-size:12px;padding:0 10px}
+	.layer-bar img{width:14px;height:14px}
+}
+
+/* ---------- facts band ---------- */
+.facts{padding:40px 0 8px}
+.facts-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-list li{padding:30px 28px 30px;border-left:1px solid var(--line)}
+.facts-list li:first-child{border-left:0;padding-left:0}
+.facts-list li:last-child{padding-right:0}
+.facts-list .fk{display:block;font-size:13px;font-weight:700;color:var(--orange-ink);letter-spacing:.06em;margin-bottom:8px;font-feature-settings:"palt"}
+.facts-list b{display:block;font-size:18px;line-height:1.55;font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance;margin-bottom:6px}
+.facts-list .fd{display:block;font-size:14px;color:var(--sub);line-height:1.7}
+@media(max-width:760px){.facts{padding-top:48px}}
+@media(max-width:960px){
+	.facts-list{grid-template-columns:1fr 1fr}
+	.facts-list li{padding:24px 20px}
+	.facts-list li:nth-child(odd){border-left:0;padding-left:0}
+	.facts-list li:nth-child(n+3){border-top:1px solid var(--line)}
+	.facts-list li:last-child{padding-right:20px}
+}
+@media(max-width:420px){
+	.facts-list li{padding:20px 14px}
+	.facts-list li:nth-child(even){padding-right:0}
+	.facts-list b{font-size:16px}
+	.facts-list .fd{font-size:13px}
+}
+
+/* ---------- sections ---------- */
+.sec{padding:120px 0}
+.sec-head{max-width:780px;margin:0 0 56px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--sub);letter-spacing:.1em;margin:0 0 16px;font-feature-settings:"palt"}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--orange)}
+.sec-lead{font-size:18px;color:var(--sub);max-width:38em;margin:0}
+.soft{background:var(--soft)}
+@media(max-width:760px){.sec{padding:72px 0}.sec-head{margin-bottom:36px}.sec-lead{font-size:17px}}
+
+/* ---------- picker ---------- */
+#products{padding-top:96px}
+.picker{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.picker a{position:relative;display:flex;flex-direction:column;height:100%;padding:28px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);color:var(--ink);text-decoration:none;box-shadow:var(--sh-1);transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.picker a:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 1px 2px rgba(7,18,32,.05),0 18px 36px -18px rgba(7,18,32,.28)}
+.picker img{width:52px;height:52px;border-radius:13px;margin-bottom:22px}
+.picker .pk-kind{font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.04em;font-feature-settings:"palt"}
+.picker b{display:block;font-size:21px;line-height:1.45;margin:2px 0 10px;font-feature-settings:"palt"}
+.picker .pk-t{display:block;font-size:15px;color:var(--sub);line-height:1.75;flex:1}
+.picker .pk-go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:700;color:var(--ink)}
+.picker .pk-go::after{content:"";width:6px;height:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(135deg);margin-top:-3px}
+@media(max-width:1060px){.picker{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+	.picker{grid-template-columns:1fr;gap:12px}
+	.picker a{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:20px 18px}
+	.picker img{width:48px;height:48px;border-radius:12px;margin:0;grid-row:1/4}
+	.picker b{font-size:18px;margin:0 0 4px}
+	.picker .pk-go{display:none}
+}
+.jump{margin:32px 0 0;font-size:15px;color:var(--sub);line-height:2}
+.jump a{white-space:nowrap;margin-right:14px}
+
+/* ---------- way ---------- */
+.way-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.way-grid li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 30px 28px}
+.way-grid .num{font-size:13px;font-weight:700;color:var(--orange-ink);letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.way-grid h3{font-size:20px;margin-bottom:12px}
+.way-grid p{font-size:16px;color:#2c3645;line-height:1.85;margin:0 0 22px;flex:1}
+:lang(en) .way-grid p{line-height:1.7}
+.way-grid p.basis{flex:none;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.9}
+.basis .bl{display:block;font-weight:700;letter-spacing:.04em;margin-bottom:2px}
+.basis a{color:var(--sub);white-space:nowrap;margin-right:12px}
+.basis a:hover{color:var(--link)}
+@media(max-width:1000px){.way-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.way-grid{grid-template-columns:1fr;gap:12px}.way-grid li{padding:24px 22px 20px}.way-grid h3{font-size:18px}}
+
+/* ---------- product ---------- */
+.product{padding:120px 0;border-top:1px solid var(--line)}
+.p-top{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:end;margin-bottom:44px}
+.p-id{display:flex;gap:20px;align-items:center}
+.p-id img{width:72px;height:72px;border-radius:18px;flex:none;box-shadow:var(--sh-1)}
+.p-kind{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--c);letter-spacing:.06em;margin:0 0 6px;font-feature-settings:"palt"}
+.p-kind::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-id h2{margin:0;line-height:1.3}
+.p-id h2 small{display:block;font-size:15px;font-weight:400;color:var(--sub);letter-spacing:.02em;margin-top:6px;line-height:1.5}
+.p-who{margin:0;font-size:17px;color:#2c3645;max-width:40em}
+.p-who strong{display:block;font-size:13px;color:var(--sub);letter-spacing:.08em;margin-bottom:4px}
+.stage{margin:0 0 64px}
+.stage-panel{position:relative;border-radius:var(--r-lg);padding:48px;background:var(--soft);background:color-mix(in srgb,var(--c) 7%,#f5f6f8);overflow:hidden}
+.shot{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(7,18,32,.08),var(--sh-2)}
+.shot-label{display:inline-flex;margin:0 0 10px}
+.stage .cap{font-size:14px;color:var(--sub);text-align:center;margin:16px auto 0;max-width:44em;line-height:1.7}
+.stage-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.stage-pair > div{min-width:0}
+.stage-one{max-width:880px;margin:0 auto}
+.stage-wide{max-width:960px;margin:0 auto}
+.stage-stack{display:grid;gap:20px;max-width:960px;margin:0 auto}
+.shot a{display:block;cursor:zoom-in}
+.shot picture{display:block}
+.tag{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;letter-spacing:.04em;line-height:1.5;font-feature-settings:"palt"}
+.tag-free{background:#fff;color:#2c3645;box-shadow:inset 0 0 0 1px var(--line-2)}
+.tag-pro{background:var(--midnight);color:#fff}
+.p-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+.points{list-style:none}
+.points li{position:relative;padding:0 0 0 34px;margin:0 0 18px;font-size:17px;line-height:1.85}
+:lang(en) .points li{line-height:1.7}
+.points li::before{content:"";position:absolute;left:2px;top:.55em;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.points li::after{content:"";position:absolute;left:8px;top:calc(.55em + 4px);width:5px;height:9px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg)}
+.p-main .note{margin-top:8px}
+.p-buy{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;box-shadow:var(--sh-1)}
+.p-buy h3{font-size:16px;margin:0 0 12px}
+.cmp{display:grid;gap:14px;margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.cmp div{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}
+.cmp .tag{justify-content:center;padding:3px 0}
+.cmp p{margin:0;font-size:15px;line-height:1.7;color:#2c3645}
+table{border-collapse:collapse;width:100%}
+table.price{font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 6px}
+table.price th,table.price td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top;font-weight:400}
+table.price thead th{font-size:13px;color:var(--sub);font-weight:700;padding-top:0;border-bottom-color:var(--line-2)}
+table.price thead th:first-child,table.price tbody th{text-align:left}
+table.price tbody th{font-size:14px;color:var(--sub);font-weight:700;white-space:nowrap}
+table.price td{font-size:18px;font-weight:700;color:var(--ink);line-height:1.4}
+table.price td span{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px}
+table.price tbody tr:last-child th,table.price tbody tr:last-child td{border-bottom:0}
+.terms-d{margin:14px 0 0;border-top:1px solid var(--line)}
+.terms-d > summary{list-style:none;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:48px;padding:10px 24px 10px 0;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);line-height:1.6;font-feature-settings:"palt"}
+.terms-d > summary::-webkit-details-marker{display:none}
+.terms-d > summary span{font-weight:400;color:var(--link);font-size:13px}
+.terms-d > summary::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .18s var(--ease)}
+.terms-d[open] > summary::after{transform:rotate(225deg);margin-top:-2px}
+.terms{list-style:none;margin:2px 0 0;font-size:14px;color:var(--sub);line-height:1.75}
+.terms li{position:relative;padding-left:14px;margin-bottom:6px}
+.terms li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.cta{display:grid;gap:0;margin:20px 0 0}
+.cta .btn{width:100%;min-height:52px;padding:12px 16px;font-size:15px}
+.cta .btn-main{margin-bottom:8px}
+.cta .btn-line{justify-content:space-between;min-height:50px;padding:10px 4px;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line);text-align:left}
+.cta .btn-main + .btn-line{border-top:0}
+.cta .btn-line::after{content:"";flex:none;width:7px;height:7px;border-top:2px solid var(--sub);border-right:2px solid var(--sub);transform:rotate(45deg);margin-right:4px}
+.cta .btn-line:hover{transform:none;box-shadow:none;color:var(--link)}
+.more{margin:56px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more > summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:72px;padding:14px 0;cursor:pointer;font-weight:700;font-size:17px}
+.more > summary::-webkit-details-marker{display:none}
+.more > summary .ms{font-weight:400;font-size:14px;color:var(--sub)}
+.more > summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin-top:-6px;transition:transform .18s var(--ease)}
+.more[open] > summary::after{transform:rotate(225deg);margin-top:6px}
+.more > summary:hover{color:var(--link)}
+.fp{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:8px 0 36px}
+.fp > div{min-width:0;background:var(--soft);border-radius:var(--r-md);padding:26px 28px}
+.fp h3{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:14px}
+.fp ul{padding-left:1.2em;font-size:16px;line-height:1.8}
+.fp li{margin-bottom:8px}
+.fp li::marker{color:var(--sub)}
+.fp .note{margin:14px 0 0}
+.need{display:flex;gap:16px;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--sub);line-height:1.75}
+.need strong{flex:none;color:var(--ink);font-size:13px;letter-spacing:.06em;padding-top:2px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 20px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.proof div{padding:22px 22px 20px;border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-bottom:8px;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.proof b small{font-size:18px;font-weight:400;color:var(--sub);margin-left:2px}
+.proof span{display:block;font-size:14px;color:var(--sub);line-height:1.6}
+.honest{border-left:3px solid var(--orange);padding:2px 0 2px 22px;margin:0 0 8px;font-size:16px;color:#2c3645}
 .honest p:last-child{margin-bottom:0}
-.buy{margin-top:20px}
-table{width:100%;border-collapse:collapse;background:#fff}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-thead th{background:var(--soft)}
-table.price{font-size:16px;max-width:560px}
-table.price td,table.price thead th{text-align:center}
-@media(max-width:420px){table.price{font-size:15px}table.price th,table.price td{padding:6px 4px}}
-.buy ul{margin:12px 0 0;padding-left:1.2em;font-size:15px;color:var(--sub)}
-.buy li{margin-bottom:4px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px}
-@media(max-width:520px){.cta-row .btn{flex:1 1 100%}}
-.need{font-size:15px;color:var(--sub);margin-top:8px}
-.trust{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:860px){.trust{grid-template-columns:1fr 1fr}}
-.trust .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:16px}
-.trust .card h3{font-size:18px}
-.trust .card p:last-child{margin-bottom:0}
-.check{font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.honest-block{margin:40px 0 0}
+.proof-h{font-size:19px;margin:0 0 16px}
+@media(max-width:960px){
+	.p-top{grid-template-columns:1fr;gap:20px;align-items:start}
+	.p-main{grid-template-columns:1fr;gap:40px}
+	.stage-panel{padding:32px}
+}
+@media(max-width:640px){
+	.product{padding:72px 0}
+	.p-top{margin-bottom:28px}
+	.p-id{gap:14px}
+	.p-id img{width:56px;height:56px;border-radius:14px}
+	.p-who{font-size:16px}
+	.stage{margin-bottom:40px}
+	.stage-panel{padding:16px;border-radius:var(--r-md);margin:0 -4px}
+	.stage-pair{grid-template-columns:1fr;gap:18px}
+	.shot{border-radius:8px}
+	.tag{font-size:12px;padding:2px 10px}
+	.stage-stack{gap:12px}
+	.points li{font-size:16px;padding-left:30px;margin-bottom:14px}
+	.p-buy{padding:22px 18px}
+	.cmp div{grid-template-columns:64px 1fr}
+	.more{margin-top:40px}
+	.more > summary{flex-wrap:wrap;gap:2px 12px;padding-right:28px;position:relative}
+	.more > summary::after{position:absolute;right:4px;top:50%;margin-top:-8px}
+	.more[open] > summary::after{margin-top:-2px}
+	.fp{grid-template-columns:1fr;gap:12px}
+	.fp > div{padding:20px 18px}
+	.fp ul{font-size:15px}
+	.need{flex-direction:column;gap:4px;font-size:14px}
+	.proof b{font-size:26px}
+	.proof b small{font-size:15px}
+	.proof div{padding:16px 12px}
+	.proof span{font-size:13px}
+	.honest{font-size:15px;padding-left:16px}
+}
+
+/* ---------- trust ---------- */
+.trust{columns:2;column-gap:20px}
+.trust > *{break-inside:avoid;margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 30px 26px;font-size:16px;line-height:1.85}
+:lang(en) .card{line-height:1.7}
+.card .ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--midnight);margin-bottom:18px}
+.card .ic svg{width:22px;height:22px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{color:#2c3645}
+.card p:last-child{margin-bottom:0}
+.check{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px;margin-top:18px;line-height:1.9}
 .check a{overflow-wrap:anywhere}
-.datatable{font-size:15px}
-.datatable th[scope=row]{white-space:nowrap;background:var(--soft)}
-@media(max-width:600px){
+.sub-h{font-size:22px;margin:80px 0 10px}
+.sub-lead{color:var(--sub);margin:0 0 24px;font-size:16px}
+.tbl{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+.datatable{font-size:15px;line-height:1.8}
+:lang(en) .datatable{line-height:1.65}
+.datatable th,.datatable td{padding:18px 22px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.datatable thead th{border-top:0;background:var(--soft);font-size:13px;color:var(--sub);letter-spacing:.06em;padding-top:12px;padding-bottom:12px}
+.datatable th[scope=row]{white-space:nowrap;font-weight:700;width:1%}
+.datatable td{color:#2c3645}
+@media(max-width:860px){.trust{columns:1}.trust > *{margin-bottom:12px}}
+@media(max-width:640px){
+	.card{padding:22px 20px 20px;font-size:15px}
+	.card .ic{width:36px;height:36px;margin-bottom:14px}
+	.sub-h{margin-top:56px;font-size:20px}
+	.tbl{border:0;border-radius:0;overflow:visible;background:transparent}
 	.datatable thead{display:none}
 	.datatable,.datatable tbody,.datatable tr,.datatable th,.datatable td{display:block;width:100%}
-	.datatable tr{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
-	.datatable th,.datatable td{border:0;border-top:1px solid var(--line)}
-	.datatable th[scope=row]{border-top:0}
-	.datatable td::before{content:attr(data-h);display:block;font-weight:700;font-size:13px;color:var(--sub)}
+	.datatable tr{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:12px;overflow:hidden}
+	.datatable th,.datatable td{padding:14px 18px}
+	.datatable th[scope=row]{border-top:0;background:var(--soft);width:100%}
+	.datatable td::before{content:attr(data-h);display:block;font-weight:700;font-size:13px;color:var(--sub);margin-bottom:2px}
 }
-.who-made{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
-.who-made ul{margin:0;padding-left:1.2em}
-.who-made li{margin-bottom:8px}
-details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
-details p{margin:12px 0 0}
-footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
-footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ---------- who ---------- */
+.who-made{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:44px 48px;font-size:17px;line-height:1.9}
+:lang(en) .who-made{line-height:1.75}
+.who-made > p{color:#2c3645}
+.who-made ul{list-style:none;margin:28px 0 0;border-top:1px solid var(--line)}
+.who-made li{position:relative;padding:18px 0 18px 30px;border-bottom:1px solid var(--line);font-size:16px;color:#2c3645}
+.who-made li:last-child{border-bottom:0;padding-bottom:0}
+.who-made li::before{content:"";position:absolute;left:2px;top:calc(18px + .62em);width:8px;height:8px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+.who-made li strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:640px){.who-made{padding:26px 20px;font-size:16px}.who-made li{font-size:15px;padding-left:24px}.who-made li strong{font-size:16px}}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;position:relative;display:flex;align-items:center;min-height:68px;padding:18px 48px 18px 0;cursor:pointer;font-weight:700;font-size:17px;line-height:1.6;font-feature-settings:"palt"}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--ink);border-radius:2px;transition:transform .18s var(--ease)}
+.faq summary::after{transform:rotate(90deg)}
+.faq details[open] summary::after{transform:rotate(0deg)}
+.faq summary:hover{color:var(--link)}
+.faq details p{margin:0 0 16px;color:#2c3645;max-width:40em}
+.faq details p:last-child{margin-bottom:24px}
+
+/* ---------- footer ---------- */
+footer.bottom{background:var(--midnight);color:var(--on-dark-sub);padding:88px 0 56px;font-size:14px;line-height:1.85}
+footer.bottom a{color:var(--on-dark);text-decoration:none}
+footer.bottom a:hover{text-decoration:underline}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--on-dark-line);margin-bottom:32px}
+.f-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:19px;margin:0 0 12px}
+.f-brand img{width:36px;height:36px}
+.f-grid h2{font-size:13px;letter-spacing:.1em;color:var(--on-dark-sub);margin:0 0 14px;font-weight:700}
+.f-grid ul{list-style:none}
+.f-grid li a{display:inline-flex;align-items:center;min-height:36px;font-size:15px}
+.f-legal p{max-width:62em;margin:0 0 10px}
+@media(max-width:760px){
+	footer.bottom{padding:64px 0 40px}
+	.f-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+	.f-grid > div:first-child{grid-column:1/-1}
+	.f-grid li a{min-height:44px}
+}
+
+.proof span,.cmp p,.facts-list .fd,.picker .pk-t,.stage .cap,.terms li{word-break:auto-phrase}
+
+@media(max-width:640px){
+	.cmp{display:none}
+	.way-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 16px;scroll-padding:0 20px;scrollbar-width:thin}
+	.way-grid > li{flex:0 0 86%;scroll-snap-align:start;margin:0}
+}
+
+/* larger hit areas for inline links (layout unchanged) */
+.jump a,.basis a,.check a,.datatable a,.who-made a,.card p a,.faq a,.sub-lead a{padding:12px 0}
+:lang(en) .hero h1 .h1-b{letter-spacing:0}
+:lang(en) .kicker,:lang(en) .eyebrow{letter-spacing:.06em}
+p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
+.who-made strong,.f-grid p{word-break:auto-phrase;text-wrap-style:pretty}
+@media(max-width:640px){
+	.kicker{font-size:13px;letter-spacing:.04em;margin-bottom:20px}
+	.hero::before{width:56px;height:88px}
+}
+.hero .lead{word-break:auto-phrase}
+:lang(ja){line-break:strict}
+.who-made > p{word-break:auto-phrase}
+.stage .cap{text-wrap:balance}
+@media(min-width:761px) and (max-width:960px){
+	nav.top-nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+	nav.top-nav a{padding:0 11px;font-size:14px}
+}
+.nw{white-space:nowrap}
+@media(max-width:640px){
+	.who-made{background:transparent;border:0;border-radius:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.btn:hover,.picker a:hover{transform:none}}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top dark">
 	<div class="wrap">
-		<a class="brand" href="./"><img width="128" height="128" src="../img/tystudio-mark.png" alt="">TYStudio</a>
+		<a class="brand" href="./"><img width="128" height="128" src="../img/tystudio-mark.png" alt=""><span>TYStudio</span></a>
 		<nav class="top-nav" aria-label="On this page">
-			<a class="wide" href="#products">Products</a>
-			<a class="wide" href="#trust">Before you install</a>
-			<a class="wide" href="#faq">FAQ</a>
-			<a href="../" hreflang="ja" lang="ja">日本語</a>
+			<ul>
+				<li><a href="#products">Products</a></li>
+				<li><a href="#way">How we build</a></li>
+				<li><a href="#trust">Before you install</a></li>
+				<li><a href="#who">Who</a></li>
+				<li><a href="#faq">FAQ</a></li>
+			</ul>
 		</nav>
+		<a class="lang" href="../" hreflang="ja" lang="ja">日本語</a>
 	</div>
 </header>
 
 <main>
 
-<section class="hero">
+<section class="hero dark">
 	<div class="wrap">
-		<span class="kicker">WordPress plugins and a Windows app</span>
-		<h1>Closing days, sales pitches in your contact form, card testing at your checkout: plugins for the everyday problems of a business website.</h1>
-		<p class="lead">TYStudio makes WordPress plugins, mostly for shops and offices in Japan. Every plugin has a free edition on the official WordPress.org directory, and the free edition works on its own. A paid Pro edition adds more, and you can try it free for 14 days without a card.</p>
-		<p>There is also FoliTY, a free Windows app that opens Microsoft Publisher files.</p>
+		<div class="hero-text">
+			<p class="kicker">WordPress plugins and a Windows app</p>
+			<h1><span class="h1-a">Closing days, sales pitches in your contact form, card testing at your checkout.</span><span class="h1-b">WordPress plugins for the everyday problems of a business website.</span></h1>
+			<p class="lead">TYStudio makes WordPress plugins, mostly for shops and offices in Japan. Every plugin has a free edition on the official WordPress.org directory, and the free edition works on its own.</p>
+			<p class="lead-s">There is also FoliTY, a free Windows app that opens Microsoft Publisher files.</p>
+			<div class="hero-cta">
+				<a class="btn btn-light" href="#products">See the products<span class="arr down" aria-hidden="true"></span></a>
+				<a class="btn btn-ghost" href="#trust">Check before you install</a>
+			</div>
+		</div>
+		<div class="stage-hero">
+			<figure class="layer layer-cal">
+				<div class="layer-bar"><img width="128" height="128" src="../img/icon-calendar.png" alt="">Eigyo Calendar <span>Pro</span></div>
+				<picture><source media="(max-width:760px)" srcset="../img/hero-calendar-m.webp" width="744" height="750"><img width="1200" height="891" src="../img/hero-calendar.webp" alt="A fictional clinic's website with Eigyo Calendar Pro: a year-end closure notice at the top and calendars for November and December with morning-only marks on Thursdays and Saturdays (in Japanese)" fetchpriority="high"></picture>
+			</figure>
+			<figure class="layer layer-kessai">
+				<div class="layer-bar"><img width="128" height="128" src="../img/icon-kessai.png" alt="">Kessai Guard <span>Free</span></div>
+				<img width="640" height="365" src="../img/hero-kessai.webp" alt="Kessai Guard free edition dashboard showing that the checkout is under attack and attack mode is at level 1 (in Japanese)">
+			</figure>
+			<figure class="layer layer-mail">
+				<div class="layer-bar"><img width="128" height="128" src="../img/icon-guard.png" alt="">Eigyo Guard <span>Inbox</span></div>
+				<img width="760" height="240" src="../img/hero-mail.webp" alt="A message from a fictional sender that arrived with 【営業の可能性】 (possibly sales) at the start of the subject">
+			</figure>
+		</div>
+	</div>
+</section>
 
-		<ul class="picker" id="products">
-			<li><a href="#calendar" style="--c:var(--c-cal)"><img width="128" height="128" src="../img/icon-calendar.png" alt=""><span><b>Eigyo Calendar</b>Show your business days, Japanese holidays and closures on your site</span></a></li>
-			<li><a href="#guard" style="--c:var(--c-guard)"><img width="128" height="128" src="../img/icon-guard.png" alt=""><span><b>Eigyo Guard</b>Real inquiries get buried under sales pitches sent through Contact Form 7</span></a></li>
-			<li><a href="#kessai" style="--c:var(--c-kessai)"><img width="128" height="128" src="../img/icon-kessai.png" alt=""><span><b>Kessai Guard</b>Stop bots testing stolen card numbers on your WooCommerce checkout</span></a></li>
-			<li><a href="#folity" style="--c:var(--c-folity)"><span class="ph" aria-hidden="true">.pub</span><span><b>FoliTY</b>Open your Publisher flyers and newsletters without Publisher</span></a></li>
+<section class="facts" aria-label="True for all three plugins">
+	<div class="wrap">
+		<ul class="facts-list">
+			<li><span class="fk">Free edition</span><b>On the official WordPress.org directory</b><span class="fd">The free edition of every plugin works on its own.</span></li>
+			<li><span class="fk">Trial</span><b>Try Pro free for 14 days</b><span class="fd">The paid Pro edition adds more. No card needed for the trial.</span></li>
+			<li><span class="fk">Refund</span><b>Full refund within 14 days of buying</b><span class="fd">Whatever the reason.</span></li>
+			<li><span class="fk">Renewal</span><b>Pro keeps working if a yearly licence is not renewed</b><span class="fd">Only new versions and support stop. Yearly licences renew automatically, and you can turn renewal off at any time.</span></li>
 		</ul>
-		<p class="jump">Want to check first? <a href="#trust">Before you install</a>　<a href="#who">Who makes these</a>　<a href="#faq">FAQ</a></p>
+	</div>
+</section>
+
+<section class="sec" id="products">
+	<div class="wrap">
+		<div class="sec-head">
+			<p class="eyebrow">Products</p>
+			<h2>Start from the problem</h2>
+		</div>
+		<ul class="picker">
+			<li><a href="#calendar" style="--c:var(--c-cal)"><img width="128" height="128" src="../img/icon-calendar.png" alt=""><span class="pk-kind">WordPress plugin</span><b>Eigyo Calendar</b><span class="pk-t">Show your business days, Japanese holidays and closures on your site</span><span class="pk-go" aria-hidden="true">Details</span></a></li>
+			<li><a href="#guard" style="--c:var(--c-guard)"><img width="128" height="128" src="../img/icon-guard.png" alt=""><span class="pk-kind">WordPress plugin</span><b>Eigyo Guard</b><span class="pk-t">Real inquiries get buried under sales pitches sent through Contact Form 7</span><span class="pk-go" aria-hidden="true">Details</span></a></li>
+			<li><a href="#kessai" style="--c:var(--c-kessai)"><img width="128" height="128" src="../img/icon-kessai.png" alt=""><span class="pk-kind">WordPress plugin</span><b>Kessai Guard</b><span class="pk-t">Stop bots testing stolen card numbers on your WooCommerce checkout</span><span class="pk-go" aria-hidden="true">Details</span></a></li>
+			<li><a href="#folity" style="--c:var(--c-folity)"><img width="128" height="128" src="../img/icon-folity.png" alt=""><span class="pk-kind">Windows app · free</span><b>FoliTY</b><span class="pk-t">Open your Publisher flyers and newsletters without Publisher</span><span class="pk-go" aria-hidden="true">Details</span></a></li>
+		</ul>
+		<p class="jump">Want to check first? <a href="#trust">Before you install</a><a href="#who">Who makes these</a><a href="#faq">FAQ</a></p>
+	</div>
+</section>
+
+<!-- ===== How TYStudio builds ===== -->
+<section class="sec soft" id="way">
+	<div class="wrap">
+		<div class="sec-head">
+			<p class="eyebrow">How we build</p>
+			<h2>How TYStudio builds</h2>
+			<p class="sec-lead">Six things we hold to when making a product. Each one says which products it applies to.</p>
+		</div>
+		<ol class="way-grid">
+			<li>
+				<span class="num">01</span>
+				<h3>Built around how Japan works</h3>
+				<p>Japanese national, substitute and citizens' holidays are calculated from the holiday law. Kessai Guard includes a self-check for Japan's Credit Card Security Guidelines (version 6.1); it is an aid, not a certificate.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#calendar">Eigyo Calendar</a><a href="#kessai">Kessai Guard</a></p>
+			</li>
+			<li>
+				<span class="num">02</span>
+				<h3>The free editions work on their own</h3>
+				<p>None of the free editions has a trial period, and each WordPress.org description says that the free features stay free. Every feature of FoliTY is free.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#calendar">Eigyo Calendar</a><a href="#guard">Eigyo Guard</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+			</li>
+			<li>
+				<span class="num">03</span>
+				<h3>Checks and calculations without outside services</h3>
+				<p>Eigyo Calendar calculates holidays in the plugin. Eigyo Guard checks messages on your own site and sends them nowhere. No outside service takes part in Kessai Guard's checks, and FoliTY works entirely on your computer. What does connect out is listed under <a href="#data">Where your data goes</a>.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#calendar">Eigyo Calendar</a><a href="#guard">Eigyo Guard</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+			</li>
+			<li>
+				<span class="num">04</span>
+				<h3>Reasons shown, mistakes easy to fix</h3>
+				<p>The free Eigyo Guard delivers sales messages instead of deleting them, with the reasons and one-click "teach" links. Kessai Guard's log gives the reason for each block in a sentence.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#guard">Eigyo Guard</a><a href="#kessai">Kessai Guard</a></p>
+			</li>
+			<li>
+				<span class="num">05</span>
+				<h3>Numbers and limits, written down</h3>
+				<p>Eigyo Guard publishes a test on real messages it had never seen: 17 of 18 full-text and 24 of 28 short sales messages marked, 2 of 43 genuine inquiries marked by mistake. Kessai Guard says it does not replace <span class="nw">3-D Secure</span>, and FoliTY says that files from Publisher 2013 and later have not been tested yet.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#guard">Eigyo Guard</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+			</li>
+			<li>
+				<span class="num">06</span>
+				<h3>The terms after you buy, stated up front</h3>
+				<p>For the three plugins, Pro keeps working if a yearly licence is not renewed, and there is a full refund within 14 days of buying. Yearly licences renew automatically, and you can turn renewal off at any time. The Eigyo Guard and Kessai Guard contact forms (in Japanese) are usually answered within three business days.</p>
+				<p class="basis"><span class="bl">Applies to</span><a href="#calendar">Eigyo Calendar</a><a href="#guard">Eigyo Guard</a><a href="#kessai">Kessai Guard</a></p>
+			</li>
+		</ol>
 	</div>
 </section>
 
 <!-- ===== Eigyo Calendar ===== -->
 <section class="product" id="calendar" style="--c:var(--c-cal)">
 	<div class="wrap">
-		<div class="p-head">
-			<img width="128" height="128" src="../img/icon-calendar.png" alt="">
-			<div>
-				<p class="p-kind">WordPress plugin · free edition</p>
-				<h2>Eigyo Calendar<small>営業日カレンダー, a business day calendar</small></h2>
+		<div class="p-top">
+			<div class="p-id">
+				<img width="128" height="128" src="../img/icon-calendar.png" alt="" loading="lazy">
+				<div>
+					<p class="p-kind">WordPress plugin · free edition</p>
+					<h2>Eigyo Calendar<small>営業日カレンダー, a business day calendar</small></h2>
+				</div>
 			</div>
+			<p class="p-who"><strong>For</strong>Shops and offices in Japan that want their website to show when they are open, and are tired of typing in the national holidays every year. "Eigyo" means "open for business".</p>
 		</div>
-		<p class="who"><strong>For:</strong> shops and offices in Japan that want their website to show when they are open, and are tired of typing in the national holidays every year. "Eigyo" means "open for business".</p>
 
-		<div class="p-grid">
+		<figure class="stage">
+			<div class="stage-panel">
+				<div class="stage-pair">
+					<div><span class="tag tag-free shot-label">Free</span><div class="shot"><img width="900" height="667" src="../img/calendar-free.webp" alt="Free calendar showing Sundays and holidays as closed days" loading="lazy"></div></div>
+					<div><span class="tag tag-pro shot-label">Pro</span><div class="shot"><img width="900" height="667" src="../img/calendar-pro.webp" alt="Pro calendar with a morning-only mark on Thursdays and Saturdays and the year-end closure on December 30 and 31" loading="lazy"></div></div>
+				</div>
+			</div>
+			<figcaption class="cap">The same fictional clinic. Pro adds morning-only days and the year-end closure.</figcaption>
+		</figure>
+
+		<div class="p-main">
 			<div>
 				<h3>What changes on your site</h3>
-				<ul>
+				<ul class="points">
 					<li>Set your closing days once ("every Sunday", "2nd and 4th Wednesday", "last Friday") and the monthly calendar follows them.</li>
 					<li>Japanese national holidays, substitute holidays and citizens' holidays are calculated in the plugin from the holiday law (2000–2099). There is no holiday list to update.</li>
 					<li>Your site says "Open today" or "Closed today, our next business day is …". On cached pages, once the calendar's script runs, "today" follows the visitor's clock in your site's time zone.</li>
 					<li>Add a one-off closure by clicking the date on a calendar in the settings.</li>
 				</ul>
 				<p class="note">The holiday calculation was checked against the Cabinet Office's published holiday list for 2000–2027.</p>
+				<p class="need"><strong>Requires</strong><span>WordPress 6.6 or later and PHP 7.4 or later. The form features need Contact Form 7 (free).</span></p>
 			</div>
-			<figure>
-				<div class="pair">
-					<div><span class="tag tag-free">Free</span><div class="shot"><img width="900" height="667" src="../img/calendar-free.webp" alt="Free calendar showing Sundays and holidays as closed days" loading="lazy"></div></div>
-					<div><span class="tag tag-pro">Pro</span><div class="shot"><img width="900" height="667" src="../img/calendar-pro.webp" alt="Pro calendar with a morning-only mark on Thursdays and Saturdays and the year-end closure on December 30 and 31" loading="lazy"></div></div>
+			<aside class="p-buy" aria-label="Eigyo Calendar free and Pro">
+				<div class="cmp">
+					<div><span class="tag tag-free">Free</span><p>Closing days, Japanese holidays calculated automatically, special closing days, today's status</p></div>
+					<div><span class="tag tag-pro">Pro</span><p>Business day types such as "Morning only", a closure notice bar, calendars per branch, business hours, images of the month</p></div>
 				</div>
-				<figcaption class="cap">The same fictional clinic. Pro adds morning-only days and the year-end closure.</figcaption>
-			</figure>
+				<h3>Pro pricing</h3>
+				<table class="price">
+					<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">Yearly</th><td>$29</td><td>$59</td><td>$99</td></tr>
+						<tr><th scope="row">Lifetime</th><td>$59</td><td>$119</td><td>$199</td></tr>
+					</tbody>
+				</table>
+				<details class="terms-d" open>
+					<summary>Free 14-day trial, no card needed<span>Conditions</span></summary>
+					<ul class="terms">
+						<li>Free 14-day trial, no card needed. If you do not buy, the Pro features stop and the calendar goes back to the free edition. Your settings are kept.</li>
+						<li>Pro is an add-on: keep the free edition installed.</li>
+					</ul>
+				</details>
+				<div class="cta">
+					<a class="btn btn-main" href="https://wordpress.org/plugins/eigyo-calendar/">Get the free edition (WordPress.org)</a>
+					<a class="btn btn-line" href="https://wordpress.org/plugins/eigyo-calendar/?preview=1">Try it without installing (Live Preview)</a>
+					<a class="btn btn-line" href="https://tystudio-jp.github.io/eigyo-calendar/">Pro page (in Japanese)</a>
+				</div>
+			</aside>
 		</div>
 
-		<div class="fp">
-			<div>
-				<h3><span class="tag tag-free">Free</span> edition</h3>
-				<ul>
-					<li>Closing days by weekday or by week of the month</li>
-					<li>Japanese national holidays, calculated automatically</li>
-					<li>Special closing days and special business days, typed or clicked</li>
-					<li>"Today's status" text</li>
-					<li>Previous and next month buttons (up to 24 months ahead and back)</li>
-					<li>Calendar colors chosen on the settings screen, with a preview</li>
-					<li>Block, shortcode or classic widget</li>
-					<li>Import closing days from XO Event Calendar or Biz Calendar, with one-click undo</li>
-				</ul>
+		<details class="more">
+			<summary>See every feature<span class="ms">Free edition and what Pro adds</span></summary>
+			<div class="fp">
+				<div>
+					<h3><span class="tag tag-free">Free</span> edition</h3>
+					<ul>
+						<li>Closing days by weekday or by week of the month</li>
+						<li>Japanese national holidays, calculated automatically</li>
+						<li>Special closing days and special business days, typed or clicked</li>
+						<li>"Today's status" text</li>
+						<li>Previous and next month buttons (up to 24 months ahead and back)</li>
+						<li>Calendar colors chosen on the settings screen, with a preview</li>
+						<li>Block, shortcode or classic widget</li>
+						<li>Import closing days from XO Event Calendar or Biz Calendar, with one-click undo</li>
+					</ul>
+				</div>
+				<div>
+					<h3><span class="tag tag-pro">Pro</span> adds</h3>
+					<ul>
+						<li>Business day types such as "Morning only" or "By appointment", with their own color and mark</li>
+						<li>A closure notice bar at the top of every page, with the day you reopen</li>
+						<li>Long breaks entered as a period and repeated every year</li>
+						<li>Separate calendars for branches or departments (up to 20)</li>
+						<li>Business hours and an "Open now" line</li>
+						<li>Opening hours data for Google (whether Google shows it is up to Google)</li>
+						<li>Images of the month's business days for Instagram, LINE or the shop door, and a one-page A4 yearly calendar with the number of business days</li>
+						<li>A date field for Contact Form 7 where closed days cannot be picked</li>
+					</ul>
+				</div>
 			</div>
-			<div>
-				<h3><span class="tag tag-pro">Pro</span> adds</h3>
-				<ul>
-					<li>Business day types such as "Morning only" or "By appointment", with their own color and mark</li>
-					<li>A closure notice bar at the top of every page, with the day you reopen</li>
-					<li>Long breaks entered as a period and repeated every year</li>
-					<li>Separate calendars for branches or departments (up to 20)</li>
-					<li>Business hours and an "Open now" line</li>
-					<li>Opening hours data for Google (whether Google shows it is up to Google)</li>
-					<li>Images of the month's business days for Instagram, LINE or the shop door, and a one-page A4 yearly calendar with the number of business days</li>
-					<li>A date field for Contact Form 7 where closed days cannot be picked</li>
-				</ul>
-			</div>
-		</div>
-
-		<div class="buy">
-			<h3>Pro pricing</h3>
-			<table class="price">
-				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
-				<tbody>
-					<tr><th scope="row">Yearly</th><td>$29</td><td>$59</td><td>$99</td></tr>
-					<tr><th scope="row">Lifetime</th><td>$59</td><td>$119</td><td>$199</td></tr>
-				</tbody>
-			</table>
-			<ul>
-				<li>Free 14-day trial, no card needed. If you do not buy, the Pro features stop and the calendar goes back to the free edition. Your settings are kept.</li>
-				<li>Pro is an add-on: keep the free edition installed.</li>
-			</ul>
-		</div>
-		<div class="cta-row">
-			<a class="btn btn-main" href="https://wordpress.org/plugins/eigyo-calendar/">Get the free edition (WordPress.org)</a>
-			<a class="btn btn-sub" href="https://wordpress.org/plugins/eigyo-calendar/?preview=1">Try it without installing (Live Preview)</a>
-			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-calendar/">Pro page (in Japanese)</a>
-		</div>
-		<p class="need">Requires WordPress 6.6 or later and PHP 7.4 or later. The form features need Contact Form 7 (free).</p>
+		</details>
 	</div>
 </section>
 
 <!-- ===== Eigyo Guard ===== -->
-<section class="product soft" id="guard" style="--c:var(--c-guard)">
+<section class="product" id="guard" style="--c:var(--c-guard)">
 	<div class="wrap">
-		<div class="p-head">
-			<img width="128" height="128" src="../img/icon-guard.png" alt="">
-			<div>
-				<p class="p-kind">WordPress plugin · free edition</p>
-				<h2>Eigyo Guard<small>営業メールガード, a sales message filter for Contact Form 7</small></h2>
+		<div class="p-top">
+			<div class="p-id">
+				<img width="128" height="128" src="../img/icon-guard.png" alt="" loading="lazy">
+				<div>
+					<p class="p-kind">WordPress plugin · free edition</p>
+					<h2>Eigyo Guard<small>営業メールガード, a sales message filter for Contact Form 7</small></h2>
+				</div>
 			</div>
+			<p class="p-who"><strong>For</strong>Japanese business websites whose Contact Form 7 inbox fills up with sales pitches ("フォーム営業"), so that real inquiries are missed or answered late. It is not a general spam filter: it looks for the sales pitch only.</p>
 		</div>
-		<p class="who"><strong>For:</strong> Japanese business websites whose Contact Form 7 inbox fills up with sales pitches ("フォーム営業"), so that real inquiries are missed or answered late. It is not a general spam filter: it looks for the sales pitch only.</p>
 
-		<div class="p-grid">
+		<figure class="stage">
+			<div class="stage-panel">
+				<div class="shot stage-one"><a href="../img/guard-mail.webp" aria-label="Open the screenshot at full size"><picture><source media="(max-width:640px)" srcset="../img/guard-mail-m.webp" width="700" height="292"><img width="1196" height="979" src="../img/guard-mail.webp" alt="A message that arrived with 【営業の可能性】 in the subject, with the reasons and two teach links at the end (in Japanese)" loading="lazy"></picture></a></div>
+			</div>
+			<figcaption class="cap">A marked message (sample, fictional sender)</figcaption>
+		</figure>
+
+		<div class="p-main">
 			<div>
 				<h3>What changes in your inbox</h3>
-				<ul>
+				<ul class="points">
 					<li>A message judged as a sales pitch still arrives, with a mark at the start of the subject (【営業の可能性】, "possibly sales"). Filter on that mark in your mail program, or send such messages to another address, and your inbox keeps the real inquiries.</li>
 					<li>Nothing is deleted. If a real inquiry gets the mark, you still receive it, and one link at the end of the mail tells the plugin never to mark that sender again.</li>
 					<li>The check runs on your own site. The message is not sent to any outside service, and there is no limit on messages or forms.</li>
 					<li>Your auto-reply is not sent to sales messages, or when the name or subject contains a link. Some senders type someone else's address into your form so that your auto-reply carries their text to that person; this is the protection against it.</li>
 				</ul>
+				<div class="honest-block">
+					<h3 class="proof-h">How well it works</h3>
+					<div class="proof" role="list">
+						<div role="listitem"><b>17<small>/18</small></b><span>full-text sales messages marked</span></div>
+						<div role="listitem"><b>24<small>/28</small></b><span>short sales messages marked</span></div>
+						<div role="listitem"><b>2<small>/43</small></b><span>genuine inquiries marked by mistake</span></div>
+					</div>
+					<div class="honest">
+						<p>Tested in November 2026 on real messages the check had never seen (standard strictness): 17 of 18 full-text sales messages and 24 of 28 short ones were marked. 2 of 43 genuine inquiries were marked by mistake. The messages used in this test were later added to the examples the check learns from.</p>
+						<p>Not every sales message can be told apart. That is why nothing is deleted, the reasons are shown, and a correction takes one click.</p>
+					</div>
+				</div>
+				<p class="need"><strong>Requires</strong><span>Contact Form 7, WordPress 6.8 or later and PHP 7.4 or later. Other form plugins are not supported yet.</span></p>
 			</div>
-			<figure>
-				<div class="shot"><img width="960" height="786" src="../img/guard-mail.webp" alt="A message that arrived with 【営業の可能性】 in the subject, with the reasons and two teach links at the end (in Japanese)" loading="lazy"></div>
-				<figcaption class="cap">A marked message (sample, fictional sender)</figcaption>
-			</figure>
+			<aside class="p-buy" aria-label="Eigyo Guard free and Pro">
+				<div class="cmp">
+					<div><span class="tag tag-free">Free</span><p>Sales detection, a mark in the subject, the reasons, auto-reply protection</p></div>
+					<div><span class="tag tag-pro">Pro</span><p>A hold box on your site instead of your inbox, and a daily or weekly summary mail</p></div>
+				</div>
+				<h3>Pro pricing</h3>
+				<table class="price">
+					<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">Yearly</th><td>$19</td><td>$39</td><td>$79</td></tr>
+						<tr><th scope="row">Lifetime</th><td>$39</td><td>$79</td><td>$159</td></tr>
+					</tbody>
+				</table>
+				<details class="terms-d" open>
+					<summary>Free 14-day trial, no card needed<span>Conditions</span></summary>
+					<ul class="terms">
+						<li>Free 14-day trial, no card needed. When it ends nothing is charged and there is nothing to cancel. Held messages stay; new sales messages arrive with the mark, as in the free edition.</li>
+						<li>Pro is an add-on: keep the free edition and Contact Form 7 active.</li>
+					</ul>
+				</details>
+				<div class="cta">
+					<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Get the free edition (WordPress.org)</a>
+					<a class="btn btn-line" href="https://wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">Try it without installing (Live Preview)</a>
+					<a class="btn btn-line" href="https://tystudio-jp.github.io/eigyo-guard/">Product page (in Japanese)</a>
+				</div>
+			</aside>
 		</div>
 
-		<div class="honest">
-			<p><strong>How well it works.</strong> Tested in November 2026 on real messages the check had never seen (standard strictness): 17 of 18 full-text sales messages and 24 of 28 short ones were marked. 2 of 43 genuine inquiries were marked by mistake. The messages used in this test were later added to the examples the check learns from.</p>
-			<p>Not every sales message can be told apart. That is why nothing is deleted, the reasons are shown, and a correction takes one click.</p>
-		</div>
-
-		<div class="fp">
-			<div>
-				<h3><span class="tag tag-free">Free</span> edition</h3>
-				<ul>
-					<li>Sales detection with three levels of strictness</li>
-					<li>Mark in the subject, optional separate address, and an "X-Eigyo-Guard" header for mail filters</li>
-					<li>The reasons, and one-click "teach" links</li>
-					<li>Lists of senders and words to always treat as sales, or never to check</li>
-					<li>A field people cannot see, to catch automatic sending tools</li>
-					<li>A "no sales" notice for your forms</li>
-					<li>Auto-reply protection and a limit on submissions per sender</li>
-					<li>Status tab with this month's numbers, and a "Try a message" tab</li>
-					<li>Japanese screens from the first day</li>
-				</ul>
-				<p class="note">No limits, nothing locked.</p>
+		<details class="more">
+			<summary>See every feature<span class="ms">Free edition and what Pro adds</span></summary>
+			<div class="fp">
+				<div>
+					<h3><span class="tag tag-free">Free</span> edition</h3>
+					<ul>
+						<li>Sales detection with three levels of strictness</li>
+						<li>Mark in the subject, optional separate address, and an "X-Eigyo-Guard" header for mail filters</li>
+						<li>The reasons, and one-click "teach" links</li>
+						<li>Lists of senders and words to always treat as sales, or never to check</li>
+						<li>A field people cannot see, to catch automatic sending tools</li>
+						<li>A "no sales" notice for your forms</li>
+						<li>Auto-reply protection and a limit on submissions per sender</li>
+						<li>Status tab with this month's numbers, and a "Try a message" tab</li>
+						<li>Japanese screens from the first day</li>
+					</ul>
+					<p class="note">No limits, nothing locked.</p>
+				</div>
+				<div>
+					<h3><span class="tag tag-pro">Pro</span> adds</h3>
+					<ul>
+						<li>A "hold box" on your site: sales messages are kept there instead of being mailed to you</li>
+						<li>Read, delete, or deliver any held message as a normal inquiry with one click</li>
+						<li>A daily or weekly summary mail of what was held</li>
+						<li>Search, filters and actions on many messages at once</li>
+						<li>Turn holding off for individual forms</li>
+						<li>Automatic removal after a number of days you set (30 by default)</li>
+						<li>Export and import of the settings</li>
+					</ul>
+					<p class="note">Messages with attachments are not held; they arrive with the mark. Deleting Pro from the Plugins screen also deletes the held messages (deactivating it deletes nothing).</p>
+				</div>
 			</div>
-			<div>
-				<h3><span class="tag tag-pro">Pro</span> adds</h3>
-				<ul>
-					<li>A "hold box" on your site: sales messages are kept there instead of being mailed to you</li>
-					<li>Read, delete, or deliver any held message as a normal inquiry with one click</li>
-					<li>A daily or weekly summary mail of what was held</li>
-					<li>Search, filters and actions on many messages at once</li>
-					<li>Turn holding off for individual forms</li>
-					<li>Automatic removal after a number of days you set (30 by default)</li>
-					<li>Export and import of the settings</li>
-				</ul>
-				<p class="note">Messages with attachments are not held; they arrive with the mark. Deleting Pro from the Plugins screen also deletes the held messages (deactivating it deletes nothing).</p>
-			</div>
-		</div>
-
-		<div class="buy">
-			<h3>Pro pricing</h3>
-			<table class="price">
-				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
-				<tbody>
-					<tr><th scope="row">Yearly</th><td>$19</td><td>$39</td><td>$79</td></tr>
-					<tr><th scope="row">Lifetime</th><td>$39</td><td>$79</td><td>$159</td></tr>
-				</tbody>
-			</table>
-			<ul>
-				<li>Free 14-day trial, no card needed. When it ends nothing is charged and there is nothing to cancel. Held messages stay; new sales messages arrive with the mark, as in the free edition.</li>
-				<li>Pro is an add-on: keep the free edition and Contact Form 7 active.</li>
-			</ul>
-		</div>
-		<div class="cta-row">
-			<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Get the free edition (WordPress.org)</a>
-			<a class="btn btn-sub" href="https://wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">Try it without installing (Live Preview)</a>
-			<a class="btn btn-sub" href="https://tystudio-jp.github.io/eigyo-guard/">Product page (in Japanese)</a>
-		</div>
-		<p class="need">Requires Contact Form 7, WordPress 6.8 or later and PHP 7.4 or later. Other form plugins are not supported yet.</p>
+		</details>
 	</div>
 </section>
 
 <!-- ===== Kessai Guard ===== -->
 <section class="product" id="kessai" style="--c:var(--c-kessai)">
 	<div class="wrap">
-		<div class="p-head">
-			<img width="128" height="128" src="../img/icon-kessai.png" alt="">
-			<div>
-				<p class="p-kind">WordPress plugin · free edition</p>
-				<h2>Kessai Guard<small>Card testing and fake order protection for WooCommerce</small></h2>
+		<div class="p-top">
+			<div class="p-id">
+				<img width="128" height="128" src="../img/icon-kessai.png" alt="" loading="lazy">
+				<div>
+					<p class="p-kind">WordPress plugin · free edition</p>
+					<h2>Kessai Guard<small>Card testing and fake order protection for WooCommerce</small></h2>
+				</div>
 			</div>
+			<p class="p-who"><strong>For</strong>WooCommerce stores that take card payments. In a card testing attack, bots push hundreds of stolen card numbers through your checkout, and you are left with gateway fees, chargebacks, failed orders and, in the worst case, a suspended payment account. "Kessai" means payment in Japanese.</p>
 		</div>
-		<p class="who"><strong>For:</strong> WooCommerce stores that take card payments. In a card testing attack, bots push hundreds of stolen card numbers through your checkout, and you are left with gateway fees, chargebacks, failed orders and, in the worst case, a suspended payment account. "Kessai" means payment in Japanese.</p>
 
-		<div class="p-grid">
+		<figure class="stage">
+			<div class="stage-panel">
+				<div class="stage-stack">
+					<div class="shot"><a href="../img/kessai-attack.webp" aria-label="Open the screenshot at full size"><picture><source media="(max-width:640px)" srcset="../img/hero-kessai.webp" width="640" height="365"><img width="1120" height="668" src="../img/kessai-attack.webp" alt="Kessai Guard free edition dashboard: an under-attack notice, attack mode at level 1, and the last 24 hours of payment attempts, failed payments and blocked requests (in Japanese)" loading="lazy"></picture></a></div>
+					<div class="shot"><a href="../img/kessai-log-wide.webp" aria-label="Open the screenshot at full size"><picture><source media="(max-width:640px)" srcset="../img/kessai-log-reasons.webp" width="358" height="394"><img width="1180" height="394" src="../img/kessai-log-wide.webp" alt="Part of the Kessai Guard activity log: date, event and reason for each entry, with reasons such as no valid browser pass on the blocked rows (in Japanese)" loading="lazy"></picture></a></div>
+				</div>
+			</div>
+			<figcaption class="cap">The free edition's dashboard while attack mode level 1 is on, and the activity log that keeps the reason for each block (fictional store, Japanese screens)</figcaption>
+		</figure>
+
+		<div class="p-main">
 			<div>
 				<h3>What changes at your checkout</h3>
-				<ul>
+				<ul class="points">
 					<li>Attack requests are stopped before WooCommerce creates an order and before your payment gateway is asked about the card.</li>
 					<li>No CAPTCHA for customers. Real browsers solve a small puzzle in the background and get a signed pass; scripts that post straight to the checkout have none.</li>
 					<li>Attacks that change their IP address with every request show up in store-wide numbers. When failed payments burst, attack mode switches on by itself, and you get an email when it starts and when it is over.</li>
 					<li>The log gives the reason in a sentence, such as "5 payment attempts from the same IP address within 10 minutes (limit 5)".</li>
 					<li>A mistyped postcode does not count as a payment attempt. A shopper stopped by mistake gets a short check to try again. If the plugin itself runs into an error, the order goes through.</li>
 				</ul>
-				<p class="note">It does not replace 3-D Secure or your gateway's fraud screening. Keep both on.</p>
+				<p class="note">It does not replace <span class="nw">3-D Secure</span> or your gateway's fraud screening. Keep both on.</p>
+				<p class="need"><strong>Requires</strong><span>WooCommerce, WordPress 6.5 or later and PHP 7.4 or later. Works on multisite.</span></p>
 			</div>
-			<figure>
-				<div class="shot"><img width="960" height="862" src="../img/kessai-log.webp" alt="Kessai Guard activity log with date, event, reason, location and IP address for each blocked request (in Japanese)" loading="lazy"></div>
-				<figcaption class="cap">Activity log in the free edition (fictional store, Japanese screen)</figcaption>
-			</figure>
+			<aside class="p-buy" aria-label="Kessai Guard free and Pro">
+				<div class="cmp">
+					<div><span class="tag tag-free">Free</span><p>Payment attempt limits, a browser check without CAPTCHA, attack mode, a risk score, the guideline self-check</p></div>
+					<div><span class="tag tag-pro">Pro</span><p>Holding risky orders, extra verification, dispute evidence reports, site security</p></div>
+				</div>
+				<h3>Pro pricing</h3>
+				<table class="price">
+					<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">Yearly</th><td>$39</td><td>$79</td><td>$149</td></tr>
+						<tr><th scope="row">Lifetime</th><td>$79</td><td>$159</td><td>$299</td></tr>
+					</tbody>
+				</table>
+				<details class="terms-d" open>
+					<summary>Free 14-day trial, no card needed<span>Conditions</span></summary>
+					<ul class="terms">
+						<li>Free 14-day trial, no card needed. If you do not buy, the Pro-only features stop and the free protection stays. Your settings are kept.</li>
+						<li>Pro is a separate plugin that contains the whole free edition. Activating it switches the free edition off and keeps its settings and log.</li>
+					</ul>
+				</details>
+				<div class="cta">
+					<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition (WordPress.org)</a>
+					<a class="btn btn-line" href="https://wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Try it without installing (Live Preview)</a>
+					<a class="btn btn-line" href="https://tystudio-jp.github.io/kessai-guard/">Product page (in Japanese)</a>
+				</div>
+			</aside>
 		</div>
 
-		<div class="fp">
-			<div>
-				<h3><span class="tag tag-free">Free</span> edition</h3>
-				<ul>
-					<li>Limits on payment attempts and failed payments per IP address, customer account, email address and browser session</li>
-					<li>Browser check without a CAPTCHA</li>
-					<li>Attack mode with three defence levels and an emergency release</li>
-					<li>The same message for every declined payment, so card testers learn nothing (optional)</li>
-					<li>Login and registration limits; coupon guessing and cart flooding limits</li>
-					<li>A risk score from 0 to 100 for every order, with the reasons</li>
-					<li>A self-check for Japan's Credit Card Security Guidelines (version 6.1), printable (an aid, not a certificate). The free edition covers item 5, measures against card testing, of the security checklist that Japanese payment providers ask for</li>
-					<li>Monitor mode: log what would be blocked without blocking</li>
-				</ul>
-				<p class="note">The free edition never stops or holds an order because of its score.</p>
+		<details class="more">
+			<summary>See every feature<span class="ms">Free edition and what Pro adds</span></summary>
+			<div class="fp">
+				<div>
+					<h3><span class="tag tag-free">Free</span> edition</h3>
+					<ul>
+						<li>Limits on payment attempts and failed payments per IP address, customer account, email address and browser session</li>
+						<li>Browser check without a CAPTCHA</li>
+						<li>Attack mode with three defence levels and an emergency release</li>
+						<li>The same message for every declined payment, so card testers learn nothing (optional)</li>
+						<li>Login and registration limits; coupon guessing and cart flooding limits</li>
+						<li>A risk score from 0 to 100 for every order, with the reasons</li>
+						<li>A self-check for Japan's Credit Card Security Guidelines (version 6.1), printable (an aid, not a certificate). The free edition covers item 5, measures against card testing, of the security checklist that Japanese payment providers ask for</li>
+						<li>Monitor mode: log what would be blocked without blocking</li>
+					</ul>
+					<p class="note">The free edition never stops or holds an order because of its score.</p>
+				</div>
+				<div>
+					<h3><span class="tag tag-pro">Pro</span> adds</h3>
+					<ul>
+						<li>Hold risky paid orders before they ship, with a review list (nothing is refunded or cancelled automatically)</li>
+						<li>Extra verification, a six-digit email code, or refusing the order</li>
+						<li>Custom rules with a shadow mode to try them first, and purchase limits per customer</li>
+						<li>Risk data and the <span class="nw">3-D Secure</span> result from WooPayments and the WooCommerce Stripe Gateway</li>
+						<li>Dispute evidence reports and an early warning on the dispute ratio</li>
+						<li>Two-step verification and login codes for customer accounts</li>
+						<li>Alerts to LINE, Slack, Chatwork and others; a monthly report</li>
+						<li>Site security: a secret login address for staff, a weekly site inspection, a watch over the code the checkout loads, and draft answers for the card companies' security checklist</li>
+					</ul>
+				</div>
 			</div>
-			<div>
-				<h3><span class="tag tag-pro">Pro</span> adds</h3>
-				<ul>
-					<li>Hold risky paid orders before they ship, with a review list (nothing is refunded or cancelled automatically)</li>
-					<li>Extra verification, a six-digit email code, or refusing the order</li>
-					<li>Custom rules with a shadow mode to try them first, and purchase limits per customer</li>
-					<li>Risk data and the 3-D Secure result from WooPayments and the WooCommerce Stripe Gateway</li>
-					<li>Dispute evidence reports and an early warning on the dispute ratio</li>
-					<li>Two-step verification and login codes for customer accounts</li>
-					<li>Alerts to LINE, Slack, Chatwork and others; a monthly report</li>
-					<li>Site security: a secret login address for staff, a weekly site inspection, a watch over the code the checkout loads, and draft answers for the card companies' security checklist</li>
-				</ul>
-			</div>
-		</div>
-
-		<div class="buy">
-			<h3>Pro pricing</h3>
-			<table class="price">
-				<thead><tr><th scope="col">Billing</th><th>1 site</th><th>5 sites</th><th>Unlimited</th></tr></thead>
-				<tbody>
-					<tr><th scope="row">Yearly</th><td>$39</td><td>$79</td><td>$149</td></tr>
-					<tr><th scope="row">Lifetime</th><td>$79</td><td>$159</td><td>$299</td></tr>
-				</tbody>
-			</table>
-			<ul>
-				<li>Free 14-day trial, no card needed. If you do not buy, the Pro-only features stop and the free protection stays. Your settings are kept.</li>
-				<li>Pro is a separate plugin that contains the whole free edition. Activating it switches the free edition off and keeps its settings and log.</li>
-			</ul>
-		</div>
-		<div class="cta-row">
-			<a class="btn btn-main" href="https://wordpress.org/plugins/tystudio-kessai-guard/">Get the free edition (WordPress.org)</a>
-			<a class="btn btn-sub" href="https://wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Try it without installing (Live Preview)</a>
-			<a class="btn btn-sub" href="https://tystudio-jp.github.io/kessai-guard/">Product page (in Japanese)</a>
-		</div>
-		<p class="need">Requires WooCommerce, WordPress 6.5 or later and PHP 7.4 or later. Works on multisite.</p>
+		</details>
 	</div>
 </section>
 
 <!-- ===== FoliTY ===== -->
-<section class="product soft" id="folity" style="--c:var(--c-folity)">
+<section class="product" id="folity" style="--c:var(--c-folity)">
 	<div class="wrap">
-		<div class="p-head">
-			<span class="ph" aria-hidden="true">.pub</span>
-			<div>
-				<p class="p-kind">Windows app · free for everyone</p>
-				<h2>FoliTY<small>Open Publisher files without Publisher</small></h2>
+		<div class="p-top">
+			<div class="p-id">
+				<img width="128" height="128" src="../img/icon-folity.png" alt="" loading="lazy">
+				<div>
+					<p class="p-kind">Windows app · free for everyone</p>
+					<h2>FoliTY<small>Open Publisher files without Publisher</small></h2>
+				</div>
 			</div>
+			<p class="p-who"><strong>For</strong>Anyone with flyers, newsletters or other .pub files made in Microsoft Publisher who needs to open, print or convert them without Publisher.</p>
 		</div>
-		<p class="who"><strong>For:</strong> anyone with flyers, newsletters or other .pub files made in Microsoft Publisher who needs to open, print or convert them without Publisher.</p>
 
-		<div class="p-grid">
+		<figure class="stage">
+			<div class="stage-panel">
+				<div class="shot stage-wide"><img width="1280" height="800" src="../img/folity-app-en.webp" alt="FoliTY showing a two-page newsletter, with page thumbnails on the left and Open, Save, Print, Export and Batch convert buttons at the top" loading="lazy"></div>
+			</div>
+			<figcaption class="cap">FoliTY showing a two-page newsletter</figcaption>
+		</figure>
+
+		<div class="p-main">
 			<div>
 				<h3>What it does</h3>
-				<ul>
+				<ul class="points">
 					<li>Microsoft Publisher reached the end of support in October 2026. FoliTY opens .pub files without Publisher or Microsoft 365.</li>
 					<li>Read them, edit the text, print them, and save them as PDF, Word or PowerPoint, one file or a whole folder. A report lists anything that may look different from Publisher.</li>
 					<li>It works entirely on your computer. Nothing is uploaded, no account is needed, and it works offline.</li>
 				</ul>
+				<p class="need"><strong>Download</strong><span>On the download page, choose "FoliTY-Setup-(version).exe". SHA256SUMS.txt on the same page lets you check that the file has not been altered. FoliTY is an independent program and is not affiliated with Microsoft.</span></p>
 			</div>
-			<div>
+			<aside class="p-buy" aria-label="FoliTY price and requirements">
 				<h3>Price and requirements</h3>
-				<ul>
+				<ul class="points">
 					<li>Every feature is free for everyone: at home, at school and at work. No trial, no sign-up.</li>
 					<li>Windows 10 and 11 (64-bit). No administrator rights needed.</li>
 					<li>Files saved by Publisher 97 to Publisher 2010 open in testing. Files from Publisher 2013 and later have not been tested yet.</li>
 				</ul>
-			</div>
+				<div class="cta">
+					<a class="btn btn-main" href="https://github.com/TYStudio-JP/FoliTY/releases/latest">Download for Windows (GitHub)</a>
+					<a class="btn btn-line" href="https://tystudio-jp.github.io/FoliTY/">Website</a>
+					<a class="btn btn-line" href="https://github.com/TYStudio-JP/FoliTY">Source code</a>
+				</div>
+			</aside>
 		</div>
-		<div class="cta-row">
-			<a class="btn btn-main" href="https://github.com/TYStudio-JP/FoliTY/releases/latest">Download for Windows (GitHub)</a>
-			<a class="btn btn-sub" href="https://tystudio-jp.github.io/FoliTY/">Website</a>
-			<a class="btn btn-sub" href="https://github.com/TYStudio-JP/FoliTY">Source code</a>
-		</div>
-		<p class="need">On the download page, choose "FoliTY-Setup-(version).exe". SHA256SUMS.txt on the same page lets you check that the file has not been altered. FoliTY is an independent program and is not affiliated with Microsoft.</p>
 	</div>
 </section>
 
 <!-- ===== Before you install ===== -->
-<section id="trust">
+<section class="sec soft" id="trust">
 	<div class="wrap">
-		<h2>Before you install</h2>
-		<p>Questions a careful site owner asks about a plugin from someone they do not know, with a link wherever there is a place to check the answer.</p>
+		<div class="sec-head">
+			<p class="eyebrow">Trust</p>
+			<h2>Before you install</h2>
+			<p class="sec-lead">Questions a careful site owner asks about a plugin from someone they do not know, with a link wherever there is a place to check the answer.</p>
+		</div>
 
 		<div class="trust">
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
 				<h3>The free editions are on the official WordPress.org directory</h3>
 				<p>Plugins submitted to WordPress.org are reviewed by hand before they are listed, for common errors and for compliance with the directory's guidelines. That is not a guarantee of safety. You can also find them by name from the Plugins screen of your dashboard.</p>
 				<p class="check">Check: <a href="https://wordpress.org/plugins/developers/add/">How WordPress.org reviews new plugins</a> · <a href="https://profiles.wordpress.org/tystudiojp/">TYStudio's profile (tystudiojp)</a></p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z"/></svg></span>
 				<h3>You can try the screens first</h3>
 				<p>All three plugins have a "Live Preview" button on WordPress.org. It lets you try the admin screens in your browser without installing anything on your site.</p>
 				<p class="check">Try: <a href="https://wordpress.org/plugins/eigyo-calendar/?preview=1">Eigyo Calendar</a> · <a href="https://wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">Eigyo Guard</a> · <a href="https://wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Kessai Guard</a></p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M4 3l16 18"/></svg></span>
 				<h3>No card for the trial</h3>
 				<p>Each Pro edition can be tried for 14 days with an email address and a name. No card is registered, so nothing is charged when the trial ends and there is nothing to cancel.</p>
 				<p class="check">Check: the trial section of each product page, <a href="https://tystudio-jp.github.io/eigyo-calendar/#trial">Eigyo Calendar</a> · <a href="https://tystudio-jp.github.io/eigyo-guard/#trial">Eigyo Guard</a> · <a href="https://tystudio-jp.github.io/kessai-guard/#trial">Kessai Guard</a> (in Japanese)</p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4l2.5 2"/></svg></span>
 				<h3>Full refund within 14 days</h3>
 				<p>Within 14 days of buying, you get your money back in full, whatever the reason. Reply to the email you received when you bought and ask for a refund; the money goes back to the payment method you used. Prices are charged in US dollars, so if your card is in another currency, the amount you get back can differ a little with the exchange rate.</p>
 				<p class="check">Check: the pricing section of each product page, <a href="https://tystudio-jp.github.io/eigyo-calendar/#price">Eigyo Calendar</a> · <a href="https://tystudio-jp.github.io/eigyo-guard/#price">Eigyo Guard</a> · <a href="https://tystudio-jp.github.io/kessai-guard/#price">Kessai Guard</a> (in Japanese)</p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></span>
+				<h3>The shops in the screenshots are fictional</h3>
+				<p>The screenshots on this page and the product pages were taken on sample sites made for the purpose. Shop names, senders, email addresses and order data are all fictional.</p>
+			</div>
+
+			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.6 4h12.8L20 9.5"/><path d="M4 9.5h16V20H4z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
 				<h3>Freemius is the seller</h3>
 				<p>Pro is sold through Freemius, Inc. (USA), which handles the sale and the payment as the seller. You pay in US dollars with a major credit or debit card (JCB included) or PayPal; bank transfer is not available. Your card company may add a foreign transaction fee. The receipt arrives as a PDF by email.</p>
 				<p class="check">Check: <a href="https://freemius.com/terms/">Freemius terms of service</a> · <a href="https://freemius.com/privacy/">Freemius privacy policy</a></p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
 				<h3>Pro keeps working after a yearly licence ends</h3>
 				<p>If you do not renew a yearly licence, the Pro features keep working. Only new versions and support stop. A lifetime licence includes new versions at no extra cost.</p>
 				<p>Yearly licences renew automatically. To stop renewal, log in to the Freemius customer portal (<a href="https://customers.freemius.com/">customers.freemius.com</a>) with the email address you bought with and turn auto-renewal off. You can do this at any time, and a reminder email is sent about a month before the renewal date.</p>
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
 				<h3>What gets deleted or stopped, stated plainly</h3>
 				<p>The free edition of Eigyo Guard delivers sales messages instead of deleting them. Messages held by Pro are deleted automatically after the number of days you set (30 by default), and are also deleted if you delete Pro.</p>
 				<p>Kessai Guard exists to stop payment attempts it considers an attack. The free edition never stops or holds an order because of its risk score, and lets the order through if the plugin itself runs into an error. When Pro holds an order, nothing is refunded or cancelled automatically.</p>
@@ -513,19 +982,16 @@ footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wra
 			</div>
 
 			<div class="card">
+				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
 				<h3>Changes to the free editions are on record</h3>
 				<p>The changelog of each free edition is on its WordPress.org page, under Development. The code of each free edition is public in the WordPress.org repository.</p>
 				<p class="check">Changelog: <a href="https://wordpress.org/plugins/eigyo-calendar/#developers">Eigyo Calendar</a> · <a href="https://wordpress.org/plugins/tystudio-eigyo-guard/#developers">Eigyo Guard</a> · <a href="https://wordpress.org/plugins/tystudio-kessai-guard/#developers">Kessai Guard</a><br>Code of the free edition: <a href="https://plugins.svn.wordpress.org/eigyo-calendar/trunk/">Eigyo Calendar</a> · <a href="https://plugins.svn.wordpress.org/tystudio-eigyo-guard/trunk/">Eigyo Guard</a> · <a href="https://plugins.svn.wordpress.org/tystudio-kessai-guard/trunk/">Kessai Guard</a></p>
 			</div>
-
-			<div class="card">
-				<h3>The shops in the screenshots are fictional</h3>
-				<p>The screenshots on this page and the product pages were taken on sample sites made for the purpose. Shop names, senders, email addresses and order data are all fictional.</p>
-			</div>
 		</div>
 
-		<h3 style="margin-top:36px">Where your data goes</h3>
-		<p>A summary of what each plugin's WordPress.org description and product page say.</p>
+		<h3 class="sub-h" id="data">Where your data goes</h3>
+		<p class="sub-lead">A summary of what each plugin's WordPress.org description and product page say.</p>
+		<div class="tbl">
 		<table class="datatable">
 			<thead><tr><th>Product</th><th>Free edition</th><th>Pro</th></tr></thead>
 			<tbody>
@@ -535,8 +1001,10 @@ footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wra
 				<tr><th scope="row">FoliTY</th><td data-h="Free">Works entirely on your computer. Nothing is uploaded, and problem reports are never sent automatically.</td><td data-h="Pro">(There is no Pro edition.)</td></tr>
 			</tbody>
 		</table>
+		</div>
 
-		<h3 style="margin-top:36px">Where to ask a question</h3>
+		<h3 class="sub-h">Where to ask a question</h3>
+		<div class="tbl">
 		<table class="datatable">
 			<thead><tr><th>Product</th><th>Where</th></tr></thead>
 			<tbody>
@@ -546,13 +1014,17 @@ footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wra
 				<tr><th scope="row">FoliTY</th><td data-h="Where">"Report a problem…" in the app makes a report to email, or open a <a href="https://github.com/TYStudio-JP/FoliTY/issues">GitHub issue</a>.</td></tr>
 			</tbody>
 		</table>
+		</div>
 	</div>
 </section>
 
 <!-- ===== Who makes these ===== -->
-<section class="soft" id="who">
+<section class="sec" id="who">
 	<div class="wrap narrow">
-		<h2>Who makes these</h2>
+		<div class="sec-head">
+			<p class="eyebrow">Who</p>
+			<h2>Who makes these</h2>
+		</div>
 		<div class="who-made">
 			<p>TYStudio is the name these plugins and apps are published under. It has published plugins on WordPress.org since November 2026. The maker's name and location are not published.</p>
 			<p>The plugins are new, so they have almost no user reviews yet, and installing something from a maker who gives no name takes some trust. Here is what you can check yourself before paying, and what keeps you covered afterwards.</p>
@@ -569,36 +1041,55 @@ footer.bottom ul{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wra
 </section>
 
 <!-- ===== FAQ ===== -->
-<section id="faq">
+<section class="sec soft" id="faq">
 	<div class="wrap narrow">
-		<h2>FAQ</h2>
-		<details><summary>Can I use only the free editions?</summary><p>Yes. None of the free editions has a trial period, and each WordPress.org description says that the free features stay free. The free Eigyo Guard has no limit on messages or forms.</p></details>
-		<details><summary>What happens to the free edition when I add Pro?</summary><p>Eigyo Calendar Pro and Eigyo Guard Pro are add-ons: keep the free edition active.</p><p>Kessai Guard Pro is a separate plugin that contains the whole free edition. Activating Pro switches the free edition off, and its settings and log carry over.</p></details>
-		<details><summary>Are the plugins in English?</summary><p>The plugins have English screens and Japanese translations. Eigyo Calendar and Eigyo Guard are made for Japanese websites (Japanese holidays, Japanese sales messages). Kessai Guard works for any WooCommerce store; its guideline check is shown when the admin language is Japanese or the store is in Japan. The product pages with Pro details are in Japanese.</p></details>
-		<details><summary>How many sites can I use them on?</summary><p>The free editions are licensed under the GPLv2 or later, so there is no limit on sites. Pro comes with a licence for 1 site, 5 sites or unlimited sites.</p></details>
-		<details><summary>Do I get a receipt?</summary><p>Yes. A receipt (PDF) is emailed after purchase. The seller is Freemius.</p></details>
+		<div class="sec-head">
+			<p class="eyebrow">Questions</p>
+			<h2>FAQ</h2>
+		</div>
+		<div class="faq">
+			<details><summary>Can I use only the free editions?</summary><p>Yes. None of the free editions has a trial period, and each WordPress.org description says that the free features stay free. The free Eigyo Guard has no limit on messages or forms.</p></details>
+			<details><summary>What happens to the free edition when I add Pro?</summary><p>Eigyo Calendar Pro and Eigyo Guard Pro are add-ons: keep the free edition active.</p><p>Kessai Guard Pro is a separate plugin that contains the whole free edition. Activating Pro switches the free edition off, and its settings and log carry over.</p></details>
+			<details><summary>Are the plugins in English?</summary><p>The plugins have English screens and Japanese translations. Eigyo Calendar and Eigyo Guard are made for Japanese websites (Japanese holidays, Japanese sales messages). Kessai Guard works for any WooCommerce store; its guideline check is shown when the admin language is Japanese or the store is in Japan. The product pages with Pro details are in Japanese.</p></details>
+			<details><summary>How many sites can I use them on?</summary><p>The free editions are licensed under the GPLv2 or later, so there is no limit on sites. Pro comes with a licence for 1 site, 5 sites or unlimited sites.</p></details>
+			<details><summary>Do I get a receipt?</summary><p>Yes. A receipt (PDF) is emailed after purchase. The seller is Freemius.</p></details>
+		</div>
 	</div>
 </section>
 
 </main>
 
-<footer class="bottom">
+<footer class="bottom dark">
 	<div class="wrap">
-		<ul>
-			<li><a href="https://wordpress.org/plugins/eigyo-calendar/">Eigyo Calendar</a></li>
-			<li><a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Eigyo Guard</a></li>
-			<li><a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard</a></li>
-			<li><a href="https://tystudio-jp.github.io/FoliTY/">FoliTY</a></li>
-		</ul>
-		<ul>
-			<li><a href="https://profiles.wordpress.org/tystudiojp/">WordPress.org</a></li>
-			<li><a href="https://github.com/TYStudio-JP">GitHub</a></li>
-			<li><a href="https://x.com/TYStudioJP">X (@TYStudioJP)</a></li>
-			<li><a href="../" hreflang="ja" lang="ja">日本語</a></li>
-		</ul>
-		<p>Pro editions are sold by Freemius, Inc. (USA), which handles the sale and the payment as the seller. All shops, sites, senders and data in the screenshots are fictional. Eigyo Guard is an independent plugin by TYStudio and is not made by the Contact Form 7 team. FoliTY is not affiliated with Microsoft.</p>
-		<p>WordPress is a trademark of the WordPress Foundation. WooCommerce is a trademark of Automattic. Microsoft and Microsoft Publisher are trademarks of the Microsoft group of companies.</p>
-		<p>© 2026 TYStudio</p>
+		<div class="f-grid">
+			<div>
+				<p class="f-brand"><img width="128" height="128" src="../img/tystudio-mark.png" alt="" loading="lazy">TYStudio</p>
+				<p>WordPress plugins for shops and small business websites</p>
+			</div>
+			<div>
+				<h2>Products</h2>
+				<ul>
+					<li><a href="https://wordpress.org/plugins/eigyo-calendar/">Eigyo Calendar</a></li>
+					<li><a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">Eigyo Guard</a></li>
+					<li><a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard</a></li>
+					<li><a href="https://tystudio-jp.github.io/FoliTY/">FoliTY</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2>TYStudio</h2>
+				<ul>
+					<li><a href="https://profiles.wordpress.org/tystudiojp/">WordPress.org</a></li>
+					<li><a href="https://github.com/TYStudio-JP">GitHub</a></li>
+					<li><a href="https://x.com/TYStudioJP">X (@TYStudioJP)</a></li>
+					<li><a href="../" hreflang="ja" lang="ja">日本語</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="f-legal">
+			<p>Pro editions are sold by Freemius, Inc. (USA), which handles the sale and the payment as the seller. All shops, sites, senders and data in the screenshots are fictional. Eigyo Guard is an independent plugin by TYStudio and is not made by the Contact Form 7 team. FoliTY is not affiliated with Microsoft.</p>
+			<p>WordPress is a trademark of the WordPress Foundation. WooCommerce is a trademark of Automattic. Microsoft and Microsoft Publisher are trademarks of the Microsoft group of companies.</p>
+			<p>© 2026 TYStudio</p>
+		</div>
 	</div>
 </footer>
 

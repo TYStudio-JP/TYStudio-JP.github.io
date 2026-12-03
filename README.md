@@ -18,7 +18,13 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 - `index.html` 日本語の入口ページ
 - `en/index.html` 英語の入口ページ
 - `404.html` 見つからないページ（入口へ戻るリンク）
-- `img/` ページで使う画像。製品の画面写真は各紹介ページのものを縮小して使っています
+- `img/` ページで使う画像。製品の画面写真は各紹介ページ（FoliTY は FoliTY の紹介ページ）のものを切り抜き・縮小して使っています
+  - `hero-calendar.webp` `hero-calendar-m.webp` `hero-kessai.webp` `hero-mail.webp` ページ上部に重ねて見せる画面写真（`-m` はスマホ用の切り抜き）
+  - `calendar-free.webp` `calendar-pro.webp` 営業日カレンダーの無料版と Pro の表示
+  - `guard-mail.webp` `guard-mail-m.webp` 営業メールガードの印が付いて届いたメール（`-m` はスマホ用の切り抜き）
+  - `kessai-attack.webp` `kessai-log-wide.webp` `kessai-log-reasons.webp` Kessai Guard のダッシュボードと活動ログ（`kessai-log-reasons.webp` はスマホ用の切り抜き）
+  - `folity-app.webp` `folity-app-en.webp` FoliTY の画面（日本語版・英語版）
+  - `icon-*.png` 製品のアイコン、`tystudio-mark.png` TYStudio のマーク、`og.png` SNS で共有したときの画像
 - `.nojekyll` GitHub Pages で Jekyll を使わないための空のファイル
 
 静的な HTML と CSS だけで、外部のフォント・スクリプト・解析は読み込みません。
