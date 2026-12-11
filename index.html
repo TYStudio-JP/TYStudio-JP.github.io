@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TYStudio｜お店と会社のサイトのための WordPress プラグイン</title>
-<meta name="description" content="TYStudio の製品一覧。営業日カレンダー（定休日と祝日のカレンダー）、営業メールガード（Contact Form 7 の営業メール振り分け）、Kessai Guard（WooCommerce のカードテスト攻撃対策）、FoliTY（Publisher のファイルを開く無料の Windows アプリ）。どのプラグインも無料版を WordPress.org で配布しています。">
+<meta name="description" content="TYStudio の製品一覧。営業日カレンダー（定休日と祝日のカレンダー）、営業メールガード（Contact Form 7 の営業メール振り分け）、Kessai Guard（WooCommerce のカードテスト攻撃対策）、TY 消費税ナビ（WooCommerce の消費税記録・適格請求書）、FoliTY（Publisher のファイルを開く無料の Windows アプリ）。どのプラグインも無料版を WordPress.org で配布しています。">
 <link rel="canonical" href="https://tystudio-jp.github.io/">
 <link rel="alternate" hreflang="ja" href="https://tystudio-jp.github.io/">
 <link rel="alternate" hreflang="en" href="https://tystudio-jp.github.io/en/">
@@ -14,7 +14,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="TYStudio">
 <meta property="og:title" content="TYStudio｜お店と会社のサイトのための WordPress プラグイン">
-<meta property="og:description" content="営業日カレンダー・営業メールガード・Kessai Guard・FoliTY。無料版は WordPress.org で配布しています。">
+<meta property="og:description" content="営業日カレンダー・営業メールガード・Kessai Guard・TY 消費税ナビ・FoliTY。無料版は WordPress.org で配布しています。">
 <meta property="og:image" content="https://tystudio-jp.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 	--midnight:#071220; --midnight-2:#0e1c30; --orange:#ff7826; --orange-ink:#b8480c; --blue:#2f7bfe; --link:#1f5fd6;
 	--ink:#0b1524; --sub:#4a5565; --line:#e4e7ec; --line-2:#d3d9e1; --soft:#f5f6f8; --bg:#fff;
 	--on-dark:#f3f5f8; --on-dark-sub:#b4bfce; --on-dark-line:rgba(255,255,255,.12);
-	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-folity:#1f2a3a;
+	--c-cal:#1a7f37; --c-guard:#1b3a5c; --c-kessai:#0f6b5c; --c-tax:#9a4412; --c-folity:#1f2a3a;
 	--r-lg:20px; --r-md:14px; --r-sm:10px;
 	--sh-1:0 1px 2px rgba(7,18,32,.05),0 6px 20px -8px rgba(7,18,32,.10);
 	--sh-2:0 1px 3px rgba(7,18,32,.10),0 28px 56px -20px rgba(7,18,32,.30);
@@ -169,7 +169,7 @@ header.top a.lang:hover{background:rgba(255,255,255,.08)}
 
 /* ---------- picker ---------- */
 #products{padding-top:96px}
-.picker{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.picker{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .picker a{position:relative;display:flex;flex-direction:column;height:100%;padding:28px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);color:var(--ink);text-decoration:none;box-shadow:var(--sh-1);transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
 .picker a:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 1px 2px rgba(7,18,32,.05),0 18px 36px -18px rgba(7,18,32,.28)}
 .picker img{width:52px;height:52px;border-radius:13px;margin-bottom:22px}
@@ -200,7 +200,7 @@ header.top a.lang:hover{background:rgba(255,255,255,.08)}
 .basis .bl{display:block;font-weight:700;letter-spacing:.04em;margin-bottom:2px}
 .basis a{color:var(--sub);white-space:nowrap;margin-right:12px}
 .basis a:hover{color:var(--link)}
-@media(max-width:1000px){.way-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.way-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.basis a{white-space:normal}}
 @media(max-width:640px){.way-grid{grid-template-columns:1fr;gap:12px}.way-grid li{padding:24px 22px 20px}.way-grid h3{font-size:18px}}
 
 /* ---------- product ---------- */
@@ -349,7 +349,7 @@ table.price tbody tr:last-child th,table.price tbody tr:last-child td{border-bot
 .datatable thead th{border-top:0;background:var(--soft);font-size:13px;color:var(--sub);letter-spacing:.06em;padding-top:12px;padding-bottom:12px}
 .datatable th[scope=row]{white-space:nowrap;font-weight:700;width:1%}
 .datatable td{color:#2c3645}
-@media(max-width:860px){.trust{columns:1}.trust > *{margin-bottom:12px}}
+@media(max-width:860px){.trust{columns:1}.trust > *{margin-bottom:12px}.datatable th[scope=row]{white-space:normal;width:24%}}
 @media(max-width:640px){
 	.card{padding:22px 20px 20px;font-size:15px}
 	.card .ic{width:36px;height:36px;margin-bottom:14px}
@@ -409,7 +409,7 @@ footer.bottom a:hover{text-decoration:underline}
 @media(max-width:640px){
 	.cmp{display:none}
 	.way-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 16px;scroll-padding:0 20px;scrollbar-width:thin}
-	.way-grid > li{flex:0 0 86%;scroll-snap-align:start;margin:0}
+	.way-grid > li{flex:0 0 86%;min-width:0;scroll-snap-align:start;margin:0}
 }
 
 /* larger hit areas for inline links (layout unchanged) */
@@ -437,7 +437,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.btn:hover,.picker a:hover{transform:none}}
 </style>
 <!-- structured-data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"WebSite","@id":"https://tystudio-jp.github.io/#website","name":"TYStudio","url":"https://tystudio-jp.github.io/","inLanguage":["ja","en"],"publisher":{"@id":"https://tystudio-jp.github.io/#org"}},{"@type":"ItemList","@id":"https://tystudio-jp.github.io/#products","name":"TYStudio の製品","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-calendar/#software","name":"営業日カレンダー","description":"定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。","url":"https://tystudio-jp.github.io/eigyo-calendar/","image":"https://tystudio-jp.github.io/img/calendar-pro.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"Eigyo Calendar","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"29","highPrice":"99","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"59","highPrice":"199","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"}]}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-guard/#software","name":"営業メールガード","description":"Contact Form 7 のお問い合わせフォームに届く営業メールを見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送りません。","url":"https://tystudio-jp.github.io/eigyo-guard/","image":"https://tystudio-jp.github.io/img/guard-mail.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Eigyo Guard","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"19","highPrice":"79","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"39","highPrice":"159","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"}]}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/kessai-guard/#software","name":"Kessai Guard","description":"WooCommerce のカードテスト攻撃（クレジットマスター攻撃）を、注文と決済の照会の前に止める WordPress プラグイン。3D セキュアや決済会社の不正対策の代わりではありません。","url":"https://tystudio-jp.github.io/kessai-guard/","image":"https://tystudio-jp.github.io/img/kessai-attack.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Kessai Guard","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-kessai-guard/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"39","highPrice":"149","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"79","highPrice":"299","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/"}]}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/FoliTY/#software","name":"FoliTY","description":"Microsoft Publisher の .pub ファイルを、Publisher なしで開く Windows アプリ。すべての機能が無料で、パソコンの中だけで動きます。","url":"https://tystudio-jp.github.io/FoliTY/ja/","image":"https://tystudio-jp.github.io/img/folity-app.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"operatingSystem":"Windows 10, Windows 11","downloadUrl":"https://github.com/TYStudio-JP/FoliTY/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"無料版だけでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。3つのプラグインとも、無料版にお試し期間はなく、WordPress.org の説明に、無料版の機能はこれからも無料だと書いています。営業メールガードの無料版には、件数やフォームの数の上限もありません。"}},{"@type":"Question","name":"Pro を入れると、無料版はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"営業日カレンダーと営業メールガードの Pro は、無料版に足して使う追加プラグインです。無料版は有効のままにしておきます。 Kessai Guard の Pro は、無料版の機能をすべて含む別のプラグインです。Pro を有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。"}},{"@type":"Question","name":"管理画面は日本語ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。営業メールガードは無料版にも日本語訳を同梱しています。営業日カレンダーと Kessai Guard の無料版の日本語は、WordPress の公式の翻訳として届きます（新しい版が出た直後は、一部が英語のまま残ることがあります）。各 Pro は日本語で表示されます。"}},{"@type":"Question","name":"購入画面は日本語ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。販売元の Freemius の購入画面は英語です。各紹介ページの「購入画面の進み方」で、入れる欄を日本語で説明しています。"}},{"@type":"Question","name":"いくつのサイトで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は GPLv2 以降のライセンスで配布しているので、サイトの数に決まりはありません。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。"}},{"@type":"Question","name":"領収書は出ますか？","acceptedAnswer":{"@type":"Answer","text":"購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。"}},{"@type":"Question","name":"Pro を買うか迷っています。","acceptedAnswer":{"@type":"Answer","text":"まず無料版を入れて、足りないと感じたら Pro を14日間試してください。お試しにカードは要らず、終わっても料金はかかりません。購入したあとでも、14日以内なら理由を問わず全額返金します。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"WebSite","@id":"https://tystudio-jp.github.io/#website","name":"TYStudio","url":"https://tystudio-jp.github.io/","inLanguage":["ja","en"],"publisher":{"@id":"https://tystudio-jp.github.io/#org"}},{"@type":"ItemList","@id":"https://tystudio-jp.github.io/#products","name":"TYStudio の製品","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-calendar/#software","name":"営業日カレンダー","description":"定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。","url":"https://tystudio-jp.github.io/eigyo-calendar/","image":"https://tystudio-jp.github.io/img/calendar-pro.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"Eigyo Calendar","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"29","highPrice":"99","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"59","highPrice":"199","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"}]}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-guard/#software","name":"営業メールガード","description":"Contact Form 7 のお問い合わせフォームに届く営業メールを見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送りません。","url":"https://tystudio-jp.github.io/eigyo-guard/","image":"https://tystudio-jp.github.io/img/guard-mail.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Eigyo Guard","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"19","highPrice":"79","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"39","highPrice":"159","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"}]}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/kessai-guard/#software","name":"Kessai Guard","description":"WooCommerce のカードテスト攻撃（クレジットマスター攻撃）を、注文と決済の照会の前に止める WordPress プラグイン。3D セキュアや決済会社の不正対策の代わりではありません。","url":"https://tystudio-jp.github.io/kessai-guard/","image":"https://tystudio-jp.github.io/img/kessai-attack.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Kessai Guard","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-kessai-guard/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"39","highPrice":"149","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"79","highPrice":"299","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/kessai-guard/"}]}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/shohizei-navi/#software","name":"TY 消費税ナビ","description":"WooCommerce の日本の店舗向けに、購入時の明細ごとの消費税区分と税額の記録、適格請求書など5種類の帳票の発行、月次の売上と返金の集計、注文の監査、日本向けの購入手続きを加える WordPress プラグイン。商品の消費税区分を自動で判断する機能はありません。","url":"https://tystudio-jp.github.io/shohizei-navi/","image":"https://tystudio-jp.github.io/img/tax-shipping.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Japanese Tax and Store Records","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"39","highPrice":"149","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/shohizei-navi/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"79","highPrice":"299","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/shohizei-navi/"}]}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/FoliTY/#software","name":"FoliTY","description":"Microsoft Publisher の .pub ファイルを、Publisher なしで開く Windows アプリ。すべての機能が無料で、パソコンの中だけで動きます。","url":"https://tystudio-jp.github.io/FoliTY/ja/","image":"https://tystudio-jp.github.io/img/folity-app.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"operatingSystem":"Windows 10, Windows 11","downloadUrl":"https://github.com/TYStudio-JP/FoliTY/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"無料版だけでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。4つのプラグインとも、無料版にお試し期間はなく、WordPress.org の説明に、無料版の機能はこれからも無料だと書いています。営業メールガードの無料版には件数やフォームの数の上限がなく、TY 消費税ナビの無料版にも件数や期間の制限はありません。"}},{"@type":"Question","name":"Pro を入れると、無料版はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"営業日カレンダー・営業メールガード・TY 消費税ナビの Pro は、無料版に足して使う追加プラグインです。無料版は有効のままにしておきます。 Kessai Guard の Pro は、無料版の機能をすべて含む別のプラグインです。Pro を有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。"}},{"@type":"Question","name":"管理画面は日本語ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。営業メールガードと TY 消費税ナビは、無料版にも日本語訳を同梱しています。営業日カレンダーと Kessai Guard の無料版の日本語は、WordPress の公式の翻訳として届きます（新しい版が出た直後は、一部が英語のまま残ることがあります）。各 Pro は日本語で表示されます。"}},{"@type":"Question","name":"購入画面は日本語ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。販売元の Freemius の購入画面は英語です。各紹介ページの「購入画面の進み方」で、入れる欄を日本語で説明しています。"}},{"@type":"Question","name":"いくつのサイトで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は GPLv2 以降のライセンスで配布しているので、サイトの数に決まりはありません。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。"}},{"@type":"Question","name":"領収書は出ますか？","acceptedAnswer":{"@type":"Answer","text":"購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。"}},{"@type":"Question","name":"Pro を買うか迷っています。","acceptedAnswer":{"@type":"Answer","text":"まず無料版を入れて、足りないと感じたら Pro を14日間試してください。お試しにカードは要らず、終わっても料金はかかりません。購入したあとでも、14日以内なら理由を問わず全額返金します。"}}]}]}</script>
 <!-- /structured-data -->
 </head>
 <body>
@@ -489,10 +489,10 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 	</div>
 </section>
 
-<section class="facts" aria-label="3つのプラグインに共通すること">
+<section class="facts" aria-label="4つのプラグインに共通すること">
 	<div class="wrap">
 		<ul class="facts-list">
-			<li><span class="fk">無料版</span><b>WordPress.org の公式ディレクトリで配布</b><span class="fd">3つのプラグインとも、無料版だけでも使えます。</span></li>
+			<li><span class="fk">無料版</span><b>WordPress.org の公式ディレクトリで配布</b><span class="fd">4つのプラグインとも、無料版だけでも使えます。</span></li>
 			<li><span class="fk">お試し</span><b>Pro は14日間、無料で試せます</b><span class="fd">機能を足したい方のための有料版です。お試しにカードの登録は要りません。</span></li>
 			<li><span class="fk">返金</span><b>購入から14日以内なら全額返金</b><span class="fd">理由は問いません。</span></li>
 			<li><span class="fk">更新</span><b>年額を更新しなくても、Pro は止まりません</b><span class="fd">止まるのは、新しい版の受け取りとサポートだけです。年額は毎年自動で更新されますが、いつでも止められます。</span></li>
@@ -510,6 +510,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<li><a href="#calendar" style="--c:var(--c-cal)"><img width="128" height="128" src="img/icon-calendar.png" alt=""><span class="pk-kind">WordPress プラグイン</span><b>営業日カレンダー</b><span class="pk-t">定休日や祝日、臨時休業をサイトでお客様に伝えたい</span><span class="pk-go" aria-hidden="true">詳しく見る</span></a></li>
 			<li><a href="#guard" style="--c:var(--c-guard)"><img width="128" height="128" src="img/icon-guard.png" alt=""><span class="pk-kind">WordPress プラグイン</span><b>営業メールガード</b><span class="pk-t">お問い合わせフォームに届く営業メールに、本物の問い合わせが埋もれる</span><span class="pk-go" aria-hidden="true">詳しく見る</span></a></li>
 			<li><a href="#kessai" style="--c:var(--c-kessai)"><img width="128" height="128" src="img/icon-kessai.png" alt=""><span class="pk-kind">WordPress プラグイン</span><b>Kessai Guard</b><span class="pk-t">WooCommerce のお店で、盗まれたカード番号を試す攻撃を止めたい</span><span class="pk-go" aria-hidden="true">詳しく見る</span></a></li>
+			<li><a href="#tax" style="--c:var(--c-tax)"><img width="128" height="128" src="img/icon-tax.png" alt=""><span class="pk-kind">WordPress プラグイン</span><b>TY 消費税ナビ</b><span class="pk-t">WooCommerce の注文ごとに消費税を記録し、適格請求書や領収書、送り状 CSV を出したい</span><span class="pk-go" aria-hidden="true">詳しく見る</span></a></li>
 			<li><a href="#folity" style="--c:var(--c-folity)"><img width="128" height="128" src="img/icon-folity.png" alt=""><span class="pk-kind">Windows アプリ・すべて無料</span><b>FoliTY</b><span class="pk-t">Publisher で作ったチラシや会報を、Publisher なしで開きたい</span><span class="pk-go" aria-hidden="true">詳しく見る</span></a></li>
 		</ul>
 		<p class="jump">入れる前に確かめたい方へ：<a href="#trust">安心して使っていただくために</a><a href="#who">誰が作っているのか</a><a href="#faq">よくある質問</a></p>
@@ -528,20 +529,20 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<li>
 				<span class="num">01</span>
 				<h3>日本の決まりごとから作る</h3>
-				<p>祝日・振替休日・国民の休日は、祝日法の決まりから計算します。Kessai Guard は、局留め・営業所止めなど日本の住所に対応したリスクスコアと、クレジットカード・セキュリティガイドライン（6.1版）の対応チェックを備えています（適合の証明ではありません）。</p>
-				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#kessai">Kessai Guard</a></p>
+				<p>祝日・振替休日・国民の休日は、祝日法の決まりから計算します。Kessai Guard は、局留め・営業所止めなど日本の住所に対応したリスクスコアと、クレジットカード・セキュリティガイドライン（6.1版）の対応チェックを備えています（適合の証明ではありません）。TY 消費税ナビは、明細ごとの消費税区分・税額の記録と適格請求書などの帳票、ふりがなや配達希望日時などの購入手続きを備えています。</p>
+				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#kessai">Kessai Guard</a><a href="#tax">TY 消費税ナビ</a></p>
 			</li>
 			<li>
 				<span class="num">02</span>
 				<h3>無料版だけで使える</h3>
-				<p>3つのプラグインとも、無料版にお試し期間はなく、無料版の機能はこれからも無料だと WordPress.org の説明に書いています。FoliTY は、すべての機能が無料です。</p>
-				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+				<p>4つのプラグインとも、無料版にお試し期間はなく、無料版の機能はこれからも無料だと WordPress.org の説明に書いています。FoliTY は、すべての機能が無料です。</p>
+				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#tax">TY 消費税ナビ</a><a href="#folity">FoliTY</a></p>
 			</li>
 			<li>
 				<span class="num">03</span>
 				<h3>判定や計算を、外のサービスに頼らない</h3>
-				<p>営業日カレンダーは祝日をプラグインの中で計算します。営業メールガードは判定をサイトの中だけで行い、文面を外部に送りません。Kessai Guard は守りの判定に外部のサービスを使わず、FoliTY はパソコンの中だけで動きます。通信する先は「<a href="#data">データはどこへ行くのか</a>」にまとめています。</p>
-				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+				<p>営業日カレンダーは祝日をプラグインの中で計算します。営業メールガードは判定をサイトの中だけで行い、文面を外部に送りません。Kessai Guard は守りの判定に外部のサービスを使わず、TY 消費税ナビの無料版も外部のサービスに通信しません。FoliTY はパソコンの中だけで動きます。通信する先は「<a href="#data">データはどこへ行くのか</a>」にまとめています。</p>
+				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#tax">TY 消費税ナビ</a><a href="#folity">FoliTY</a></p>
 			</li>
 			<li>
 				<span class="num">04</span>
@@ -552,14 +553,14 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<li>
 				<span class="num">05</span>
 				<h3>数字と、できないことを書く</h3>
-				<p>営業メールガードは、判定がそれまで見ていない実際の文面での試験結果（全文がそろった営業メール18通中17通、短い営業文28通中24通を判定。本物の問い合わせ43通中2通を誤判定）を載せています。Kessai Guard が 3D セキュアの代わりではないこと、FoliTY が Publisher 2013 以降のファイルをまだ試せていないことも書いています。</p>
-				<p class="basis"><span class="bl">当てはまる製品</span><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#folity">FoliTY</a></p>
+				<p>営業メールガードは、判定がそれまで見ていない実際の文面での試験結果（全文がそろった営業メール18通中17通、短い営業文28通中24通を判定。本物の問い合わせ43通中2通を誤判定）を載せています。Kessai Guard が 3D セキュアの代わりではないこと、TY 消費税ナビが商品の消費税区分を自動で判断しないこと、FoliTY が Publisher 2013 以降のファイルをまだ試せていないことも書いています。</p>
+				<p class="basis"><span class="bl">当てはまる製品</span><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#tax">TY 消費税ナビ</a><a href="#folity">FoliTY</a></p>
 			</li>
 			<li>
 				<span class="num">06</span>
 				<h3>買ったあとの条件を先に書く</h3>
-				<p>3つのプラグインの Pro は、年額を更新しなくても機能が止まらず、購入から14日以内なら全額返金します。年額は毎年自動で更新されますが、いつでも止められます。営業メールガードと Kessai Guard のお問い合わせフォームには、通常3営業日以内に返信します。</p>
-				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a></p>
+				<p>4つのプラグインの Pro は、年額を更新しなくても機能が止まらず、購入から14日以内なら全額返金します。年額は毎年自動で更新されますが、いつでも止められます。営業メールガード・Kessai Guard・TY 消費税ナビのお問い合わせフォームには、通常3営業日以内に返信します。</p>
+				<p class="basis"><span class="bl">当てはまる製品</span><a href="#calendar">営業日カレンダー</a><a href="#guard">営業メールガード</a><a href="#kessai">Kessai Guard</a><a href="#tax">TY 消費税ナビ</a></p>
 			</li>
 		</ol>
 	</div>
@@ -872,6 +873,104 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 	</div>
 </section>
 
+<!-- ===== TY 消費税ナビ ===== -->
+<section class="product" id="tax" style="--c:var(--c-tax)">
+	<div class="wrap">
+		<div class="p-top">
+			<div class="p-id">
+				<img width="128" height="128" src="img/icon-tax.png" alt="" loading="lazy">
+				<div>
+					<p class="p-kind">WordPress プラグイン・無料版あり</p>
+					<h2>TY 消費税ナビ<small>TYStudio Japanese Tax and Store Records（WooCommerce 用）</small></h2>
+				</div>
+			</div>
+			<p class="p-who"><strong>こんな方に</strong>WooCommerce で販売する日本の店舗。軽減税率8%と標準税率10%が混じる注文の記録や、適格請求書・領収書の発行、月末の集計と帳票整理、毎日の出荷や振込確認の手間を減らしたい方。</p>
+		</div>
+
+		<figure class="stage">
+			<div class="stage-panel">
+				<div class="stage-stack">
+					<div><span class="tag tag-free shot-label">無料版</span><div class="shot"><a href="img/tax-invoice.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/tax-invoice-m.webp" width="686" height="588"><img width="1074" height="626" src="img/tax-invoice.webp" alt="無料版で発行した適格請求書。登録番号、軽減税率8%と標準税率10%の明細、税率ごとの税抜金額と消費税額の内訳" loading="lazy"></picture></a></div></div>
+					<div><span class="tag tag-pro shot-label">Pro</span><div class="shot"><a href="img/tax-shipping.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/tax-shipping-m.webp" width="596" height="212"><img width="1200" height="829" src="img/tax-shipping.webp" alt="Pro の送り状 CSV・ピッキング一覧画面。出荷待ちの注文のお届け先とふりがな、配送希望日時、代金引換額と、商品ごとのピッキング合計数" loading="lazy"></picture></a></div></div>
+				</div>
+			</div>
+			<figcaption class="cap">無料版で発行する適格請求書と、Pro の送り状 CSV・ピッキング一覧（どちらも見本の架空の店舗です）</figcaption>
+		</figure>
+
+		<div class="p-main">
+			<div>
+				<h3>入れると、こうなります</h3>
+				<ul class="points">
+					<li>購入時に、明細ごとの消費税区分・取引の種類・税額を注文に記録し、注文メールに税率別の内訳を追記します。</li>
+					<li>適格請求書・適格返還請求書・領収書・納品書・ギフト納品書の5種類の帳票を、プレビューを確認してから発行し、控えを保存します。会員のお客様はマイアカウントから開けます。</li>
+					<li>月別の売上と返金を、記録した税率・消費税区分ごとに集計して CSV で保存でき、注文の監査や、税率変更前の価格の比較・一括変更（予約・復元つき）も備えています。</li>
+					<li>ふりがなや配達希望日・時間帯、休業期間などの日本向けの購入手続きと、国内振込・郵便振替・店頭払い・代金引換の設定も選んでオンにできます。</li>
+				</ul>
+				<p class="note">商品の消費税区分をソフトが自動で判断することはありません。店舗が設定した区分・税率のとおりに記録し、帳票と資料を作ります。個別の取引の判断は税理士などの専門家にご相談ください。</p>
+				<p class="need"><strong>必要なもの</strong><span>WooCommerce、WordPress 6.5 以降、PHP 8.1 以降（Welcart では SKU 価格と注文明細の保存税率の表示のみ対応。注文の記録・帳票・商品一括変更・Pro には WooCommerce が必要です）。最初から日本語の画面です。</span></p>
+			</div>
+			<aside class="p-buy" aria-label="TY 消費税ナビの無料版と Pro">
+				<div class="cmp">
+					<div><span class="tag tag-free">無料版</span><p>明細ごとの消費税記録・適格請求書など5種類の帳票・月次集計と監査・日本向けの購入手続き</p></div>
+					<div><span class="tag tag-pro">Pro</span><p>帳票の自動・一括発行、送り状 CSV・未入金催促・購入者セルフ領収書、仕訳 CSV・入金照合・複数店舗管理</p></div>
+				</div>
+				<h3>Pro の価格</h3>
+				<table class="price">
+					<thead><tr><th scope="col">お支払い</th><th>1サイト</th><th>5サイト</th><th>無制限</th></tr></thead>
+					<tbody>
+						<tr><th scope="row">年額</th><td>$39<span>約5,900円</span></td><td>$79<span>約11,900円</span></td><td>$149<span>約22,400円</span></td></tr>
+						<tr><th scope="row">買い切り</th><td>$79<span>約11,900円</span></td><td>$159<span>約23,900円</span></td><td>$299<span>約44,900円</span></td></tr>
+					</tbody>
+				</table>
+				<details class="terms-d" open>
+					<summary>14日間の無料お試し・カードの登録なし<span>条件を見る</span></summary>
+					<ul class="terms">
+						<li>14日間無料で試せます。カードの登録は要りません。お試しが終わっても料金はかからず、終了の手続きも要りません。発行済みの帳票と保存した設定は残ります。</li>
+						<li>Pro は無料版に足して使う追加プラグインです。円は1ドル＝150円で計算した目安です。</li>
+					</ul>
+				</details>
+				<div class="cta">
+					<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/">無料版を入れる（WordPress.org）</a>
+					<a class="btn btn-line" href="https://tystudio-jp.github.io/shohizei-navi/">紹介ページ</a>
+				</div>
+			</aside>
+		</div>
+
+		<details class="more">
+			<summary>すべての機能を見る<span class="ms">無料版でできること・Pro で増えること</span></summary>
+			<div class="fp">
+				<div>
+					<h3><span class="tag tag-free">無料版</span> でできること</h3>
+					<ul>
+						<li>購入時に明細ごとの消費税区分・取引の種類・税額を記録し、注文メールに税率別の内訳を追記</li>
+						<li>5種類の帳票（適格請求書・適格返還請求書・領収書・納品書・ギフト納品書）の発行と控えの保存、マイアカウントからの閲覧</li>
+						<li>明細ごとの引渡し・領収記録と、税率変更をまたぐ差額精算の記録</li>
+						<li>月別の売上と返金（税率・消費税区分ごとの集計・CSV 保存）と、注文の監査</li>
+						<li>SKU 価格の2時点比較、商品の一括変更（予約・復元つき）、税率 CSV、購入時の税率カレンダー</li>
+						<li>日本向けの購入手続き（ふりがな、配達希望日・時間帯、休業期間）と、国内振込・郵便振替・店頭払い・代金引換の設定</li>
+						<li>税込価格ブロック、特定商取引法に基づく表記ブロック、掲載価格の検索置換、指定日時のページプレビュー、施行日リハーサル</li>
+					</ul>
+					<p class="note">件数や期間の制限はありません。</p>
+				</div>
+				<div>
+					<h3><span class="tag tag-pro">Pro</span> で増えること</h3>
+					<ul>
+						<li>帳票の自動発行（入金待ち・入金済み・完了のとき。初期状態はオフ）と、期間・ステータスで選ぶ一括発行</li>
+						<li>送り状 CSV（ヤマト運輸 B2 クラウド・佐川急便 e飛伝III・日本郵便 ゆうプリR・クリックポスト形式）とピッキング合計一覧</li>
+						<li>未入金注文の自動催促メールと、期限超過注文の確認チェック付き一括キャンセル</li>
+						<li>購入者セルフ領収書（法人名などの宛名・但し書き指定、初回固定・再発行表示）と、期間指定の発行済み帳票アーカイブ ZIP（索引 CSV つき）</li>
+						<li>会計ソフト用の仕訳 CSV（弥生会計デスクトップ版・freee 会計・マネーフォワード クラウド会計向け形式）</li>
+						<li>月次の売上資料（1か月分を1つの ZIP にまとめ、過去月の変化確認つき）</li>
+						<li>銀行明細 CSV の入金照合（候補を確認し、承認した注文だけを入金済みに）</li>
+						<li>帳票デザイン（ロゴ・印影・色・配置）、複数店舗の価格管理・税率表・状況レポート、WP-CLI</li>
+					</ul>
+					<p class="note">会計ソフト・送り状発行ソフト・銀行明細 CSV での実際の取り込みはお使いの環境ごとに異なるため、お試しの期間に少ない件数で確かめてください。</p>
+				</div>
+			</div>
+		</details>
+	</div>
+</section>
+
 <!-- ===== FoliTY ===== -->
 <section class="product" id="folity" style="--c:var(--c-folity)">
 	<div class="wrap">
@@ -940,7 +1039,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<div class="card">
 				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5v5l4-2.5z"/></svg></span>
 				<h3>入れる前に、画面を試せます</h3>
-				<p>3つのプラグインとも、WordPress.org のページに「ライブプレビュー」のボタンがあります。ご自分のサイトに入れずに、ブラウザで管理画面を試せます。</p>
+				<p>営業日カレンダー・営業メールガード・Kessai Guard には、WordPress.org のページに「ライブプレビュー」のボタンがあります。ご自分のサイトに入れずに、ブラウザで管理画面を試せます。</p>
 				<p class="check">試す：<a href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">営業日カレンダー</a>／<a href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/?preview=1">営業メールガード</a>／<a href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/?preview=1">Kessai Guard</a></p>
 			</div>
 
@@ -948,14 +1047,14 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M4 3l16 18"/></svg></span>
 				<h3>お試しにカードは要りません</h3>
 				<p>Pro は14日間、メールアドレスと名前だけで試せます。カードを登録しないので、お試しが終わっても料金はかからず、解約の手続きもありません。</p>
-				<p class="check">確かめる：各紹介ページの「お試し」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#trial">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#trial">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#trial">Kessai Guard</a>）</p>
+				<p class="check">確かめる：各紹介ページの「お試し」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#trial">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#trial">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#trial">Kessai Guard</a>／<a href="https://tystudio-jp.github.io/shohizei-navi/#try">TY 消費税ナビ</a>）</p>
 			</div>
 
 			<div class="card">
 				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4l2.5 2"/></svg></span>
 				<h3>購入から14日以内なら、全額返金します</h3>
-				<p>理由は問いません。購入のときに届いたメールに「返金希望」と返信してください。お支払いに使った方法で返金されます。お支払いはドル建てのため、円で戻る額は、為替によって請求のときと変わることがあります。</p>
-				<p class="check">確かめる：各紹介ページの「価格」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#price">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#price">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#price">Kessai Guard</a>）</p>
+				<p>理由は問いません。購入のときに届いたメールに「返金希望」と返信するか、お問い合わせフォームからご連絡ください。お支払いに使った方法で返金されます。お支払いはドル建てのため、円で戻る額は、為替によって請求のときと変わることがあります。</p>
+				<p class="check">確かめる：各紹介ページの「価格」（<a href="https://tystudio-jp.github.io/eigyo-calendar/#price">営業日カレンダー</a>／<a href="https://tystudio-jp.github.io/eigyo-guard/#price">営業メールガード</a>／<a href="https://tystudio-jp.github.io/kessai-guard/#price">Kessai Guard</a>／<a href="https://tystudio-jp.github.io/shohizei-navi/#price">TY 消費税ナビ</a>）</p>
 			</div>
 
 			<div class="card">
@@ -983,14 +1082,15 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 				<h3>消すもの・止めるものを、はっきり書いています</h3>
 				<p>営業メールガードの無料版は、営業と判定したメールも削除せずに届けます。Pro の保留箱で預かったメールは、決めた日数（初期設定は30日）で自動で削除され、Pro を削除したときも消えます。</p>
 				<p>Kessai Guard は、攻撃とみなした決済の試行を止めるプラグインです。無料版は、リスクスコアを理由に注文を止めたり保留したりせず、プラグイン自体にエラーが起きたときは注文を通します。Pro で注文を保留しても、返金やキャンセルを自動ですることはありません。</p>
-				<p class="check">確かめる：<a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">営業メールガードの説明</a>／<a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard の説明</a>（WordPress.org、英語）</p>
+				<p>TY 消費税ナビは、無料版を削除しても、注文の税額記録・発行済み帳票の控え・設定をデータベースに残します。Pro を削除すると、保存した店舗の接続や入金照合・税率表の下書きと自動実行の予約を削除し、発行済みの帳票や各機能の設定・履歴は残します。Pro の期限超過注文のキャンセルも、確認のチェックを入れて手動で実行する仕組みで、自動ではキャンセルしません。</p>
+				<p class="check">確かめる：<a href="https://wordpress.org/plugins/tystudio-eigyo-guard/">営業メールガードの説明</a>／<a href="https://wordpress.org/plugins/tystudio-kessai-guard/">Kessai Guard の説明</a>／<a href="https://wordpress.org/plugins/tystudio-japanese-tax-and-store-records/">TY 消費税ナビの説明</a>（WordPress.org、英語）</p>
 			</div>
 
 			<div class="card">
 				<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
 				<h3>無料版の変更の記録を公開しています</h3>
 				<p>無料版の各版で何が変わったかは、WordPress.org の各ページの「開発」タブの変更履歴に書いています。無料版のコードそのものも、WordPress.org の公開の置き場でどなたでも見られます。</p>
-				<p class="check">変更履歴：<a href="https://ja.wordpress.org/plugins/eigyo-calendar/#developers">営業日カレンダー</a>／<a href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/#developers">営業メールガード</a>／<a href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/#developers">Kessai Guard</a><br>無料版のコード：<a href="https://plugins.svn.wordpress.org/eigyo-calendar/trunk/">営業日カレンダー</a>／<a href="https://plugins.svn.wordpress.org/tystudio-eigyo-guard/trunk/">営業メールガード</a>／<a href="https://plugins.svn.wordpress.org/tystudio-kessai-guard/trunk/">Kessai Guard</a></p>
+				<p class="check">変更履歴：<a href="https://ja.wordpress.org/plugins/eigyo-calendar/#developers">営業日カレンダー</a>／<a href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/#developers">営業メールガード</a>／<a href="https://ja.wordpress.org/plugins/tystudio-kessai-guard/#developers">Kessai Guard</a>／<a href="https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/#developers">TY 消費税ナビ</a><br>無料版のコード：<a href="https://plugins.svn.wordpress.org/eigyo-calendar/trunk/">営業日カレンダー</a>／<a href="https://plugins.svn.wordpress.org/tystudio-eigyo-guard/trunk/">営業メールガード</a>／<a href="https://plugins.svn.wordpress.org/tystudio-kessai-guard/trunk/">Kessai Guard</a>／<a href="https://plugins.svn.wordpress.org/tystudio-japanese-tax-and-store-records/trunk/">TY 消費税ナビ</a></p>
 			</div>
 		</div>
 
@@ -1003,6 +1103,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 				<tr><th scope="row">営業日カレンダー</th><td data-h="無料版">外部のサービスに通信しません。祝日はプラグインの中で計算し、月送りなどはお使いのサイトから読み込みます。</td><td data-h="Pro">ライセンスの確認と更新のためにだけ、Freemius と通信します。お知らせ画像・QR コード・年間カレンダー・PDF はブラウザの中で作り、どこにも送りません。</td></tr>
 				<tr><th scope="row">営業メールガード</th><td data-h="無料版">外部に通信しません。判定はサイトの中だけで行い、文面を外に送りません。判定の一覧に本文・件名・名前・メールアドレス全体・IP アドレスは残しません。</td><td data-h="Pro">預かったメールはサイトのデータベースに保存し、ほかのサービスには送りません。外部と通信するのは、ライセンスの確認と更新のための Freemius だけです。</td></tr>
 				<tr><th scope="row">Kessai Guard</th><td data-h="無料版">守りの判定に外部のサービスを使いません。データが外に出るのは、有効化のあとに Freemius への情報の共有（オプトイン）を選んだときと、任意の CAPTCHA をオンにしたときだけです。お客様や注文のデータを Freemius に送ることはありません。</td><td data-h="Pro">ライセンスの確認と更新のために、サイトの URL とバージョンを Freemius に送ります。サイト検査では、入っているプラグイン・テーマの名前とバージョンを脆弱性の公開データベース WPVulnerability に問い合わせ、WordPress.org から公式のチェックサムを取得します。通知は、ご自分で設定した先にだけ送ります。</td></tr>
+				<tr><th scope="row">TY 消費税ナビ</th><td data-h="無料版">外部のサービスに通信しません。メールは、店舗が送ることを選んだときだけ WordPress から送ります。</td><td data-h="Pro">外部と通信するのは、ライセンスの確認と契約状態の照合のための Freemius と、複数店舗の機能で店舗が自分で登録した接続先（HTTPS）だけです。銀行明細のファイルはサイトのサーバーで読み、外部には送りません。</td></tr>
 				<tr><th scope="row">FoliTY</th><td data-h="無料">パソコンの中だけで動き、ファイルをどこにもアップロードしません。問題の報告も、自動では送りません。</td><td data-h="Pro">（Pro はありません）</td></tr>
 			</tbody>
 		</table>
@@ -1016,6 +1117,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 				<tr><th scope="row">営業日カレンダー</th><td data-h="出し先"><a href="https://wordpress.org/support/plugin/eigyo-calendar/">WordPress.org のサポートフォーラム</a>。Pro（お試しを含む）をお使いの方は、設定画面の一番下にある問い合わせのリンクから（フォームは英語ですが、日本語で書けます）。</td></tr>
 				<tr><th scope="row">営業メールガード</th><td data-h="出し先"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfMJnFDLr8Vd-La6FaE15hJoSJ3kc9CMrV9UDR3-fDNLq-VRg/viewform">お問い合わせフォーム</a>（日本語。通常3営業日以内にメールで返信）。英語でよければ <a href="https://wordpress.org/support/plugin/tystudio-eigyo-guard/">WordPress.org のサポートフォーラム</a>。</td></tr>
 				<tr><th scope="row">Kessai Guard</th><td data-h="出し先"><a href="https://wordpress.org/support/plugin/tystudio-kessai-guard/">WordPress.org のサポートフォーラム</a>。購入前のご質問は<a href="https://docs.google.com/forms/d/e/1FAIpQLSeoTh2E6F-90EY7L_IXq_YaSnYkKIc6aOFOYyereqdNgl5Qhg/viewform">お問い合わせフォーム</a>（通常3営業日以内に返信）。</td></tr>
+				<tr><th scope="row">TY 消費税ナビ</th><td data-h="出し先">購入前のご質問と Pro（お試しを含む）は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfSLP8WiMXe-OllE_s7lrEUvJwfhodS5lD_4Aneo2oqyHm_vw/viewform">お問い合わせフォーム</a>（日本語。通常3営業日以内にメールで返信）。無料版の使い方は <a href="https://wordpress.org/support/plugin/tystudio-japanese-tax-and-store-records/">WordPress.org のサポートフォーラム</a>でも受け付けます。</td></tr>
 				<tr><th scope="row">FoliTY</th><td data-h="出し先">アプリの「Report a problem…」で作った報告をメールで送るか、<a href="https://github.com/TYStudio-JP/FoliTY/issues">GitHub の issue</a>。</td></tr>
 			</tbody>
 		</table>
@@ -1035,10 +1137,10 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<p>公開を始めて間もないので、利用者のレビューはまだほとんどありません。名前を出していない作り手のものを入れるのは不安だと思います。そこで、お金を払う前にご自分で確かめられること、あとで困らないようにしていることを書きます。</p>
 			<ul>
 				<li><strong>お金のやりとりは Freemius が受け持ちます。</strong>Pro の販売と決済は、Freemius, Inc.（米国）が販売元として行います。購入から14日以内なら、理由を問わず全額返金します。</li>
-				<li><strong>払う前に、ご自分のサイトで試せます。</strong>無料版は期限なしで使えます。Pro は14日間、カードを登録せずに試せます。3つのプラグインとも、入れずに画面を試せるライブプレビューがあります。</li>
+				<li><strong>払う前に、ご自分のサイトで試せます。</strong>無料版は期限なしで使えます。Pro は14日間、カードを登録せずに試せます。営業日カレンダー・営業メールガード・Kessai Guard には、入れずに画面を試せるライブプレビューがあります。</li>
 				<li><strong>無料版の中身は公開されています。</strong>無料版は WordPress.org の TYStudio のアカウント（<a href="https://profiles.wordpress.org/tystudiojp/">tystudiojp</a>）から配布していて、コードと版ごとの変更の記録をどなたでも見られます。Pro のコードは公開していません。</li>
 				<li><strong>更新をやめても、手元のものは使えます。</strong>年額を更新しなかったときも、Pro の機能はそのまま使い続けられます。無料版は GPLv2 以降のライセンスで配布しています。</li>
-				<li><strong>質問には返事をします。</strong>営業メールガードと Kessai Guard のお問い合わせフォームには、通常3営業日以内に返信します。出し先は上の「質問の出し先」にまとめています。</li>
+				<li><strong>質問には返事をします。</strong>営業メールガード・Kessai Guard・TY 消費税ナビのお問い合わせフォームには、通常3営業日以内に返信します。出し先は上の「質問の出し先」にまとめています。</li>
 				<li><strong>FoliTY のソースコードは公開しています。</strong>Word・PowerPoint への書き出しと一括変換を除いて、<a href="https://github.com/TYStudio-JP/FoliTY">GitHub</a> で読めます。</li>
 			</ul>
 		</div>
@@ -1053,9 +1155,9 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			<h2>よくある質問</h2>
 		</div>
 		<div class="faq">
-			<details><summary>無料版だけでも使えますか？</summary><p>はい。3つのプラグインとも、無料版にお試し期間はなく、WordPress.org の説明に、無料版の機能はこれからも無料だと書いています。営業メールガードの無料版には、件数やフォームの数の上限もありません。</p></details>
-			<details><summary>Pro を入れると、無料版はどうなりますか？</summary><p>営業日カレンダーと営業メールガードの Pro は、無料版に足して使う追加プラグインです。無料版は有効のままにしておきます。</p><p>Kessai Guard の Pro は、無料版の機能をすべて含む別のプラグインです。Pro を有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。</p></details>
-			<details><summary>管理画面は日本語ですか？</summary><p>はい。営業メールガードは無料版にも日本語訳を同梱しています。営業日カレンダーと Kessai Guard の無料版の日本語は、WordPress の公式の翻訳として届きます（新しい版が出た直後は、一部が英語のまま残ることがあります）。各 Pro は日本語で表示されます。</p></details>
+			<details><summary>無料版だけでも使えますか？</summary><p>はい。4つのプラグインとも、無料版にお試し期間はなく、WordPress.org の説明に、無料版の機能はこれからも無料だと書いています。営業メールガードの無料版には件数やフォームの数の上限がなく、TY 消費税ナビの無料版にも件数や期間の制限はありません。</p></details>
+			<details><summary>Pro を入れると、無料版はどうなりますか？</summary><p>営業日カレンダー・営業メールガード・TY 消費税ナビの Pro は、無料版に足して使う追加プラグインです。無料版は有効のままにしておきます。</p><p>Kessai Guard の Pro は、無料版の機能をすべて含む別のプラグインです。Pro を有効にすると無料版は止まり、設定と記録はそのまま引き継がれます。</p></details>
+			<details><summary>管理画面は日本語ですか？</summary><p>はい。営業メールガードと TY 消費税ナビは、無料版にも日本語訳を同梱しています。営業日カレンダーと Kessai Guard の無料版の日本語は、WordPress の公式の翻訳として届きます（新しい版が出た直後は、一部が英語のまま残ることがあります）。各 Pro は日本語で表示されます。</p></details>
 			<details><summary>購入画面は日本語ですか？</summary><p>いいえ。販売元の Freemius の購入画面は英語です。各紹介ページの「購入画面の進み方」で、入れる欄を日本語で説明しています。</p></details>
 			<details><summary>いくつのサイトで使えますか？</summary><p>無料版は GPLv2 以降のライセンスで配布しているので、サイトの数に決まりはありません。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。</p></details>
 			<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
@@ -1079,6 +1181,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 					<li><a href="https://tystudio-jp.github.io/eigyo-calendar/">営業日カレンダー</a></li>
 					<li><a href="https://tystudio-jp.github.io/eigyo-guard/">営業メールガード</a></li>
 					<li><a href="https://tystudio-jp.github.io/kessai-guard/">Kessai Guard</a></li>
+					<li><a href="https://tystudio-jp.github.io/shohizei-navi/">TY 消費税ナビ</a></li>
 					<li><a href="https://tystudio-jp.github.io/FoliTY/ja/">FoliTY</a></li>
 				</ul>
 			</div>
@@ -1093,8 +1196,8 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 			</div>
 		</div>
 		<div class="f-legal">
-			<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のお店・サイト・送信元・データはすべて架空のものです。営業メールガードは Contact Form 7 の開発チームとは関係のない、独立したプラグインです。FoliTY は Microsoft とは関係のない、独立したプログラムです。</p>
-			<p>WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。</p>
+			<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のお店・サイト・送信元・データはすべて架空のものです。営業メールガードは Contact Form 7 の開発チームとは関係のない、独立したプラグインです。TY 消費税ナビは、WooCommerce や各社の会計ソフト・配送会社の開発元とは関係のない、独立したプラグインです。FoliTY は Microsoft とは関係のない、独立したプログラムです。</p>
+			<p>WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。弥生会計、freee 会計、マネーフォワード クラウド会計、B2 クラウド、e飛伝、ゆうプリR、クリックポストは、それぞれの会社の商標または登録商標です。</p>
 			<p>© 2026 TYStudio</p>
 		</div>
 	</div>

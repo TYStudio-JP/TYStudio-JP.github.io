@@ -11,6 +11,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 | 営業日カレンダー（Eigyo Calendar） | 定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/eigyo-calendar/) | [eigyo-calendar](https://tystudio-jp.github.io/eigyo-calendar/) |
 | 営業メールガード（TYStudio Eigyo Guard） | Contact Form 7 に届く営業メールを見分けて振り分ける WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-eigyo-guard/) | [eigyo-guard](https://tystudio-jp.github.io/eigyo-guard/) |
 | Kessai Guard | WooCommerce のカードテスト攻撃を、注文と決済の照会の前に止める WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-kessai-guard/) | [kessai-guard](https://tystudio-jp.github.io/kessai-guard/) |
+| TY 消費税ナビ（TYStudio Japanese Tax and Store Records） | WooCommerce の明細ごとの消費税区分と税額を記録し、適格請求書など5種類の帳票、月次集計・監査、日本向けの購入手続きを加える WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/) | [shohizei-navi](https://tystudio-jp.github.io/shohizei-navi/) |
 | FoliTY | Microsoft Publisher の .pub ファイルを Publisher なしで開く Windows アプリ（すべて無料） | [ダウンロード](https://github.com/TYStudio-JP/FoliTY/releases/latest) | [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/) |
 
 ## 中身
@@ -26,6 +27,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
   - `calendar-free.webp` `calendar-pro.webp` 営業日カレンダーの無料版と Pro の表示
   - `guard-mail.webp` `guard-mail-m.webp` 営業メールガードの印が付いて届いたメール（`-m` はスマホ用の切り抜き）
   - `kessai-attack.webp` `kessai-log-wide.webp` `kessai-log-reasons.webp` Kessai Guard のダッシュボードと活動ログ（`kessai-log-reasons.webp` はスマホ用の切り抜き）
+  - `tax-invoice.webp` `tax-invoice-m.webp` `tax-shipping.webp` `tax-shipping-m.webp` TY 消費税ナビの適格請求書（無料版）と送り状 CSV・ピッキング一覧（Pro）（`-m` はスマホ用の切り抜き）
   - `folity-app.webp` `folity-app-en.webp` FoliTY の画面（日本語版・英語版）
   - `icon-*.png` 製品のアイコン、`tystudio-mark.png` TYStudio のマーク、`og.png` SNS で共有したときの画像
 - `.nojekyll` GitHub Pages で Jekyll を使わないための空のファイル
@@ -34,4 +36,4 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 
 画面写真のお店・サイト・送信元・データはすべて架空のものです。
 
-WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。
+WordPress は WordPress Foundation の、WooCommerce は Automattic の商標です。Microsoft と Microsoft Publisher は Microsoft グループの商標です。弥生会計、freee 会計、マネーフォワード クラウド会計、B2 クラウド、e飛伝、ゆうプリR、クリックポストは、それぞれの会社の商標または登録商標です。

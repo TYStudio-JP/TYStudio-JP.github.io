@@ -16,6 +16,7 @@ These apply to every WordPress plugin below:
 - [Eigyo Calendar (営業日カレンダー)](https://tystudio-jp.github.io/eigyo-calendar/): A WordPress plugin that shows a shop's business days, Japanese national holidays and closures on a monthly calendar. Holidays are calculated from the holiday law, so there is no holiday list to update. Free edition available. Pro: $29-$99 per year or $59-$199 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/eigyo-calendar/
 - [Eigyo Guard (営業メールガード)](https://tystudio-jp.github.io/eigyo-guard/): A WordPress plugin that recognises sales pitches sent through Contact Form 7 and marks them in the subject line. Messages are checked on your own site and are sent nowhere. Free edition available. Pro: $19-$79 per year or $39-$159 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/tystudio-eigyo-guard/
 - [Kessai Guard](https://tystudio-jp.github.io/kessai-guard/): A WordPress plugin that stops card testing attacks on WooCommerce before an order is created and before the payment gateway is asked about the card. It does not replace 3-D Secure. Free edition available. Pro: $39-$149 per year or $79-$299 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/tystudio-kessai-guard/
+- [TYStudio Japanese Tax and Store Records (TY 消費税ナビ)](https://tystudio-jp.github.io/shohizei-navi/): A WordPress plugin for Japanese WooCommerce stores that records per-line tax categories and tax amounts at checkout, issues qualified invoices and four other document types, and adds monthly tax reporting, order audits and Japanese checkout fields. It does not decide a product's tax category for you. Free edition available. Pro: $39-$149 per year or $79-$299 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/tystudio-japanese-tax-and-store-records/
 - [FoliTY](https://tystudio-jp.github.io/FoliTY/): A free Windows app that opens Microsoft Publisher .pub files without Publisher. It works entirely on your computer. Get it: https://github.com/TYStudio-JP/FoliTY/releases/latest
 
 ## More
@@ -30,7 +31,7 @@ These apply to every WordPress plugin below:
 
 TYStudio は、日本のお店や会社の WordPress サイト向けにプラグインを作っています。どのプラグインも、無料版を WordPress.org の公式ディレクトリで配布していて、無料版だけでも使えます。Microsoft Publisher のファイルを開く無料の Windows アプリ「FoliTY」もあります。
 
-- 3つのプラグインとも、無料版にお試し期間はなく、無料版だけで使えます。
+- 4つのプラグインとも、無料版にお試し期間はなく、無料版だけで使えます。
 - Pro は14日間、無料で試せます。お試しにカードの登録は要りません。
 - 購入から14日以内なら全額返金します。理由は問いません。
 - 年額を更新しなくても Pro の機能は止まりません。止まるのは、新しい版の受け取りとサポートだけです。
@@ -40,6 +41,7 @@ TYStudio は、日本のお店や会社の WordPress サイト向けにプラグ
 - [営業日カレンダー](https://tystudio-jp.github.io/eigyo-calendar/)：定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。無料版あり。Pro は年額 $29〜$99、買い切り $59〜$199（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/eigyo-calendar/
 - [営業メールガード](https://tystudio-jp.github.io/eigyo-guard/)：Contact Form 7 のお問い合わせフォームに届く営業メールを見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送りません。無料版あり。Pro は年額 $19〜$79、買い切り $39〜$159（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-eigyo-guard/
 - [Kessai Guard](https://tystudio-jp.github.io/kessai-guard/)：WooCommerce のカードテスト攻撃（クレジットマスター攻撃）を、注文と決済の照会の前に止める WordPress プラグイン。3D セキュアや決済会社の不正対策の代わりではありません。無料版あり。Pro は年額 $39〜$149、買い切り $79〜$299（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-kessai-guard/
+- [TY 消費税ナビ](https://tystudio-jp.github.io/shohizei-navi/)：WooCommerce の日本の店舗向けに、購入時の明細ごとの消費税区分と税額の記録、適格請求書など5種類の帳票の発行、月次の売上と返金の集計、注文の監査、日本向けの購入手続きを加える WordPress プラグイン。商品の消費税区分を自動で判断する機能はありません。無料版あり。Pro は年額 $39〜$149、買い切り $79〜$299（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/
 - [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/)：Microsoft Publisher の .pub ファイルを、Publisher なしで開く Windows アプリ。すべての機能が無料で、パソコンの中だけで動きます。入手：https://github.com/TYStudio-JP/FoliTY/releases/latest
 
 - [製品の一覧](https://tystudio-jp.github.io/)／[データはどこへ行くのか](https://tystudio-jp.github.io/#data)／[よくある質問](https://tystudio-jp.github.io/#faq)
