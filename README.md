@@ -11,7 +11,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 | 営業日カレンダー（Eigyo Calendar） | 定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/eigyo-calendar/) | [eigyo-calendar](https://tystudio-jp.github.io/eigyo-calendar/) |
 | 営業メールガード（TYStudio Eigyo Guard） | Contact Form 7 に届く営業メールを見分けて振り分ける WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-eigyo-guard/) | [eigyo-guard](https://tystudio-jp.github.io/eigyo-guard/) |
 | Kessai Guard | WooCommerce のカードテスト攻撃を、注文と決済の照会の前に止める WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-kessai-guard/) | [kessai-guard](https://tystudio-jp.github.io/kessai-guard/) |
-| TY 消費税ナビ（TYStudio Japanese Tax and Store Records） | WooCommerce の明細ごとの消費税区分と税額を記録し、適格請求書など5種類の帳票、月次集計・監査、日本向けの購入手続きを加える WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/) | [shohizei-navi](https://tystudio-jp.github.io/shohizei-navi/) |
+| TY 消費税ナビ（TYStudio Japan Invoice & Consumption Tax for WooCommerce） | WooCommerce の明細ごとの消費税区分と税額を記録し、適格請求書など5種類の帳票、月次集計・監査、日本向けの購入手続きを加える WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/) | [shohizei-navi](https://tystudio-jp.github.io/shohizei-navi/) |
 | FoliTY | Microsoft Publisher の .pub ファイルを Publisher なしで開く Windows アプリ（すべて無料） | [ダウンロード](https://github.com/TYStudio-JP/FoliTY/releases/latest) | [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/) |
 
 ## 中身
