@@ -27,6 +27,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
   - `calendar-free.webp` `calendar-pro.webp` 営業日カレンダーの無料版と Pro の表示
   - `guard-mail.webp` `guard-mail-m.webp` 営業メールガードの印が付いて届いたメール（`-m` はスマホ用の切り抜き）
   - `kessai-attack.webp` `kessai-log-wide.webp` `kessai-log-reasons.webp` Kessai Guard のダッシュボードと活動ログ（`kessai-log-reasons.webp` はスマホ用の切り抜き）
+  - `hero-kessai-en.webp` `kessai-attack-en.webp` `kessai-log-wide-en.webp` `kessai-log-reasons-en.webp` 上と同じ画面の英語版（英語のページで使う）
   - `tax-invoice.webp` `tax-invoice-m.webp` `tax-shipping.webp` `tax-shipping-m.webp` TY 消費税ナビの適格請求書（無料版）と送り状 CSV・ピッキング一覧（Pro）（`-m` はスマホ用の切り抜き）
   - `folity-app.webp` `folity-app-en.webp` FoliTY の画面（日本語版・英語版）
   - `icon-*.png` 製品のアイコン、`tystudio-mark.png` TYStudio のマーク、`og.png` SNS で共有したときの画像

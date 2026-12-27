@@ -790,8 +790,8 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 		<figure class="stage">
 			<div class="stage-panel">
 				<div class="stage-stack">
-					<div class="shot"><a href="img/kessai-attack.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/hero-kessai.webp" width="640" height="365"><img width="1120" height="668" src="img/kessai-attack.webp" alt="Kessai Guard 無料版のダッシュボード。「攻撃を受けています」の表示、攻撃モード「段階1：警戒」、直近24時間の決済試行・決済失敗・ブロックしたリクエストの数" loading="lazy"></picture></a></div>
-					<div class="shot"><a href="img/kessai-log-wide.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/kessai-log-reasons.webp" width="358" height="394"><img width="1180" height="394" src="img/kessai-log-wide.webp" alt="Kessai Guard の活動ログの一部。日時・イベント・理由が並び、ブロックした行には「有効なブラウザパスなし」などの理由が残っている" loading="lazy"></picture></a></div>
+					<div class="shot"><a href="img/kessai-attack.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/hero-kessai.webp" width="640" height="365"><img width="1120" height="621" src="img/kessai-attack.webp" alt="Kessai Guard 無料版のダッシュボード。「攻撃を受けています」の表示、攻撃モード「段階1：警戒」、直近24時間の決済試行・決済失敗・止めたアクセスの数" loading="lazy"></picture></a></div>
+					<div class="shot"><a href="img/kessai-log-wide.webp" aria-label="画面写真を大きく表示"><picture><source media="(max-width:640px)" srcset="img/kessai-log-reasons.webp" width="311" height="410"><img width="1180" height="410" src="img/kessai-log-wide.webp" alt="Kessai Guard の活動ログの一部。日時・イベント・理由が並び、ブロックした行には「ブラウザチェックを通っていない」などの理由が残っている" loading="lazy"></picture></a></div>
 				</div>
 			</div>
 			<figcaption class="cap">無料版のダッシュボード（攻撃モードの段階1が続いているところ）と、止めた理由が残る活動ログ。どちらも見本の架空のお店です。</figcaption>
@@ -804,7 +804,7 @@ p,li,dd,figcaption,.cap,summary{text-wrap-style:pretty}
 					<li>攻撃のリクエストを、WooCommerce が注文を作る前、決済会社にカードの照会が行く前に止めます。</li>
 					<li>ふだんのお客様には CAPTCHA（画像や文字を選ばせる確認）を見せません。本物のブラウザは裏で小さな計算をして、購入手続きに直接送りつけるスクリプトとは区別されます。</li>
 					<li>IP アドレスを毎回変える攻撃は、お店全体の決済の失敗の急増でとらえ、「攻撃モード」が自動で始まります。始まったときと収まったときにメールが届きます。</li>
-					<li>止めた理由は「同じ IP アドレスから10分間に5回の決済の試行（上限5回）」のように文章で残ります。</li>
+					<li>止めた理由は「同一 IP アドレス から、10分 以内に決済試行が5回 (上限5回)」のように文章で残ります。</li>
 					<li>郵便番号の打ち間違いは数えません。「買えない」と言われたら、画面に出た参照番号で理由を調べて、その場で解除できます。プラグイン自体にエラーが起きたときは、注文を通します。</li>
 				</ul>
 				<p class="note">3D セキュアや決済会社の不正対策の代わりではありません。両方を使ってください。</p>
