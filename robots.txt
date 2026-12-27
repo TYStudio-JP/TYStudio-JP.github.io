@@ -3,4 +3,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tystudio-jp.github.io/sitemap.xml
+Sitemap: https://tystudio-jp.github.io/kessai-guard/sitemap.xml
 Sitemap: https://tystudio-jp.github.io/FoliTY/sitemap.xml
