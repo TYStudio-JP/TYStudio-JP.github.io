@@ -7,7 +7,7 @@ These apply to every WordPress plugin below:
 - None of the free editions has a trial period; each works on its own.
 - Pro can be tried free for 14 days. No card is needed for the trial.
 - Full refund within 14 days of buying, whatever the reason.
-- If a yearly licence is not renewed, Pro keeps working in Eigyo Calendar, Eigyo Guard and TYStudio Japan Invoice & Consumption Tax (only new versions and support stop). In Kessai Guard the Pro features stop; the free protection and the settings stay.
+- If a yearly licence is not renewed, Pro keeps working in Eigyo Calendar, Eigyo Guard, TYStudio Japan Invoice & Consumption Tax and HospitaliTY Form (only new versions and support stop). In Kessai Guard the Pro features stop; the free protection and the settings stay.
 - Yearly licences renew automatically, and you can turn renewal off at any time.
 - Pro is sold through Freemius, Inc. (USA) as the seller. Prices are in US dollars.
 
@@ -17,6 +17,7 @@ These apply to every WordPress plugin below:
 - [Eigyo Guard (営業メールガード)](https://tystudio-jp.github.io/eigyo-guard/): A WordPress plugin that recognises sales pitches sent through Contact Form 7 and marks them in the subject line. Messages are checked on your own site and are sent nowhere. Free edition available. Pro: $19-$79 per year or $39-$159 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/tystudio-eigyo-guard/
 - [Kessai Guard](https://tystudio-jp.github.io/kessai-guard/en/): A WordPress plugin that stops card testing attacks on WooCommerce before an order is created and before the payment gateway is asked about the card. It does not replace 3-D Secure. Free edition available. Pro: $39-$149 per year or $79-$299 one-time (1 site to unlimited sites, US dollars). Get it: https://wordpress.org/plugins/tystudio-kessai-guard/
 - [TYStudio Japan Invoice & Consumption Tax for WooCommerce (TY 消費税ナビ)](https://tystudio-jp.github.io/shohizei-navi/): A WordPress plugin for Japanese WooCommerce stores that records per-line tax categories and tax amounts at checkout, issues qualified invoices and four other document types, lets customers issue their own receipts, and adds monthly sales reports and Japanese checkout fields. Pro adds shipping CSVs, bank deposit matching, payment reminders and accounting CSVs. It does not decide a product's tax category for you. Free edition available. Pro: $39-$149 per year or $79-$299 one-time (1 site to unlimited sites, US dollars). The product page is in Japanese. Get it: https://wordpress.org/plugins/tystudio-japanese-tax-and-store-records/
+- [HospitaliTY Form](https://tystudio-jp.github.io/hospitality-form-pro/en/): A WordPress contact form plugin for Japanese-language sites, with input, confirmation and completion screens, suggested name readings and addresses from postal codes. By default, inquiries are saved on the site before any mail is sent. Pro adds reply deadlines in business days, replies from the inquiry screen, PDF quotes and order totals. The Pro screens are in Japanese only. Free edition available. Pro: $69-$179 per year or $199-$539 one-time (1 site to 5 sites, US dollars). Get it: https://wordpress.org/plugins/hospitality-form/
 - [FoliTY](https://tystudio-jp.github.io/FoliTY/): A free Windows app that opens Microsoft Publisher .pub files without Publisher. It works entirely on your computer. Get it: https://github.com/TYStudio-JP/FoliTY/releases/latest
 
 ## More
@@ -31,10 +32,10 @@ These apply to every WordPress plugin below:
 
 TYStudio は、日本のお店や会社の WordPress サイト向けにプラグインを作っています。どのプラグインも、無料版を WordPress.org の公式ディレクトリで配布していて、無料版だけでも使えます。Microsoft Publisher のファイルを開く無料の Windows アプリ「FoliTY」もあります。
 
-- 4つのプラグインとも、無料版にお試し期間はなく、無料版だけで使えます。
+- 5つのプラグインとも、無料版にお試し期間はなく、無料版だけで使えます。
 - Pro は14日間、無料で試せます。お試しにカードの登録は要りません。
 - 購入から14日以内なら全額返金します。理由は問いません。
-- 年額を更新しなくても、営業日カレンダー・営業メールガード・TY 消費税ナビの Pro の機能は止まりません（止まるのは、新しい版の受け取りとサポートだけ）。Kessai Guard は期限で Pro の機能が止まり、無料版の守りと設定は残ります。
+- 年額を更新しなくても、営業日カレンダー・営業メールガード・TY 消費税ナビ・HospitaliTY Form の Pro の機能は止まりません（止まるのは、新しい版の受け取りとサポートだけ）。Kessai Guard は期限で Pro の機能が止まり、無料版の守りと設定は残ります。
 - 年額は毎年自動で更新されますが、いつでも止められます。
 - Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。価格は米ドルです。
 
@@ -42,6 +43,7 @@ TYStudio は、日本のお店や会社の WordPress サイト向けにプラグ
 - [営業メールガード](https://tystudio-jp.github.io/eigyo-guard/)：Contact Form 7 のお問い合わせフォームに届く営業メールを見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送りません。無料版あり。Pro は年額 $19〜$79、買い切り $39〜$159（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-eigyo-guard/
 - [Kessai Guard](https://tystudio-jp.github.io/kessai-guard/)：WooCommerce のカードテスト攻撃（クレジットマスター攻撃）を、注文と決済の照会の前に止める WordPress プラグイン。3D セキュアや決済会社の不正対策の代わりではありません。無料版あり。Pro は年額 $39〜$149、買い切り $79〜$299（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-kessai-guard/
 - [TY 消費税ナビ](https://tystudio-jp.github.io/shohizei-navi/)：WooCommerce の日本の店舗向けに、購入時の明細ごとの消費税区分と税額の記録、適格請求書など5種類の帳票の発行、お客様による領収書の発行、月別の売上と返金の集計、日本向けの購入手続きを加える WordPress プラグイン。Pro は送り状 CSV、銀行明細との照合、未入金の催促、会計ソフト用の仕訳などを加えます。商品の消費税区分を自動で判断する機能はありません。無料版あり。Pro は年額 $39〜$149、買い切り $79〜$299（1サイト〜無制限。米ドル）。入手：https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/
+- [HospitaliTY Form](https://tystudio-jp.github.io/hospitality-form-pro/)：日本語サイト向けのお問い合わせフォームの WordPress プラグイン。入力・確認・完了の画面、ふりがなの候補、郵便番号からの住所入力があり、最初の設定では、メールを送る前に問い合わせをサイトに保存します。Pro は、営業日で数えた返信の期限、受付の画面からの返信、見積書の PDF、受注の集計を加えます。Pro の画面は日本語だけです。無料版あり。Pro は年額 $69〜$179、買い切り $199〜$539（1サイト〜5サイト。米ドル）。入手：https://ja.wordpress.org/plugins/hospitality-form/
 - [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/)：Microsoft Publisher の .pub ファイルを、Publisher なしで開く Windows アプリ。すべての機能が無料で、パソコンの中だけで動きます。入手：https://github.com/TYStudio-JP/FoliTY/releases/latest
 
 - [製品の一覧](https://tystudio-jp.github.io/)／[データはどこへ行くのか](https://tystudio-jp.github.io/#data)／[よくある質問](https://tystudio-jp.github.io/#faq)

@@ -12,6 +12,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
 | 営業メールガード（TYStudio Eigyo Guard） | Contact Form 7 に届く営業メールを見分けて振り分ける WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-eigyo-guard/) | [eigyo-guard](https://tystudio-jp.github.io/eigyo-guard/) |
 | Kessai Guard | WooCommerce のカードテスト攻撃を、注文と決済の照会の前に止める WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-kessai-guard/) | [kessai-guard](https://tystudio-jp.github.io/kessai-guard/) |
 | TY 消費税ナビ（TYStudio Japan Invoice & Consumption Tax for WooCommerce） | WooCommerce の明細ごとの消費税区分と税額を記録し、適格請求書など5種類の帳票、月次集計・監査、日本向けの購入手続きを加える WordPress プラグイン | [WordPress.org](https://ja.wordpress.org/plugins/tystudio-japanese-tax-and-store-records/) | [shohizei-navi](https://tystudio-jp.github.io/shohizei-navi/) |
+| HospitaliTY Form | 確認画面、ふりがなの候補、問い合わせの保存がある、日本語サイト向けのお問い合わせフォームの WordPress プラグイン。Pro は返信の期限、見積書の PDF、受注の集計を加える | [WordPress.org](https://ja.wordpress.org/plugins/hospitality-form/) | [hospitality-form-pro](https://tystudio-jp.github.io/hospitality-form-pro/) |
 | FoliTY | Microsoft Publisher の .pub ファイルを Publisher なしで開く Windows アプリ（すべて無料） | [ダウンロード](https://github.com/TYStudio-JP/FoliTY/releases/latest) | [FoliTY](https://tystudio-jp.github.io/FoliTY/ja/) |
 
 ## 中身
@@ -29,6 +30,7 @@ TYStudio の製品一覧のページです。日本語版は https://tystudio-jp
   - `kessai-attack.webp` `kessai-log-wide.webp` `kessai-log-reasons.webp` Kessai Guard のダッシュボードと活動ログ（`kessai-log-reasons.webp` はスマホ用の切り抜き）
   - `hero-kessai-en.webp` `kessai-attack-en.webp` `kessai-log-wide-en.webp` `kessai-log-reasons-en.webp` 上と同じ画面の英語版（英語のページで使う）
   - `tax-invoice.webp` `tax-invoice-m.webp` `tax-shipping.webp` `tax-shipping-m.webp` TY 消費税ナビの適格請求書（無料版）と送り状 CSV・ピッキング一覧（Pro）（`-m` はスマホ用の切り抜き）
+  - `form-entries.webp` `form-entries-m.webp` `form-today.webp` `form-today-m.webp` HospitaliTY Form の受付内容（無料版）と「今日やること」（Pro）（`-m` はスマホ用の切り抜き）
   - `folity-app.webp` `folity-app-en.webp` FoliTY の画面（日本語版・英語版）
   - `icon-*.png` 製品のアイコン、`tystudio-mark.png` TYStudio のマーク、`og.png` SNS で共有したときの画像
 - `.nojekyll` GitHub Pages で Jekyll を使わないための空のファイル
